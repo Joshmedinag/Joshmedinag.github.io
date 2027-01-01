@@ -59,7 +59,7 @@ const prepare = async context => {
       for (const href of ['raytracer.html', 'aovguard.html', 'farmflow.html', 'asset-publisher.html']) assert.equal(await page.locator(`.technical-grid a[href$="${href}"]`).count(), 1);
       assert.equal(await page.locator('#more-work').getAttribute('open'), null);
       assert.equal(await page.locator('#pipeline-lab #triforce-project:visible').count(), 1);
-      assert.equal(await page.locator('#more-work [data-category~="rendering"][href="projects/raytracer.html"]').count(), 1);
+      assert.equal(await page.locator('a[href="projects/raytracer.html"]').count(), 1);
     });
     await check('Featured frame opens at Venator and follows thumbnail selection', async () => {
       const activePick = page.locator('[data-carousel-pick][aria-pressed="true"]');
@@ -93,7 +93,7 @@ const prepare = async context => {
     await check('More Work opens with Enter and filters do not hide featured work', async () => {
       const summary = page.locator('#more-work > summary'); await summary.focus(); await page.keyboard.press('Enter');
       assert.equal(await page.locator('#more-work').evaluate(e => e.open), true);
-      assert.equal(await page.locator('#more-work .project-card:visible').count(), 7);
+      assert.equal(await page.locator('#more-work .project-card:visible').count(), 6);
       await page.locator('#more-work [data-filter="lighting"]').click();
       assert.equal(await page.locator('#project-grid .project-card:visible').count(), 5);
       assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 4);
@@ -233,7 +233,7 @@ const prepare = async context => {
       await p.goto(base.href, { waitUntil: 'domcontentloaded' }); await settle(p);
       assert.equal(await p.locator('#project-grid .project-card:visible').count(), 5); assert.equal(await p.locator('.technical-grid .project-card:visible').count(), 4);
       await p.locator('[data-shot-fallback] summary').click(); assert.equal(await p.locator('[data-shot-key]').isVisible(), true);
-      await p.locator('#more-work > summary').click(); assert.equal(await p.locator('#more-work .project-card:visible').count(), 7);
+      await p.locator('#more-work > summary').click(); assert.equal(await p.locator('#more-work .project-card:visible').count(), 6);
       assert(await p.locator('a[href^="mailto:"]:visible').count()); assert.equal(await p.locator('[data-copy-email]').isVisible(), false); assert(await p.locator('a[data-reel-link]:visible').count());
       await screenshot(p, 'after-nojs-390.png'); await nojs.close();
     });
