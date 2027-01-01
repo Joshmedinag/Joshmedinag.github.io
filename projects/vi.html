@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vi on Guard · Joshua Medina · 3D Character Animator</title>
-<meta name="description" content="Joshua Medina, 3D Character Animator. Watch Vi raise her guard and compare the clay animation with the final render. Animation, lighting and compositing in Blender.">
+<meta name="description" content="Joshua Medina, 3D Character Animator. Watch Vi ease her guard and compare the clay animation with the final render. Animation, lighting and compositing in Blender.">
 <meta name="theme-color" content="#0d1013">
 <meta property="og:title" content="Vi on Guard · Joshua Medina · 3D Character Animator">
 <meta name="author" content="Joshua Medina">
 <meta property="og:type" content="article">
-<meta property="og:description" content="A close-up of Vi, the weight of a gauntlet and the six frames it took to find a smile. Animation, lighting and compositing by Joshua Medina.">
+<meta property="og:description" content="Vi eases her guard and lets a half-smile slip through. Animation, lighting and compositing by Joshua Medina.">
 <meta property="og:image" content="https://joshmedinag.github.io/assets/vi/poster.jpg">
 <meta property="og:image:alt" content="Vi looks straight ahead, her blue gauntlet raised in the light of the garage.">
 <meta property="og:url" content="https://joshmedinag.github.io/projects/vi.html">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/vi.css?v=acting-2">
 <link rel="preload" href="../assets/vi/final.webp" as="image">
-<script defer src="../js/vi.js?v=acting-2"></script>
+<script defer src="../js/vi.js?v=acting-3"></script>
 </head>
 <body id="top">
 <a href="#plano" class="skip">Skip to the shot</a>
@@ -41,7 +41,7 @@
         <button id="watch" class="play" type="button"><span class="playicon"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2.9v14.2l12-7.1z"/></svg></span><span class="playlabel">Play shot</span> <small>00:09</small></button>
       </div>
     </div>
-    <span class="sr" id="descr">Vi looks straight ahead with both gauntlets raised. A sound catches her attention. The metal plates shift and the blue crystal lights up. She exhales with a hint of a smile. No dialogue.</span>
+    <span class="sr" id="descr">Vi faces us with both gauntlets raised. She blinks at a sound and lets her guard ease. The metal plates shift and the blue crystal lights up. She exhales with a half-smile. No dialogue.</span>
   </section>
   <div class="credit-strip wrap">
     <p>I animated, lit and composited this shot in Blender. I wanted you to feel the weight of Vi’s gloves and still catch that half-smile.</p>
@@ -54,8 +54,8 @@
     <div class="heading">
       <h2 id="performance">Six frames for <em>a half-smile</em></h2>
       <div class="copy">
-        <p>I wanted to catch that second before a fight when Vi realizes she’s going to enjoy it.</p>
-        <p>I kept replaying the same six frames. Her fist closes. One corner of her mouth lifts on frame 139. I gave her cheek two more frames to catch up.</p>
+        <p>Vi starts with her guard up. I let her ease it a little, as if she’s just realized she’s going to enjoy the fight.</p>
+        <p>I kept replaying frames 135 to 141. The corner of her mouth reaches its highest point on frame 139. I gave her cheek two more frames to catch up.</p>
       </div>
     </div>
     <div class="study">
@@ -69,7 +69,7 @@
           <span id="motion-tip">Drag the divider</span>
         </div>
         <div class="watch-frame" id="motion-stage">
-          <canvas id="motion-frame" width="1920" height="804" role="img" aria-label="Vi lifting her guard. Compare the clay animation with the finished shot at the same frame." hidden></canvas>
+          <canvas id="motion-frame" width="1920" height="804" role="img" aria-label="Vi easing her guard. Compare the clay animation with the finished shot at the same frame." hidden></canvas>
           <video id="gray" poster="../assets/vi/clay-study.webp" controls muted playsinline preload="metadata" width="1920" height="804" aria-label="Animation study, silent"><source src="../assets/vi/arcilla.mp4" type="video/mp4"></video>
           <button hidden class="start-frame" type="button" tabindex="-1" aria-label="Play animation study" aria-controls="gray"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></svg></span></button>
           <span class="pass-label" id="left-pass" aria-hidden="true" hidden>Clay</span>
@@ -99,7 +99,7 @@
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-.3 5M4 2v5h5"/></svg>Play all
             </button>
           </div>
-          <p id="acting-note" aria-live="polite">Both fists rose together at first. I held one still and gave the blue glove a two-frame delay.</p>
+          <p id="acting-note" aria-live="polite">Watch the space between her gloves. As her guard relaxes, you can see the smile forming.</p>
         </div>
         <div id="cues" role="group" aria-label="Replay a gesture" hidden>
           <button type="button" data-f="37"><span>F037</span>Blink</button>
@@ -143,12 +143,12 @@
       <div class="minipasses"><figure><a href="../assets/vi/mist.webp" target="_blank" rel="noopener"><img src="../assets/vi/mist.webp" loading="lazy" alt="A dark silhouette of Vi against a pale depth gradient." width="1920" height="804"></a><figcaption>Mist <span>Depth pass</span></figcaption></figure><figure><a href="../assets/vi/fog.webp" target="_blank" rel="noopener"><img src="../assets/vi/fog.webp" loading="lazy" alt="Blue skylight scattered through the air behind Vi." width="1920" height="804"></a><figcaption>Volume <span>Volume Direct</span></figcaption></figure><figure><a href="../assets/vi/reflejo.webp" target="_blank" rel="noopener"><img src="../assets/vi/reflejo.webp" loading="lazy" alt="A white mask covering part of the cheek and neck." width="1920" height="804"></a><figcaption>Bounce Mask <span>Custom AOV</span></figcaption></figure></div>
       <p class="adjust">Display adjustments in stops &nbsp; · &nbsp; Key +1 &nbsp; / &nbsp; Fill and Eye +2 &nbsp; / &nbsp; Rim and Metal +1.5 &nbsp; / &nbsp; Volume +1.2</p>
     </details>
-    <noscript><ol><li><a href="../assets/vi/clay.webp">Clay Render</a> — I watched the wrist in this render. It trails the shoulder by two frames as she brings the glove back up.</li><li><a href="../assets/vi/color.webp">Diffuse Color</a> — The warm strokes on the cheekbone are part of the skin material. I anchored them to the mesh so they move with the smile.</li><li><a href="../assets/vi/mist.webp">Mist</a> — I used this depth gradient to soften the garage. The dark shape protects Vi’s face and the fine tips of her hair.</li><li><a href="../assets/vi/fog.webp">Volume</a> — The patch of blue just behind her head comes from the skylight scattering through the haze.</li><li><a href="../assets/vi/key.webp">Key Light</a> — The window catches the bridge of her nose. I kept the shadow from her fringe across the brow.</li><li><a href="../assets/vi/fill.webp">Fill Light</a> — The corner of her mouth was my guide. As soon as I could see it lift, I stopped adding fill.</li><li><a href="../assets/vi/eye.webp">Eye Light</a> — I kept the glints small. The shadow from the upper lid still cuts across each iris.</li><li><a href="../assets/vi/rim.webp">Rim Light</a> — Magenta catches the top of her hair. I let a few tips pick up the cool light and left gaps along the edge.</li><li><a href="../assets/vi/metal.webp">Metal Reflections</a> — I widened the reflection on the hinge until I could read the curve of the brass. These are the lights I aimed at the gloves.</li><li><a href="../assets/vi/emission.webp">Emission</a> — That little sliver at the bottom right is the crystal. The halo around it comes later, in compositing.</li><li><a href="../assets/vi/reflejo.webp">Bounce Mask</a> — White marks the parts of the cheek and neck where I let the blue from the glove reach her skin.</li><li><a href="../assets/vi/base.webp">Combined</a> — This is the Cycles render. Drag the divider across the crystal and watch the blue spread onto the edge of the glove.</li><li><a href="../assets/vi/final.webp">Final Comp</a> — I checked the finished frame at playback size. I wanted to catch the smile even with the glove at full charge.</li></ol></noscript>
+    <noscript><ol><li><a href="../assets/vi/clay.webp">Clay Render</a> — I used the clay render to check the weight of the blue glove. As Vi eases her guard, her wrist follows her shoulder by two frames.</li><li><a href="../assets/vi/color.webp">Diffuse Color</a> — The warm strokes on the cheekbone are part of the skin material. I anchored them to the mesh so they move with the smile.</li><li><a href="../assets/vi/mist.webp">Mist</a> — I used this depth gradient to soften the garage. The dark shape protects Vi’s face and the fine tips of her hair.</li><li><a href="../assets/vi/fog.webp">Volume</a> — The patch of blue just behind her head comes from the skylight scattering through the haze.</li><li><a href="../assets/vi/key.webp">Key Light</a> — The window catches the bridge of her nose. I kept the shadow from her fringe across the brow.</li><li><a href="../assets/vi/fill.webp">Fill Light</a> — The corner of her mouth was my guide. As soon as I could see it lift, I stopped adding fill.</li><li><a href="../assets/vi/eye.webp">Eye Light</a> — I kept the glints small. The shadow from the upper lid still cuts across each iris.</li><li><a href="../assets/vi/rim.webp">Rim Light</a> — Magenta catches the top of her hair. I let a few tips pick up the cool light and left gaps along the edge.</li><li><a href="../assets/vi/metal.webp">Metal Reflections</a> — I widened the reflection on the hinge until I could read the curve of the brass. These are the lights I aimed at the gloves.</li><li><a href="../assets/vi/emission.webp">Emission</a> — That little sliver at the bottom right is the crystal. The halo around it comes later, in compositing.</li><li><a href="../assets/vi/reflejo.webp">Bounce Mask</a> — White marks the parts of the cheek and neck where I let the blue from the glove reach her skin.</li><li><a href="../assets/vi/base.webp">Combined</a> — This is the Cycles render. Drag the divider across the crystal and watch the blue spread onto the edge of the glove.</li><li><a href="../assets/vi/final.webp">Final Comp</a> — I checked the finished frame at playback size. I wanted to catch the smile even with the glove at full charge.</li></ol></noscript>
   </section>
   <section id="breakdown" class="chapter wrap">
     <div class="heading">
       <h2>Shot <em>breakdown</em></h2>
-      <p class="copy">The shot pauses on frame 139, just as Vi starts to smile. All 13 passes share that pose. When the wipe clears, the shot picks up on 140.</p>
+      <p class="copy">I paused the shot on frame 139, when the corner of Vi’s mouth is at its highest. All 13 passes share that pose. The shot resumes on frame 140.</p>
     </div>
     <div id="cuts" role="group" aria-label="Choose a breakdown cut" hidden>
       <button type="button" aria-controls="reel" aria-pressed="true" data-cut="extended" data-clip="breakdown-long" data-seconds="30">Extended <span>· 30 s</span></button>
@@ -161,7 +161,7 @@
   <section class="chapter wrap" id="production" aria-labelledby="making">
     <div class="heading">
       <h2 id="making">Production <em>notes</em></h2>
-      <p class="copy">The last thing I went back to was a brass ring on the glove. Every time Vi raised her guard, my eye went straight to that highlight.</p>
+      <p class="copy">The last thing I went back to was a brass ring on the glove. As Vi relaxed her guard, the highlight kept pulling my eye away from her face.</p>
     </div>
     <div class="details-shot">
       <figure><div><img alt="The painted cheek, tattoo and reflection in Vi’s eyes." src="../assets/vi/final.webp" loading="lazy" width="1920" height="804"></div>

@@ -52,8 +52,8 @@ hero.addEventListener('click',e=>{
 // The clay study and the final shot use the same one-based, 24 fps timeline.
 const gestures = {
   37: {from: 22, to: 54, note: 'I let her lids take longer to open than to close. Her eyes go right back to the same spot.'},
-  91: {from: 52, to: 112, note: 'Her shoulder moves first. I held the wrist back for two frames. Watch it catch up as she settles into her guard.'},
-  139: {from: 119, to: 157, split: 28, note: 'One corner of her mouth lifts on 139. Her cheek takes over on 141 as the jaw relaxes.'},
+  91: {from: 52, to: 112, note: 'Her shoulder moves first. I delayed the wrist by two frames so the blue glove would feel heavy as her guard drops.'},
+  139: {from: 119, to: 157, split: 28, note: 'Try half speed. The corner of her mouth peaks on frame 139. Her cheek keeps lifting until 141, just under the tattoo.'},
   168: {from: 151, to: 209, note: 'I let her free shoulder drop first. The one carrying the blue glove holds on a little longer.'}
 };
 const player = $('.study-player'), studyBar = $('#study-bar'), transport = $('#study-play');
@@ -311,7 +311,7 @@ const passes=[
   "slug": "clay",
   "title": "Clay Render",
   "kind": "Clay study",
-  "note": "I watched the wrist in this render. It trails the shoulder by two frames as she brings the glove back up.",
+  "note": "I used the clay render to check the weight of the blue glove. As Vi eases her guard, her wrist follows her shoulder by two frames.",
   "alt": "Vi in matte gray with both fists raised.",
   "extended": 203,
   "quick": 185
