@@ -317,7 +317,10 @@ h2,h2 em{letter-spacing:-.035em}
 @media(min-width:741px) and (max-width:980px){.details-shot figure>div{height:19vw}}
 
 .credit-strip{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;min-height:74px;padding-block:14px;border-bottom:1px solid var(--line)}
-.credit-strip p{font-size:clamp(17px,1.34vw,22px);color:var(--ink);line-height:1.45;text-wrap:pretty}
+.credit-strip p{max-width:66ch;font-size:clamp(17px,1.34vw,22px);color:var(--ink);line-height:1.45;text-wrap:pretty}
+.shot-meta{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,2.6vw,48px)}
+.shot-meta a{display:inline-flex;align-items:center;min-height:44px;gap:7px;font-size:16px;text-decoration:none}
+.shot-meta a span{color:var(--accent)}
 .credit-strip a{color:var(--paper);font-weight:500;text-decoration-color:#636c72;white-space:nowrap}
 .credit-strip a:hover{color:var(--accent)}
 .credit-strip small{display:flex;align-items:center;gap:12px;white-space:nowrap;text-transform:uppercase;letter-spacing:.075em;color:var(--muted);font-size:clamp(13px,.97vw,16px);font-weight:500}
@@ -362,12 +365,13 @@ h2,h2 em{letter-spacing:-.035em}
 .pipeline summary:hover,.pipeline .textlink:hover{color:var(--accent)}
 .pipeline .settings dd{overflow-wrap:anywhere}
 #creditos{display:grid;grid-template-columns:1fr 1fr;gap:34px 6%;align-items:start;line-height:1.5}
-#creditos h3{font-size:clamp(23px,1.96vw,31px);letter-spacing:-.025em;margin-bottom:8px}
+#creditos h2,#creditos h3{color:var(--paper);font-weight:500;line-height:1.2;font-size:clamp(23px,1.96vw,31px);letter-spacing:-.025em;margin:0 0 8px}
 #creditos p{color:var(--ink)}
-#creditos .colophon{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;gap:12px}
+#creditos .colophon{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-18px}
 #creditos .colophon p{color:var(--muted)}
 #creditos .textlink{white-space:nowrap}
-#creditos .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
+#creditos .links{grid-column:1/-1;display:grid;grid-template-columns:inherit;justify-items:start;gap:0 6%;padding-top:16px;border-top:1px solid var(--line)}
+#creditos .format{color:var(--muted);font-weight:400;font-size:.85em;margin:0 4px}
 #creditos .links a{display:flex;align-items:center;min-height:44px;gap:5px;overflow-wrap:anywhere;font-weight:500;text-decoration-color:var(--accent);max-width:100%}
 #creditos .links a:hover{color:var(--accent)}
 #creditos .links svg{width:15px;stroke:var(--accent);stroke-width:1.7;fill:none;flex-shrink:0}
@@ -380,10 +384,10 @@ h2,h2 em{letter-spacing:-.035em}
  .moments{align-items:start;margin-top:16px}
 }
 @media(max-width:740px){
- .credit-strip{display:block;padding:17px 0 20px}
+ .credit-strip{display:block;padding:17px 0 6px}
  .credit-strip p{font-size:clamp(16px,4.45vw,18px);line-height:1.42}
- .credit-strip p span{display:block}
- .credit-strip small{font-size:13px;margin-top:10px;letter-spacing:.055em}
+ .shot-meta{margin-top:4px;gap:12px}
+ .credit-strip small{font-size:13px;letter-spacing:.055em}
  .study-title h3{font-size:22px}
  .moments{margin-top:12px}
  #study-frame{min-width:3.55em;font-size:14px}
@@ -392,14 +396,15 @@ h2,h2 em{letter-spacing:-.035em}
  #creditos{grid-template-columns:minmax(0,1fr);gap:24px}
  #creditos .colophon{display:block}
  #creditos .textlink{margin-top:8px}
- #creditos .links{gap:0 16px}
+ #creditos .links{gap:0;padding-top:10px}
+ #creditos .colophon{margin-top:-6px}
  #creditos .assets h3{font-size:20px}
  #creditos .assets a{display:inline-block;padding-block:8px}
  #creditos .assets p+p{margin:0}
 }
 @media(max-width:360px){
  .credit-strip p{font-size:16px}
- .credit-strip p span{display:inline}
+ .shot-meta a{font-size:15px}
  #acting-note{min-height:5.6em}
 }
 @media(pointer:coarse){#study-position::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px}}
@@ -481,11 +486,11 @@ h2,h2 em{letter-spacing:-.035em}
 /* Portfolio navigation around the independently art-directed shot. */
 .work-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 15px/1.3 Barlow,sans-serif;color:var(--ink);white-space:nowrap;margin-left:auto;margin-right:clamp(20px,3vw,56px)}
 .work-link svg{color:var(--accent)}
-.next-project{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:34px;margin-top:var(--space);text-decoration:none}
+.next-project{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-block:30px 36px;text-decoration:none}
 .next-project small{display:block;margin-bottom:10px;color:var(--muted);font-weight:500;font-size:16px}
 .next-project h2{font-size:clamp(28px,3.3vw,46px)}
 .next-project svg{width:clamp(24px,4vw,46px);color:var(--accent)}
-#creditos{margin-top:44px}
+#creditos{margin-top:var(--space);padding-bottom:30px}
 .site-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px 34px;margin-top:0;padding:32px 0 48px;border-color:var(--line)}
 .site-footer .wordmark{font:600 34px/1 Cond,sans-serif;letter-spacing:-.04em;text-decoration:none}
 .brand-dot{display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin-left:3px}
@@ -495,6 +500,6 @@ h2,h2 em{letter-spacing:-.035em}
 .footer-actions a{display:inline-flex;gap:6px;align-items:center;min-height:44px;text-decoration:none}
 .footer-actions span{color:var(--accent)}
 @media(min-width:741px) and (max-width:980px){header.wrap{flex-wrap:wrap;justify-content:space-between;height:auto;padding-top:16px}.work-link{margin-right:0}#sections{width:100%;justify-content:space-between;padding-block:4px}}
-@media(max-width:740px){.work-link{margin-right:18px;font-size:15px;gap:5px}.footer-actions{margin-left:0;gap:16px}.site-footer{font-size:15px;padding:22px 0 28px;gap:16px}.next-project{padding-top:24px}#creditos{margin-top:34px}}
+@media(max-width:740px){.work-link{margin-right:18px;font-size:15px;gap:5px}.footer-actions{margin-left:0;gap:16px}.site-footer{font-size:15px;padding:22px 0 28px;gap:16px}.next-project{padding-block:24px 28px}#creditos{margin-top:42px;padding-bottom:16px}}
 @media(max-width:390px){.work-link{margin-right:10px;font-size:14px}.signature svg{display:none}.signature small{font-size:12px}.footer-actions{gap:14px}}
 @media(max-width:355px){#menu{min-width:50px;gap:5px;font-size:14px}.work-link svg{display:none}.footer-actions{gap:12px;font-size:14px}}

@@ -53,7 +53,7 @@ hero.addEventListener('click',e=>{
 const gestures = {
   37: {from: 22, to: 54, note: 'I let her lids take longer to open than to close. Her eyes go right back to the same spot.'},
   91: {from: 52, to: 112, note: 'Her shoulder moves first. I held the wrist back for two frames. Watch it catch up as she settles into her guard.'},
-  139: {from: 119, to: 157, note: 'One corner of her mouth lifts on 139. Her cheek takes over on 141 as the jaw relaxes.'},
+  139: {from: 119, to: 157, split: 28, note: 'One corner of her mouth lifts on 139. Her cheek takes over on 141 as the jaw relaxes.'},
   168: {from: 151, to: 209, note: 'I let her free shoulder drop first. The one carrying the blue glove holds on a little longer.'}
 };
 const player = $('.study-player'), studyBar = $('#study-bar'), transport = $('#study-play');
@@ -81,6 +81,8 @@ function refreshTransport() {
 }
 function selectGesture(n) {
   segment = gestures[n] || null;
+  // Leave the mouth clear for the half-smile, unless the visitor chose a split.
+  if (!manualSplit && !failedSync) setSplit(segment?.split ?? defaultSplit);
   atEnd = false;
   cues.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.f) === n)));
   actingNote.textContent = segment ? segment.note : plainNote;
@@ -182,7 +184,6 @@ if (player.requestFullscreen && document.fullscreenEnabled) {
   document.addEventListener('fullscreenchange', () => expand.setAttribute('aria-label', document.fullscreenElement === player ? 'Exit full screen' : 'Full screen'));
 }
 studyBar.hidden = fullStudy.hidden = $('#cues').hidden = false;
-selectGesture(0);
 showFrame(1);
 syncSpeed();
 
@@ -194,7 +195,9 @@ const modes = [...document.querySelectorAll('#views button')];
 const wipe = $('#motion-wipe');
 const stage = $('#motion-stage');
 const syncedPoster = new Image();
-let view = 'compare', splitAt = 44, lastPainted = -1, failedSync = false;
+const defaultSplit = Number(wipe.getAttribute('aria-valuenow'));
+let manualSplit = false;
+let view = 'compare', splitAt = defaultSplit, lastPainted = -1, failedSync = false;
 function paintPair(force = false) {
   if (failedSync) return;
   const ready = gray.readyState >= 2 && !gray.seeking;
@@ -243,6 +246,7 @@ for (const b of modes) {
 }
 function dragSplit(e) {
   const rect = stage.getBoundingClientRect();
+  manualSplit = true;
   setSplit(100*(e.clientX-rect.left)/rect.width);
 }
 wipe.addEventListener('pointerdown',e=>{
@@ -254,9 +258,12 @@ wipe.addEventListener('pointermove',e=>{ if (wipe.hasPointerCapture(e.pointerId)
 wipe.addEventListener('keydown',e=>{
   const step = e.shiftKey ? 10 : 1;
   const values = {ArrowLeft:splitAt-step,ArrowRight:splitAt+step,ArrowUp:splitAt+step,ArrowDown:splitAt-step,Home:3,End:97,PageUp:splitAt+10,PageDown:splitAt-10};
-  if (Object.prototype.hasOwnProperty.call(values,e.key)) { e.preventDefault(); setSplit(values[e.key]); }
+  if (Object.prototype.hasOwnProperty.call(values,e.key)) { e.preventDefault(); manualSplit = true; setSplit(values[e.key]); }
 });
-wipe.addEventListener('dblclick',()=>setSplit(44));
+wipe.addEventListener('dblclick',()=>{
+  manualSplit = false;
+  setSplit(segment?.split ?? defaultSplit);
+});
 surface.addEventListener('click',toggleStudy);
 window.addEventListener('resize',()=>setSplit(splitAt));
 function singleView() {
@@ -297,6 +304,7 @@ if (canShowPair) {
     });
   }
 } else singleView();
+selectGesture(0);
 
 const passes=[
  {

@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://joshmedinag.github.io/projects/vi.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../css/vi.css">
+<link rel="stylesheet" href="../css/vi.css?v=acting-2">
 <link rel="preload" href="../assets/vi/final.webp" as="image">
-<script defer src="../js/vi.js"></script>
+<script defer src="../js/vi.js?v=acting-2"></script>
 </head>
 <body id="top">
 <a href="#plano" class="skip">Skip to the shot</a>
@@ -29,7 +29,7 @@
   </a>
   <a class="work-link" href="../index.html#work"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3l-7 7 7 7M2 10h16"/></svg>All work</a>
   <button id="menu" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
-  <nav id="sections" aria-label="Project sections"><a href="#actuacion" class="optional">Animation</a><a href="#luces">Passes</a><a href="#breakdown">Breakdown</a><a class="optional" href="#production">Production notes</a><a class="optional" href="#creditos">Credits &amp; contact</a></nav>
+  <nav id="sections" aria-label="Project sections"><a href="#actuacion" class="optional">Animation</a><a href="#luces">Passes</a><a href="#breakdown">Breakdown</a><a class="optional" href="#production">Production notes</a><a class="optional" href="#creditos">Credits &amp; CV</a></nav>
 </header>
 <main>
   <section id="plano" class="hero" aria-labelledby="project">
@@ -44,8 +44,11 @@
     <span class="sr" id="descr">Vi looks straight ahead with both gauntlets raised. A sound catches her attention. The metal plates shift and the blue crystal lights up. She exhales with a hint of a smile. No dialogue.</span>
   </section>
   <div class="credit-strip wrap">
-    <p>Character animation, lighting and compositing <span>by <a href="#creditos" aria-label="Joshua Medina, project credits">Joshua Medina</a></span></p>
-    <small>Blender <b>·</b> Cycles <b>·</b> 24 fps</small>
+    <p>I animated, lit and composited this shot in Blender. I wanted you to feel the weight of Vi’s gloves and still catch that half-smile.</p>
+    <div class="shot-meta">
+      <small>Cycles <b>·</b> 24 fps</small>
+      <a href="#creditos">Credits &amp; CV <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
   <section class="chapter wrap" id="actuacion" aria-labelledby="performance">
     <div class="heading">
@@ -110,7 +113,7 @@
   <section class="chapter wrap" id="luces">
     <div class="heading">
       <h2>Light from <em>the gauntlet</em></h2>
-      <p class="copy">I liked the little flash of blue in her eyes. The crystal kept drawing my eye away from her face, so I dimmed just the core in the compositor and kept the soft blue on her cheek.</p>
+      <p class="copy">I gave the brass its own light in Cycles so I could shape the reflections without changing the shadows on Vi’s face. The crystal still caught my eye first, so I dimmed just the core in the compositor and kept the soft blue on her cheek.</p>
     </div>
     <div class="passhead"><span>Frame 139</span><span>Drag to compare with the final shot</span></div>
     <div class="compare" id="compare">
@@ -175,7 +178,7 @@
       </div>
       <aside class="pipeline" aria-label="How I made the shot">
         <h3>Working in Blender</h3>
-        <p>I animated, lit and composited the shot in Blender. In Cycles I gave the brass its own light so I could shape the reflections without touching the shadows on Vi’s face.</p>
+        <p>I used the rig controls and shape keys to work on Vi’s expression. I kept the lights in separate groups so I could check the glint in her eyes and the reflections on the gloves one at a time.</p>
         <details>
           <summary>Render settings &amp; workflow</summary>
           <dl class="settings">
@@ -201,32 +204,35 @@
       </aside>
     </div>
   </section>
+  <section class="wrap case-footer" id="creditos" aria-labelledby="credit-name">
+    <div>
+      <h2 id="credit-name">Joshua Medina</h2>
+      <p class="role">3D Character Animator</p>
+      <p>Character animation, lighting and compositing</p>
+    </div>
+    <div class="assets">
+      <h3>Asset credits</h3>
+      <p><a href="https://www.cgtrader.com/free-3d-models/character/woman/arcane-vi-rig-for-blender">Vi character model, rig and gauntlets</a> by XPea</p>
+      <p><a href="https://www.cgtrader.com/free-3d-models/exterior/industrial-exterior/free-underground-garage-3d-model-textured">Underground Garage</a> by Rention</p>
+    </div>
+    <div class="links" id="contact">
+      <a href="mailto:joshalexmedina@hotmail.com">joshalexmedina@hotmail.com <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
+      <a href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina’s 3D Character Animator CV (PDF, new tab)">View animation CV <span class="format">PDF</span> <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
+    </div>
+    <div class="colophon">
+      <p>Independent study inspired by <em>Arcane</em>. Vi belongs to Riot Games.</p>
+      <a href="#top" class="textlink">Back to the shot <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
   <a class="next-project wrap" href="lighting.html">
     <div><small>Next project</small><h2>Broken Horizons</h2></div>
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19 19 5M5 5h14v14"/></svg>
   </a>
-<section class="wrap case-footer" id="creditos" aria-label="Credits">
-  <div>
-    <h3>Joshua Medina</h3>
-    <p class="role">3D Character Animator</p>
-    <p>Animation, lighting and compositing on this shot</p>
-    <div class="links" id="contact"><a href="mailto:joshalexmedina@hotmail.com">joshalexmedina@hotmail.com <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a></div>
-  </div>
-  <div class="assets">
-    <h3>Asset credits</h3>
-    <p><a href="https://www.cgtrader.com/free-3d-models/character/woman/arcane-vi-rig-for-blender">Vi character model, rig and gauntlets</a> by XPea</p>
-    <p><a href="https://www.cgtrader.com/free-3d-models/exterior/industrial-exterior/free-underground-garage-3d-model-textured">Underground Garage</a> by Rention</p>
-  </div>
-  <div class="colophon">
-    <p>Independent study inspired by <em>Arcane</em>. Vi belongs to Riot Games.</p>
-    <a href="#top" class="textlink">Back to the shot <span aria-hidden="true">↑</span></a>
-  </div>
-</section>
 </main>
 <footer class="site-footer wrap">
     <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina home">JM<span class="brand-dot" aria-hidden="true"></span></a>
-    <div class="footer-identity"><p>© <span data-year>2027</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-identity"><p>© <span data-year>2027</span> Joshua Medina</p><p class="footer-role">3D Character Animator<br>Lighting &amp; Compositing</p></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View 3D Character Animator CV (PDF, new tab)">View CV <span aria-hidden="true">↗</span></a><a href="mailto:joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
 </body>
 </html>

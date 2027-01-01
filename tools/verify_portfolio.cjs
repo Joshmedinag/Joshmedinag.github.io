@@ -128,7 +128,18 @@ const prepare = async context => {
         await page.goto(new URL(name, base).href, { waitUntil: 'domcontentloaded' });
         const data = await page.evaluate(() => ({ h1: document.querySelectorAll('h1').length, lang: document.documentElement.lang, title: document.title, ids: [...document.querySelectorAll('[id]')].map(e => e.id), urls: [...document.querySelectorAll('[href],[src],[poster]')].flatMap(e => ['href', 'src', 'poster'].map(k => e.getAttribute(k)).filter(Boolean)), cv: [...document.querySelectorAll('a[href$=".pdf"]')].map(e => e.href), mailto: !!document.querySelector('a[href^="mailto:"]'), roles: document.querySelector('.site-footer')?.innerText || '' }));
         assert.equal(data.h1, 1, `${name} h1 count`); assert.equal(data.lang, name === 'projects/aovguard-es.html' ? 'es' : 'en', `${name} lang`); assert.equal(new Set(data.ids).size, data.ids.length, `${name} duplicate IDs`); assert(data.cv.length, `${name} CV`); assert(data.mailto, `${name} mailto`);
-        for (const title of ['Lighting TD', 'Compositor', 'Technical Artist', 'Pipeline TD']) assert(data.roles.includes(title), `${name} footer ${title}`);
+        const isVi = name === 'projects/vi.html';
+        const roles = isVi ? ['3D Character Animator', 'Lighting & Compositing'] : ['Lighting TD', 'Compositor', 'Technical Artist', 'Pipeline TD'];
+        for (const title of roles) assert(data.roles.includes(title), name + ' footer ' + title);
+        if (isVi) {
+          const animationCV = '/assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf';
+          for (const selector of ['#contact', '.site-footer']) {
+            const href = await page.locator(selector + ' a[href$=".pdf"]').getAttribute('href');
+            assert.equal(new URL(href, page.url()).pathname, animationCV);
+          }
+          assert.equal(await page.locator('#creditos + .next-project').count(), 1);
+          assert.match(await page.locator('.credit-strip').innerText(), /I animated, lit and composited/);
+        }
         ids.set(new URL(name, base).pathname, new Set(data.ids));
         for (const raw of data.urls) { const u = new URL(raw, new URL(name, base)); if (u.origin === base.origin) { links.push(new URL(u)); u.hash = ''; resources.add(u.href); } }
       }
