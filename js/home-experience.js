@@ -33,7 +33,8 @@
       next.removeAttribute('aria-hidden');
       current = index;
       picks.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
-      caption.href = next.dataset.projectHref;
+      carousel.href = caption.href = next.dataset.projectHref;
+      carousel.setAttribute('aria-label', 'View ' + next.dataset.projectTitle);
       title.textContent = next.dataset.projectTitle;
       role.textContent = next.dataset.projectRole;
       status.textContent = `Showing ${next.dataset.projectTitle}`;
@@ -53,6 +54,27 @@
       event.preventDefault();
       picks[next].focus();
       showFrame(next);
+    });
+    // Follow the current artwork on tap. Horizontal gestures only switch slides.
+    let origin;
+    let swiped = false;
+    carousel.addEventListener('pointerdown', event => {
+      swiped = false;
+      origin = event.isPrimary && event.pointerType !== 'mouse' ? event : null;
+    });
+    carousel.addEventListener('pointercancel', () => { origin = null; });
+    carousel.addEventListener('pointerup', event => {
+      if (event.pointerId !== origin?.pointerId) return;
+      const x = event.clientX - origin.clientX;
+      const y = event.clientY - origin.clientY;
+      origin = null;
+      if (Math.abs(x) < 42 || Math.abs(x) < Math.abs(y) * 1.3) return;
+      swiped = true;
+      showFrame((current + (x < 0 ? 1 : -1) + picks.length) % picks.length);
+    });
+    carousel.addEventListener('click', event => {
+      if (swiped && event.detail) event.preventDefault();
+      swiped = false;
     });
     controls.hidden = false;
   }
