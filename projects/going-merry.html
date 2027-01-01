@@ -3,58 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
-  <meta name="description" content="Going Merry Ocean Simulation by Joshua Medina. A cinematic ocean simulation featuring the Going Merry ship inspired by One Piece.">
+  <meta name="description" content="Joshua Medina’s Houdini ocean study combines a local FLIP simulation with a procedural sea, VDB collisions, Solaris lighting and Karma rendering.">
   <title>Going Merry Ocean Simulation — Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/going-merry.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Going Merry Ocean Simulation — Joshua Medina">
-  <meta property="og:description" content="Going Merry Ocean Simulation by Joshua Medina. A cinematic ocean simulation featuring the Going Merry ship inspired by One Piece.">
+  <meta property="og:description" content="A Houdini study of the Going Merry at sea. I matched the simulated water around the ship to the waves beyond it and rendered the shot in Karma.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/going-merry.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/going-merry-main.jpg">
-  <meta property="og:image:alt" content="Going Merry Ocean Simulation — Joshua Medina">
+  <meta property="og:image:alt" content="Going Merry sailing at sunset with a procedural ocean in the foreground">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work" class="active" aria-current="location">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-      <div class="project-title-row"><div class="project-heading"><h1>Going Merry Ocean Simulation<span class="title-dot">.</span></h1><p class="project-discipline">FX &amp; simulation</p></div><div class="project-intro-copy">
-          <p class="project-lede">A cinematic ocean simulation featuring the Going Merry ship inspired by One Piece.</p>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All work</a>
+      <div class="project-title-row"><div class="project-heading"><h1>Going Merry <em>Ocean Simulation</em></h1><p class="project-discipline">FX &amp; simulation</p></div><div class="project-intro-copy">
+          <p class="project-lede">I used Houdini FLIP to simulate the water around the hull, matched it to a procedural ocean and lit the sunset in Solaris.</p>
           <p class="project-contribution"><span>My contribution</span> Simulation · lighting · scene assembly</p>
         </div>
       </div>
     </div>
 
     <figure class="project-video wrap project-lead-media">
-      <video controls playsinline preload="metadata" poster="../images/going-merry-main.jpg" width="1920" height="1080" aria-label="Going Merry ocean simulation by Joshua Medina">
+      <video controls playsinline preload="none" poster="../images/thumbs/going-merry-main-1200.webp" width="1920" height="1080" aria-label="Going Merry ocean simulation by Joshua Medina">
+        <source media="(max-width: 760px)" src="../assets/video/going-merry-720p.mp4" type="video/mp4">
         <source src="../assets/video/going-merry.mp4" type="video/mp4">
         Your browser does not support embedded video. <a href="../assets/video/going-merry.mp4">Open the Going Merry video</a>.
       </video>
-      <figcaption>Going Merry ocean simulation · 53 seconds · Houdini / Solaris / Karma</figcaption>
-      <a class="inline-link" href="../assets/video/going-merry.mp4" target="_blank" rel="noopener noreferrer">Open the video <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <figcaption>Going Merry ocean simulation · 53.5 seconds · Houdini / Solaris / Karma</figcaption>
+      <a class="inline-link" href="../assets/video/going-merry.mp4" target="_blank" rel="noopener noreferrer">Open video in 1080p <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </figure>
 
     <div class="project-details wrap">
@@ -90,13 +93,13 @@
 
     <section class="process-grid wrap" aria-label="Process, challenges and results">
       <article class="process-step"><span>01 /</span><h3>Blending two surfaces</h3><p>I worked on matching displacement, surface behaviour and shading between the finite FLIP region and the much larger procedural ocean.</p></article>
-      <article class="process-step"><span>02 /</span><h3>Stabilising collisions</h3><p>I created and refined VDB collision geometry, then adjusted the simulation to stabilise the ship–water interaction and significantly reduce fluid leakage.</p></article>
+      <article class="process-step"><span>02 /</span><h3>Stabilising collisions</h3><p>I refined the VDB collision shape and adjusted the simulation to reduce water leaking through the hull.</p></article>
       <article class="process-step"><span>03 /</span><h3>Simulation to render</h3><p>The resulting setup combines a stable simulated FLIP region with a larger ocean surface. The Going Merry moves through the water in a scene assembled and rendered through Solaris/Karma.</p></article>
     </section>
 
     <section id="gallery" class="project-gallery wrap" aria-label="Project images and breakdowns">
       <figure>
-        <a class="image-detail-link" href="../images/going-merry-breakdown.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/going-merry-breakdown.jpg" alt="Overhead rendered view of the Going Merry moving through the ocean" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/going-merry-breakdown.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/going-merry-breakdown-1200.webp" srcset="../images/thumbs/going-merry-breakdown-640.webp 640w, ../images/thumbs/going-merry-breakdown-1200.webp 1200w, ../images/thumbs/going-merry-breakdown-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) 93vw, 1440px" decoding="async" alt="Overhead rendered view of the Going Merry moving through the ocean" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Ship–water interaction</h2><p>Overhead rendered view from the project video, showing the ship within the ocean surface. This is final output, not a simulation-node breakdown.</p></figcaption>
       </figure>
     </section>
@@ -109,10 +112,10 @@
 
     </section>
 
-    <a class="next-project wrap" href="r2d2-lighting.html"><div><small>NEXT PROJECT</small><h2>R2-D2 Desert Look Development</h2></div><span aria-hidden="true">↗</span></a>
+    <a class="next-project wrap" href="cinematography.html"><div><small>NEXT PROJECT</small><h2>Cinematography Showreel</h2></div><span aria-hidden="true">↗</span></a>
 
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -120,9 +123,9 @@
     </section>
   </main>
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

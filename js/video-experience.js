@@ -17,18 +17,19 @@
   const showFallback = frame => {
     const stage = frame.closest('[data-vimeo-stage]');
     if (!stage) return;
-    frame.hidden = true;
-    stage.removeAttribute('aria-busy');
     const poster = stage.querySelector('[data-reel-poster]');
+    const shouldFocus = poster?.contains(document.activeElement) || document.activeElement === frame;
+    // Do not let an orphaned player start audio after a slow or blocked handshake.
+    frame.remove();
+    stage.removeAttribute('aria-busy');
     if (poster) poster.hidden = true;
     const fallback = stage.querySelector('[data-vimeo-fallback]');
     if (fallback) fallback.hidden = false;
-    const playButton = stage.querySelector('[data-reel-play]');
-    if (document.activeElement === playButton || document.activeElement === frame) fallback?.querySelector('a')?.focus({preventScroll:true});
+    if (shouldFocus) fallback?.querySelector('a')?.focus({preventScroll:true});
     const reel = stage.closest('.reel-section');
     reel?.classList.remove('is-playing','is-darkroom');
     const toggle = reel?.querySelector('[data-theater-toggle]');
-    if (toggle) { toggle.disabled = true; toggle.setAttribute('aria-pressed','false'); toggle.textContent = 'Darkroom mode'; }
+    if (toggle) toggle.hidden = true;
     stage.dataset.vimeoStatus = 'unavailable';
   };
   window.portfolioVimeo = frame => {
@@ -39,6 +40,7 @@
     const promise = new Promise((resolve,reject) => {
       let settled = false;
       const fail = error => {
+        if (!frame.isConnected) return;
         clearTimeout(timeout);
         settled = true;
         showFallback(frame);
@@ -46,6 +48,7 @@
       };
       const timeout = setTimeout(() => fail(new Error('Vimeo timed out')),16000);
       loadSdk().then(() => {
+        if (settled) return;
         const player = new window.Vimeo.Player(frame);
         player.on('error', error => {
           if (error?.name === 'NotAllowedError' || ['setCurrentTime','requestFullscreen'].includes(error?.method)) return;
@@ -81,7 +84,7 @@
       // No Vimeo iframe or SDK request is made until the visitor presses Play.
       stage.dataset.vimeoStatus = 'idle';
       playButton.hidden = false;
-      playButton.addEventListener('click', () => {
+      const startReel = () => {
         if (stage.dataset.vimeoStatus !== 'idle') return;
         const url = new URL(stage.dataset.vimeoUrl);
         url.searchParams.set('autoplay','1');
@@ -93,13 +96,42 @@
         frame.allowFullscreen = true;
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.hidden = true;
-        playButton.disabled = true;
-        playButton.querySelector('[data-reel-play-label]').textContent = 'Connecting…';
+        // Keep focus until the iframe or the fallback link can receive it.
+        playButton.setAttribute('aria-disabled','true');
+        const label = playButton.querySelector('[data-reel-play-label]');
+        label.textContent = 'Connecting…';
+        const slow = setTimeout(() => {
+          label.textContent = 'Still connecting…';
+          stage.dataset.slow = 'true';
+        },3000);
         stage.append(frame);
         window.portfolioVimeo(frame).then(player => {
           // Autoplay may be denied after a click; native player controls remain available.
           player.play().catch(() => {});
-        }).catch(() => {});
+        }).catch(() => {}).finally(() => {
+          clearTimeout(slow);
+          delete stage.dataset.slow;
+        });
+      };
+      playButton.addEventListener('click', startReel);
+      if (stage.id === 'reel-stage') document.querySelector('[data-start-reel]')?.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const reel = stage.closest('.reel-section');
+        if (location.hash !== '#showreel') history.pushState(null, '', '#showreel');
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const target = reel && reel.offsetHeight + offset <= innerHeight ? reel : stage;
+        target.scrollIntoView({block: target === stage ? 'center' : 'start', behavior: event.detail ? 'auto' : 'instant'});
+        if (stage.dataset.vimeoStatus === 'unavailable') {
+          stage.querySelector('[data-vimeo-fallback] a')?.focus({preventScroll:true});
+        } else if (stage.dataset.vimeoStatus === 'ready') {
+          const frame = stage.querySelector('iframe');
+          frame.focus({preventScroll:true});
+          players.get(frame)?.then(player => player.play()).catch(() => {});
+        } else {
+          playButton.focus({preventScroll:true});
+          startReel();
+        }
       });
       return;
     }

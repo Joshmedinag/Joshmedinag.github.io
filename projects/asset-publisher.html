@@ -3,49 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
-  <meta name="description" content="Asset Publisher & Loader by Joshua Medina: versioned USD publishing from Maya to Katana, semantic review, verified saving and rollback that preserves shot lighting and shaders.">
+  <meta name="description" content="Joshua Medina’s Python tools publish versioned USD assets from Maya to Katana. A saved rollback restored the model and kept the artist’s light and shader edits.">
   <title>Asset Publisher &amp; Loader — Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/asset-publisher.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Asset Publisher &amp; Loader — Joshua Medina">
-  <meta property="og:description" content="A Pipeline TD case study: publish USD assets, review changes and update or recover a Katana shot while preserving its lighting and shaders.">
+  <meta property="og:description" content="I rolled a USD asset back from v002 to v001 in Katana and verified that the shot kept its lighting and shader edits after reopening.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/asset-publisher.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/asset-publisher-0101/01-maya-publish-v002.png">
   <meta property="og:image:alt" content="Maya Publisher with a verified v002 Master Sword publication and its USD preview">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
   <link rel="stylesheet" href="../css/asset-publisher-case.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab" class="active" aria-current="location">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
 
   <main class="project-main asset-publisher-case" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#pipeline-lab"><span aria-hidden="true">←</span> Technical Art &amp; Pipeline</a>
+      <a class="back-link" href="../index.html#pipeline-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Technical Art &amp; Pipeline</a>
       <div class="project-title-row">
-        <h1>Asset Publisher &amp; Loader<span class="title-dot">.</span></h1>
+        <h1>Asset Publisher <em>&amp; Loader</em></h1>
         <div class="project-intro-copy">
-          <p class="project-lede">Move a versioned USD asset from Maya to Katana, review its changes and recover an earlier version while the shot keeps its lighting and shaders.</p>
+          <p class="project-lede">I built a Maya-to-Katana USD workflow. When I rolled the model back to v001, the shot kept both the light exposure and shader roughness I had edited in v002.</p>
           <p class="project-contribution"><span>My contribution</span> Pipeline architecture · Python development · Maya &amp; Katana integration · validation</p>
         </div>
       </div>
@@ -67,38 +69,38 @@
         <div><span class="meta-label">Delivery</span><p>Independent pipeline project · version 0.10.1<br>English interface · Windows / local NTFS</p></div>
         <div><span class="meta-label">Toolkit</span><p>Python · USD · Maya 2026 · Katana 9.0v3 · PySide · RenderMan 27.3 · pytest</p></div>
       </div>
-      <p class="project-context">Zelda acceptance: publish → load → review → update → save and verify → rollback. SMB certification remains pending.</p>
+      <p class="project-context">Verified in the reopened Katana scene · 39 nodes checked · Light exposure 1 · Specular roughness 0.25</p>
     </div>
 
     <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#problem-title">Problem</a><a href="#decisions-title">Design decisions</a><a href="#workflow-title">Workflow</a><a href="#evidence-title">Verified results</a><a href="#scope-title">Scope</a>
+      <a href="#problem-title">Problem</a><a href="#decisions-title">Safeguards</a><a href="#workflow-title">Workflow</a><a href="#evidence-title">Rollback results</a><a href="#release-title">Tests &amp; download</a><a href="#scope-title">Scope</a>
     </nav>
 
     <section class="project-story wrap" aria-labelledby="problem-title">
       <h2 id="problem-title">A model revision should keep the lighting work.</h2>
       <div class="story-copy">
-        <p>Once a model reaches a lighting scene, replacing it by hand can break assignments, hide which version is loaded or leave no dependable way back. I built Asset Publisher &amp; Loader to make that handoff explicit: publish an identified version, inspect its impact and choose when it enters the shot.</p>
-        <p>The tool gives the published asset and the shot separate ownership. USD packages hold the asset data; Katana retains lighting, shader networks, material assignments, placement and render settings. An exact publication pin connects them.</p>
+        <p>Replacing a model by hand can break material assignments and leave an artist unsure which version is in the shot. I wanted artists to see exactly what changed before loading a revision.</p>
+        <p>Each USD package holds one version of the asset. A reference in Katana selects that version. Katana keeps the lighting, shaders, assignments, placement and render settings in the shot.</p>
       </div>
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="decisions-title">
-      <h2 id="decisions-title">Three decisions make the handoff recoverable.</h2>
+      <h2 id="decisions-title">How the tools protect the shot</h2>
       <dl class="publisher-decisions">
-        <div><dt>Publish once, identify precisely</dt><dd>Version numbers are reserved exclusively. Committed packages are immutable through the publishing API, with a manifest, required dependencies, a change note and preview. SHA-256 hashes and exact file inventories detect changed or missing data.</dd></div>
-        <div><dt>Review meaning before mutation</dt><dd>The Loader pins a specific publication. Stable asset and prim identities support comparisons of transforms, geometry, UVs and camera data. Reports declare their evaluation coverage; stale state, unsupported dependencies and blocking findings prevent Apply.</dd></div>
+        <div><dt>Protect each version</dt><dd>Publishing reserves a version number and locks the package against edits through the API. A manifest lists the dependencies, change note and preview. File inventories and SHA-256 hashes reveal missing or altered data.</dd></div>
+        <div><dt>Preview the changes</dt><dd>The Loader compares transforms, geometry, UVs and camera data using stable USD identities. It blocks the update if the shot has changed since review or a dependency is unsupported.</dd></div>
         <div><dt>Verify the saved result</dt><dd>Apply captures the live shot and tests a candidate in isolation before changing the active reference. A successful update in memory remains pending until Save and Verify independently reopens the selected file and checks its state and dependencies.</dd></div>
       </dl>
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">A controlled change, through the real interfaces.</h2>
-      <p class="reference-intro">The Zelda demonstration used the Master Sword from my existing scene: three meshes and 6,040 points. I published v001, changed the blade’s X scale from 1.00 to 1.08 and published v002. Prim identity, topology and UVs stayed stable.</p>
+      <h2 id="workflow-title">Testing a model revision with Zelda’s Master Sword</h2>
+      <p class="reference-intro">For this pipeline test I reused the Master Sword from my Zelda study. The asset contains three meshes and 6,040 points. I changed the blade’s X scale from 1.00 in v001 to 1.08 in v002, keeping the same topology, UVs and USD prim identities.</p>
       <ol class="publisher-workflow">
         <li><h3>Publish from Maya</h3><p>Select the asset, prepare its identity and publish a version with a change note, captured source, validated USD, dependencies and preview.</p></li>
         <li><h3>Load an exact version</h3><p>Find the asset in Katana, load v001 and see the version used by each managed shot instance alongside the available publications.</p></li>
-        <li><h3>Review and apply v002</h3><p>Inspect the semantic differences and declared coverage. Current comparison, required acknowledgements, snapshot and candidate checks all gate the update.</p></li>
-        <li><h3>Save, verify and roll back</h3><p>Independently reopen the saved Update. Review and apply v001 as a new transaction, keeping later shot edits, then verify the saved rollback.</p></li>
+        <li><h3>Review and apply v002</h3><p>Inspect the differences, acknowledge warnings and apply the change once the snapshot and candidate checks pass.</p></li>
+        <li><h3>Save, verify and roll back</h3><p>Reopen the saved scene and edit a light and shader. Restore v001 and check those edits again after saving and reopening.</p></li>
       </ol>
       <div class="project-gallery document-gallery">
         <figure>
@@ -114,8 +116,8 @@
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="save-title">
-      <h2 id="save-title">An applied change still needs a verified save.</h2>
-      <p class="reference-intro">The journal separates <code>COMMITTED_IN_MEMORY</code> from <code>PERSISTED</code>. Save and Verify chooses the destination, saves it and independently reopens that exact file before declaring the transaction complete. Cancelling the native save was also tested: the scene stayed unchanged, the transaction remained pending and no destination file was created.</p>
+      <h2 id="save-title">How a cancelled save affects the shot</h2>
+      <p class="reference-intro">Applying an update marks it <code>COMMITTED_IN_MEMORY</code>. Save and Verify reopens the chosen file before marking it <code>PERSISTED</code>. When I cancelled the save dialog, the scene stayed unchanged, the transaction stayed pending and the tool created no file.</p>
       <div class="project-gallery publisher-single">
         <figure>
           <a class="image-detail-link" href="../images/asset-publisher-0101/04-update-pending-verification.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the applied update awaiting save verification at full resolution"><img src="../images/asset-publisher-0101/04-update-pending-verification.jpg" alt="Katana Impact Report stating that v002 is updated and verified in memory while the shot still needs saving, with Save and Verify available" width="816" height="551" loading="lazy" decoding="async"></a>
@@ -123,7 +125,7 @@
         </figure>
       </div>
       <details class="technical-notes">
-        <summary>Mutation guards and recovery behaviour</summary>
+        <summary>How the tool handles an interrupted update</summary>
         <p>Scene capture and mutation stay on the DCC main thread. Suitable checks run in isolated processes or workers, while plan, scene and dependency validity are checked again at the mutation boundary. The interface reports the real operation stage and permits stopping only at safe boundaries.</p>
         <p>The session also retained a separate rejected Apply. Creating an evidence helper changed a protected ancestor directory; the integrity guard blocked mutation and Recovery reconciled the attempt as <code>ABORTED_RESTORED</code>. An independent audit verified restoration and the unchanged v001 pin. A fresh reviewed retry completed Update without relaxing its checks.</p>
         <p>Asset rollback changes the publication through a new reviewed transaction and preserves current shot adjustments. Restoring a complete shot snapshot is a separate operation that restores the captured recipe.</p>
@@ -131,8 +133,8 @@
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Rollback keeps the edits made after Update.</h2>
-      <p class="reference-intro">After updating to v002, I used Katana’s native parameters to set a RenderMan light’s exposure to 1 and a PxrSurface shader’s specular roughness to 0.25. Those later edits became concrete preservation targets. Rollback restored v001 geometry exactly and retained both values.</p>
+      <h2 id="evidence-title">What survived the rollback?</h2>
+      <p class="reference-intro">With v002 loaded, I set a RenderMan light’s exposure to 1 and a PxrSurface shader’s specular roughness to 0.25. After rolling back and reopening the file, I checked the geometry against v001 and inspected both parameters in Katana.</p>
       <div class="project-gallery document-gallery">
         <figure>
           <a class="image-detail-link" href="../images/asset-publisher-0101/05-shot-light-exposure.png" target="_blank" rel="noopener noreferrer" aria-label="Open the light exposure edit at full resolution"><img src="../images/asset-publisher-0101/05-shot-light-exposure.png" alt="Katana native RenderMan light parameters with Exposure set to 1 after the asset update" width="1707" height="1067" loading="lazy" decoding="async"></a>
@@ -156,7 +158,7 @@
           </tbody>
         </table>
       </div>
-      <p class="publisher-method">All ten declared workflow steps passed in one Katana session. The two accepted transactions followed PREPARED → APPLYING → COMMITTED_IN_MEMORY → PERSISTED. Original source inputs remained unchanged. These are native state, dependency and reopening checks; no new pixel-render equivalence is claimed.</p>
+      <p class="publisher-method">All ten workflow steps passed in one Katana session. Update and rollback both progressed from PREPARED through APPLYING and COMMITTED_IN_MEMORY to PERSISTED. I verified the saved scene, its dependencies and the unchanged source files. Comparing rendered pixels was outside this test.</p>
       <div class="project-gallery publisher-single publisher-result-images">
         <figure>
           <a class="image-detail-link" href="../images/asset-publisher-0101/07-update-and-rollback-persisted.png" target="_blank" rel="noopener noreferrer" aria-label="Open the saved Update and rollback history at full resolution"><img src="../images/asset-publisher-0101/07-update-and-rollback-persisted.png" alt="Katana Recovery history with Update and rollback recorded as PERSISTED, alongside the separate ABORTED_RESTORED guard attempt" width="1707" height="1019" loading="lazy" decoding="async"></a>
@@ -166,33 +168,33 @@
     </section>
 
     <section class="project-story wrap" aria-labelledby="release-title">
-      <h2 id="release-title">An installable English release, checked end to end.</h2>
+      <h2 id="release-title">Installation and test results</h2>
       <div class="story-copy">
-        <p>The accepted 0.10.1 suite collected 1,299 tests: <strong>1,297 passed, with 69 additional passing subtests</strong> and two skips for Windows symlink privileges. It recorded zero failures or errors. A source audit verified that translating the interface retained machine codes, schema fields, identities, version pins and non-text program structure.</p>
-        <p>A fresh private offline installation on the test machine verified 210 installed files and all 54 product/schema files against the same wheel used for the GUI demonstration. Native diagnostics passed six Maya checks and seven Katana checks, including the defined renderer profile. This is documented tool acceptance; integrating this case study into the website does not rerun those DCC tests.</p>
+        <p>For version 0.10.1, <strong>1,297 of 1,299 tests passed</strong>. Two required Windows symlink privileges and were skipped. Another 69 subtests passed.</p>
+        <p>I verified 210 installed files and 54 product and schema files against the release package. A source audit confirmed that the English interface preserved machine codes, schema fields, asset identities, version pins and program structure. The offline installation passed six Maya checks and seven Katana checks, including the RenderMan profile.</p>
         <div class="project-actions"><a class="button button-secondary" href="../assets/documents/asset-publisher-case-study-0.10.1-cursor-free.zip" download>Download full case study <span>ZIP · 2.96 MB</span></a></div>
-        <p class="publisher-method">The ZIP contains the complete English article, full-resolution images and evidence references, including separately attributed historical 0.10.0 results. It is a case-study package, not a software installer.</p>
+        <p class="publisher-method">The ZIP contains the English case study, full-resolution images and test records, with results from version 0.10.0 labelled separately.</p>
       </div>
     </section>
 
     <section class="project-scope wrap" aria-labelledby="scope-title">
       <h2 id="scope-title">Current scope and next milestone</h2>
       <div class="publisher-scope-list">
-        <div><h3>Local Windows acceptance</h3><p>The English GUI run covers one Master Sword instance at frame 1, its seed camera and the defined RenderMan 27.3 recipe in Maya 2026 and Katana 9.0v3 on local NTFS. It does not recertify an animated-camera range, larger shots, other renderers or every display scale. No new timing benchmark or source Arnold look parity is claimed.</p></div>
-        <div><h3>Native pauses remain</h3><p>Keeping host scene access on the main thread preserves its requirements. Some native guards still pause the UI; stage feedback explains the wait, while further reduction remains an engineering goal.</p></div>
+        <div><h3>Local Windows test</h3><p>I tested one instance at frame 1, with a fixed camera, Maya 2026, Katana 9.0v3 and RenderMan 27.3 on local NTFS. Animated cameras, larger shots, other renderers and network storage require separate tests.</p></div>
+        <div><h3>Interface responsiveness</h3><p>Some scene checks must run on the host application’s main thread and can briefly pause the interface. The panel shows the current step while the artist waits.</p></div>
         <div><h3>SMB certification pending</h3><p>Network diagnostics and a certification protocol are prepared. Real share concurrency, disconnect and recovery tests remain pending. Production writes to network depots stay disabled.</p></div>
       </div>
     </section>
 
     <section class="project-credits wrap" aria-labelledby="credits-title">
       <h2 id="credits-title">Project and evidence</h2>
-      <p>Pipeline architecture, Python development, Maya/Katana integration, artist tools, validation and documentation: Joshua Medina. The Master Sword comes from the existing Zelda test scene; original modelling and source-asset creation are outside the contribution documented here.</p>
+      <p>I designed the pipeline and wrote the Python tools, Maya and Katana integrations, tests and documentation. The Master Sword is a third-party model from my <a class="inline-link" href="zelda.html">Zelda lighting study</a>.</p>
       <p>Captures show the running English 0.10.1 interface. Seven presentation copies have the highlighted pointer removed using clean areas from native captures of the same session; no AI-generated pixels were used in the final images. Every decoded pixel outside the declared edit regions was verified unchanged. The originals remain preserved with the acceptance evidence; the fourth capture is unchanged.</p>
     </section>
 
-    <a class="next-project wrap" href="aovguard.html"><div><small>NEXT PROJECT</small><h2>AOVGuard</h2></div><span aria-hidden="true">↗</span></a>
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <a class="next-project wrap" href="lighting.html"><div><small>NEXT PROJECT</small><h2>Broken Horizons</h2></div><span aria-hidden="true">↗</span></a>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -201,9 +203,9 @@
   </main>
 
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

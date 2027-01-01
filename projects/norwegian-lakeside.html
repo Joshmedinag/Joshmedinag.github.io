@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
   <meta name="description" content="Norwegian Lakeside by Joshua Medina — a cinematic environment lighting study balancing warm natural light, atmospheric depth and reflective water across interior and exterior shots.">
   <title>Norwegian Lakeside — Joshua Medina</title>
@@ -13,39 +13,42 @@
   <meta property="og:description" content="Norwegian Lakeside by Joshua Medina — a cinematic environment lighting study balancing warm natural light, atmospheric depth and reflective water across interior and exterior shots.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/norwegian-lakeside.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/nordic-main.jpg">
-  <meta property="og:image:alt" content="Norwegian Lakeside — Joshua Medina">
+  <meta property="og:image:alt" content="Warm sunlight on a lakeside cabin with a grass roof and a line of hills fading into haze">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
+  <script src="../js/poster-loading.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work" class="active" aria-current="location">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
 
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All work</a>
       <div class="project-title-row">
-        <div class="project-heading"><h1>Norwegian Lakeside<span class="title-dot">.</span></h1><p class="project-discipline">Environment lighting</p></div>
+        <div class="project-heading"><h1>Norwegian <em>Lakeside</em></h1><p class="project-discipline">Environment lighting</p></div>
         <div class="project-intro-copy">
-          <p class="project-lede">Natural light, reflective water and a warm cabin interior connect a quiet Nordic landscape.</p>
+          <p class="project-lede">I carried the same low sun from the lakeshore into the cabin, keeping the red walls and timber interior readable against the bright water.</p>
           <p class="project-contribution"><span>My contribution</span> Lighting · look development · cinematic composition</p>
         </div>
       </div>
@@ -56,11 +59,11 @@
     </section>
 
     <figure class="project-video wrap project-lead-media">
-      <video controls playsinline preload="metadata" poster="../images/nordic-main.jpg" width="1920" height="1080" aria-label="Norwegian Lakeside featured cabin shot">
+      <video controls playsinline preload="none" poster="../images/thumbs/nordic-main-1200.webp" width="1920" height="1080" aria-label="Norwegian Lakeside featured cabin shot">
         <source src="../assets/video/nordic-breakdown.mp4" type="video/mp4">
         Your browser does not support embedded video. <a href="../assets/video/nordic-breakdown.mp4">Open the featured shot</a>.
       </video>
-      <figcaption>Featured lakeside shot · 9 seconds · 1920 × 1080</figcaption>
+      <figcaption>Featured lakeside shot · 0:09 · Silent · 1080p</figcaption>
       <a class="inline-link" href="../assets/video/nordic-breakdown.mp4" target="_blank" rel="noopener noreferrer">Open the featured shot <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </figure>
 
@@ -76,17 +79,10 @@
       <a href="#final-title">Final film</a><a href="#overview-title">Approach</a><a href="#shots-title">Shot studies</a><a href="#credits-title">Credits</a>
     </nav>
 
-    <div class="project-video-links wrap">
-      <p>The principal shot establishes the cabin as a small, lived-in point of warmth within a broad landscape of water, rock and forest.</p>
-      <nav class="project-jumps" aria-label="Norwegian Lakeside sections">
-        <a href="#approach">Lighting approach ↓</a><a href="#shots">Shot collection ↓</a><a href="#credits">Credits ↓</a>
-      </nav>
-    </div>
-
     <section class="project-story wrap" id="approach" aria-labelledby="overview-title">
       <div><p class="eyebrow">Overview</p></div>
       <div class="story-copy">
-        <h2 id="overview-title">Natural light with a clear visual hierarchy.</h2>
+        <h2 id="overview-title">Keeping the cabin in focus</h2>
         <p>Norwegian Lakeside explores a grounded daylight look across a complete environment. The lighting uses the bright sky and water as broad sources, while the cabin, trees and shoreline create darker anchors that keep each composition readable.</p>
         <p>The shots move from the scale of the lake to the detail of the cabin and finally into the interior. Warm sunlight, soft atmospheric falloff and controlled reflections give the sequence continuity while allowing every viewpoint to have its own focal point.</p>
       </div>
@@ -112,11 +108,11 @@
 
     <section class="project-gallery wrap" aria-label="Norwegian Lakeside final frames">
       <figure>
-        <a class="image-detail-link" href="../images/nordic-wide.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/nordic-wide.jpg" alt="Wide view across a reflective lake toward a small red cabin beneath forested mountains" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/nordic-wide.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/nordic-wide-1200.webp" srcset="../images/thumbs/nordic-wide-640.webp 640w, ../images/thumbs/nordic-wide-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Wide view across a reflective lake toward a small red cabin beneath forested mountains" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Environmental scale</h2><p>The wide shot makes the cabin a small focal point against the lake and mountain silhouette.</p></figcaption>
       </figure>
       <figure>
-        <a class="image-detail-link" href="../images/nordic-interior.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/nordic-interior.jpg" alt="Warm cabin interior with sunlight entering through open doors and windows" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/nordic-interior.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/nordic-interior-1200.webp" srcset="../images/thumbs/nordic-interior-640.webp 640w, ../images/thumbs/nordic-interior-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Warm cabin interior with sunlight entering through open doors and windows" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Interior continuity</h2><p>Warm directional light connects the quiet interior to the brighter landscape beyond the doorway.</p></figcaption>
       </figure>
     </section>
@@ -126,32 +122,32 @@
       <p class="reference-intro">The additional shots test the same lighting language across architecture, interior space and landscape-scale compositions.</p>
       <div class="project-video-grid">
         <figure>
-          <video controls playsinline preload="none" poster="../images/nordic-exterior.jpg" width="1920" height="1080" aria-label="Norwegian Lakeside cabin terrace exterior">
+          <video controls playsinline preload="none" poster="../images/thumbs/nordic-exterior-240.webp" data-poster="../images/thumbs/nordic-exterior-1200.webp" width="1920" height="1080" aria-label="Norwegian Lakeside cabin terrace exterior">
             <source src="../assets/video/nordic-exterior.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/nordic-exterior.mp4">Open the exterior shot</a>.
           </video>
-          <figcaption><h3>Cabin terrace</h3><p>Direct sun defines the weathered wood, grass roof and path while the lake opens the composition toward the distance.</p></figcaption>
+          <figcaption><h3>Cabin terrace · 0:09 · Silent</h3><p>Direct sun defines the weathered wood, grass roof and path while the lake opens the composition toward the distance.</p></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="../images/nordic-interior.jpg" width="1920" height="1080" aria-label="Norwegian Lakeside cabin interior">
+          <video controls playsinline preload="none" poster="../images/thumbs/nordic-interior-240.webp" data-poster="../images/thumbs/nordic-interior-1200.webp" width="1920" height="1080" aria-label="Norwegian Lakeside cabin interior">
             <source src="../assets/video/nordic-interior.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/nordic-interior.mp4">Open the interior shot</a>.
           </video>
-          <figcaption><h3>Interior daylight</h3><p>Window and doorway light reveal the furniture and floor while the darker room frames the exterior view.</p></figcaption>
+          <figcaption><h3>Interior daylight · 0:08 · Silent</h3><p>Window and doorway light reveal the furniture and floor while the darker room frames the exterior view.</p></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="../images/nordic-wide.jpg" width="1920" height="1080" aria-label="Norwegian Lakeside wide view across the water">
+          <video controls playsinline preload="none" poster="../images/thumbs/nordic-wide-240.webp" data-poster="../images/thumbs/nordic-wide-1200.webp" width="1920" height="1080" aria-label="Norwegian Lakeside wide view across the water">
             <source src="../assets/video/nordic-wide.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/nordic-wide.mp4">Open the wide lake shot</a>.
           </video>
-          <figcaption><h3>Across the lake</h3><p>Water occupies the foreground and carries the light toward the distant cabin, reinforcing scale and isolation.</p></figcaption>
+          <figcaption><h3>Across the lake · 0:08 · Silent</h3><p>Water occupies the foreground and carries the light toward the distant cabin, reinforcing scale and isolation.</p></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="../images/nordic-cabin.jpg" width="1920" height="1080" aria-label="Norwegian Lakeside cabin approach from the water">
+          <video controls playsinline preload="none" poster="../images/thumbs/nordic-cabin-240.webp" data-poster="../images/thumbs/nordic-cabin-1200.webp" width="1920" height="1080" aria-label="Norwegian Lakeside cabin approach from the water">
             <source src="../assets/video/nordic-cabin.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/nordic-cabin.mp4">Open the cabin approach</a>.
           </video>
-          <figcaption><h3>Cabin approach</h3><p>A closer water-level view places the cabin against the trees and uses reflected highlights to lead into the frame.</p></figcaption>
+          <figcaption><h3>Cabin approach · 0:10 · Silent</h3><p>A closer water-level view places the cabin against the trees and uses reflected highlights to lead into the frame.</p></figcaption>
         </figure>
       </div>
     </section>
@@ -164,8 +160,8 @@
 
     <a class="next-project wrap" href="snow-environment.html"><div><small>NEXT PROJECT</small><h2>Snowbound Environment</h2></div><span aria-hidden="true">↗</span></a>
 
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -174,9 +170,9 @@
   </main>
 
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

@@ -290,7 +290,7 @@ function selectStage(index) {
   const fileName = s.file + '.png';
   $('#save-pass').href = stills + fileName;
   $('#save-pass').download = fileName;
-  playPass.setAttribute('aria-label', 'Play from ' + s.title + ' at ' + code(s.start));
+  playPass.setAttribute('aria-label', 'Play from here, ' + s.title + ' at ' + code(s.start));
   [...strip.children].forEach((b, i) => {
     b.setAttribute('aria-pressed', String(i === index));
     b.tabIndex = i === index ? 0 : -1;

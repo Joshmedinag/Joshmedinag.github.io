@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vi on Guard · Joshua Medina · 3D Character Animator</title>
 <meta name="description" content="Joshua Medina, 3D Character Animator. Watch Vi ease her guard and compare the clay animation with the final render. Animation, lighting and compositing in Blender.">
-<meta name="theme-color" content="#0d1013">
+<meta name="theme-color" content="#121211">
 <meta property="og:title" content="Vi on Guard · Joshua Medina · 3D Character Animator">
 <meta name="author" content="Joshua Medina">
 <meta property="og:type" content="article">
@@ -16,28 +16,43 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://joshmedinag.github.io/projects/vi.html">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../css/vi.css?v=acting-2">
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <link rel="stylesheet" href="../css/vi.css?v=frame-02">
 <link rel="preload" href="../assets/vi/final.webp" as="image">
-<script defer src="../js/vi.js?v=acting-3"></script>
+<script defer src="../js/vi.js?v=frame-02"></script>
 </head>
 <body id="top">
-<a href="#plano" class="skip">Skip to the shot</a>
-<header class="wrap">
-  <a class="signature" href="../index.html" aria-label="Joshua Medina, portfolio home">
-    <svg viewBox="0 0 49 33" fill="currentColor" aria-hidden="true"><path d="M13 1h7l-6.3 21C11.4 30 7.5 32 .5 32L2 26c3-.4 4.2-1.4 5.1-4.3L13 1Z"/><path d="M23 1h5l2.5 17L43 1h5L39 32h-6l4.9-16.4L28 29h-1.3l-2.5-13.5L19.5 32H13Z"/></svg>
-    <span>Joshua Medina<small>3D Character Animator</small></span>
-  </a>
-  <a class="work-link" href="../index.html#work"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3l-7 7 7 7M2 10h16"/></svg>All work</a>
-  <button id="menu" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
-  <nav id="sections" aria-label="Project sections"><a href="#actuacion" class="optional">Animation</a><a href="#luces">Passes</a><a href="#breakdown">Breakdown</a><a class="optional" href="#production">Production notes</a><a class="optional" href="#creditos">Credits &amp; CV</a></nav>
-</header>
-<main>
-  <section id="plano" class="hero" aria-labelledby="project">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+    <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="../index.html#work" class="active" aria-current="location">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
+      <a href="../index.html#showreel">Showreel</a>
+      <a href="../index.html#about">About</a>
+      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="project-main" id="main">
+    <div class="vi-study">
+  <div class="vi-title wrap">
+    <h1 id="project">Vi <em>on Guard</em></h1>
+    <div><strong>Joshua Medina · 3D Character Animator</strong><p>A personal study inspired by Arcane</p></div>
+  </div>
+  <section id="plano" class="vi-shot wrap" aria-labelledby="project">
     <video id="film" controls preload="none" playsinline width="1920" height="804" poster="../assets/vi/final.webp" aria-label="Vi on Guard. Final shot with sound." aria-describedby="descr"><source src="../assets/vi/vi.mp4" type="video/mp4"><a href="../assets/vi/vi.mp4">Watch Vi on Guard</a></video>
     <div class="cover" hidden>
       <div class="title">
-        <h1 id="project">Vi <em>on guard</em></h1>
-        <p class="meta byline">A personal study inspired by Arcane</p>
         <button id="watch" class="play" type="button"><span class="playicon"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2.9v14.2l12-7.1z"/></svg></span><span class="playlabel">Play shot</span> <small>00:09</small></button>
       </div>
     </div>
@@ -49,6 +64,10 @@
       <small>Cycles <b>·</b> 24 fps</small>
       <a href="#creditos">Credits &amp; CV <span aria-hidden="true">↓</span></a>
     </div>
+  </div>
+  <div class="vi-sections wrap">
+  <button id="menu" type="button" aria-expanded="false" aria-controls="sections" hidden>Project sections <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
+  <nav id="sections" aria-label="Project sections"><a href="#actuacion" class="optional">Animation</a><a href="#luces">Passes</a><a href="#breakdown">Breakdown</a><a class="optional" href="#production">Production notes</a><a class="optional" href="#creditos">Credits &amp; CV</a></nav>
   </div>
   <section class="chapter wrap" id="actuacion" aria-labelledby="performance">
     <div class="heading">
@@ -85,8 +104,8 @@
           <input id="study-position" type="range" min="1" max="214" value="1" step="1" aria-label="Animation frame" aria-controls="gray">
           <span id="study-frame" aria-hidden="true">F001</span>
           <div id="rates" role="group" aria-label="Animation study playback speed">
-            <button type="button" data-speed="1" aria-pressed="true" aria-label="Normal speed">1×</button>
-            <button type="button" data-speed="0.5" aria-pressed="false" aria-label="Half speed">0.5×</button>
+            <button type="button" data-speed="1" aria-pressed="true" aria-label="1× normal speed">1×</button>
+            <button type="button" data-speed="0.5" aria-pressed="false" aria-label="0.5× half speed">0.5×</button>
           </div>
           <button id="study-expand" type="button" hidden aria-label="Full screen" aria-controls="gray"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V3h5m6 0h5v5m0 4v5h-5m-6 0H2v-5"/></svg></button>
         </div>
@@ -102,10 +121,10 @@
           <p id="acting-note" aria-live="polite">Watch the space between her gloves. As her guard relaxes, you can see the smile forming.</p>
         </div>
         <div id="cues" role="group" aria-label="Replay a gesture" hidden>
-          <button type="button" data-f="37"><span>F037</span>Blink</button>
-          <button type="button" data-f="91"><span>F091</span>Guard shift</button>
-          <button type="button" data-f="139"><span>F139</span>Half-smile</button>
-          <button type="button" data-f="168"><span>F168</span>Exhale</button>
+          <button type="button" data-f="37"><span>F037</span> Blink</button>
+          <button type="button" data-f="91"><span>F091</span> Guard shift</button>
+          <button type="button" data-f="139"><span>F139</span> Half-smile</button>
+          <button type="button" data-f="168"><span>F168</span> Exhale</button>
         </div>
       </div>
     </div>
@@ -133,14 +152,14 @@
       <div class="pass-id"><span id="number">12 / 13</span><span id="kind">Cycles render</span></div>
       <p id="note" aria-live="polite">This is the Cycles render. Drag the divider across the crystal and watch the blue spread onto the edge of the glove.</p>
       <div class="pass-actions">
-        <a class="textlink" id="solo" href="../assets/vi/base.webp" target="_blank" rel="noopener">Open image <span aria-hidden="true">↗</span></a>
+        <a class="textlink" id="solo" href="../assets/vi/base.webp" target="_blank" rel="noopener noreferrer">Open image <span aria-hidden="true">↗</span></a>
         <button class="textlink" id="infilm" type="button" hidden>Find in breakdown <span aria-hidden="true">↓</span></button>
       </div>
     </div>
     <details class="passprep"><summary>How I prepared the passes</summary>
       <p>I lit a gray version of Vi with four soft lights to check the motion. For the lighting study, I grouped the lights in Cycles by what they illuminate. I denoised each group and adjusted its exposure so you can see the detail against black.</p>
       <p>These three views explain the blue around Vi. Mist tells me how far away a surface is. Volume shows the light in the air. Bounce Mask is the custom output I used to put a little of that blue on her cheek and neck.</p>
-      <div class="minipasses"><figure><a href="../assets/vi/mist.webp" target="_blank" rel="noopener"><img src="../assets/vi/mist.webp" loading="lazy" alt="A dark silhouette of Vi against a pale depth gradient." width="1920" height="804"></a><figcaption>Mist <span>Depth pass</span></figcaption></figure><figure><a href="../assets/vi/fog.webp" target="_blank" rel="noopener"><img src="../assets/vi/fog.webp" loading="lazy" alt="Blue skylight scattered through the air behind Vi." width="1920" height="804"></a><figcaption>Volume <span>Volume Direct</span></figcaption></figure><figure><a href="../assets/vi/reflejo.webp" target="_blank" rel="noopener"><img src="../assets/vi/reflejo.webp" loading="lazy" alt="A white mask covering part of the cheek and neck." width="1920" height="804"></a><figcaption>Bounce Mask <span>Custom AOV</span></figcaption></figure></div>
+      <div class="minipasses"><figure><a href="../assets/vi/mist.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vi/mist.webp" loading="lazy" alt="A dark silhouette of Vi against a pale depth gradient." width="1920" height="804"></a><figcaption>Mist <span>Depth pass</span></figcaption></figure><figure><a href="../assets/vi/fog.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vi/fog.webp" loading="lazy" alt="Blue skylight scattered through the air behind Vi." width="1920" height="804"></a><figcaption>Volume <span>Volume Direct</span></figcaption></figure><figure><a href="../assets/vi/reflejo.webp" target="_blank" rel="noopener noreferrer"><img src="../assets/vi/reflejo.webp" loading="lazy" alt="A white mask covering part of the cheek and neck." width="1920" height="804"></a><figcaption>Bounce Mask <span>Custom AOV</span></figcaption></figure></div>
       <p class="adjust">Display adjustments in stops &nbsp; · &nbsp; Key +1 &nbsp; / &nbsp; Fill and Eye +2 &nbsp; / &nbsp; Rim and Metal +1.5 &nbsp; / &nbsp; Volume +1.2</p>
     </details>
     <noscript><ol><li><a href="../assets/vi/clay.webp">Clay Render</a> — I used the clay render to check the weight of the blue glove. As Vi eases her guard, her wrist follows her shoulder by two frames.</li><li><a href="../assets/vi/color.webp">Diffuse Color</a> — The warm strokes on the cheekbone are part of the skin material. I anchored them to the mesh so they move with the smile.</li><li><a href="../assets/vi/mist.webp">Mist</a> — I used this depth gradient to soften the garage. The dark shape protects Vi’s face and the fine tips of her hair.</li><li><a href="../assets/vi/fog.webp">Volume</a> — The patch of blue just behind her head comes from the skylight scattering through the haze.</li><li><a href="../assets/vi/key.webp">Key Light</a> — The window catches the bridge of her nose. I kept the shadow from her fringe across the brow.</li><li><a href="../assets/vi/fill.webp">Fill Light</a> — The corner of her mouth was my guide. As soon as I could see it lift, I stopped adding fill.</li><li><a href="../assets/vi/eye.webp">Eye Light</a> — I kept the glints small. The shadow from the upper lid still cuts across each iris.</li><li><a href="../assets/vi/rim.webp">Rim Light</a> — Magenta catches the top of her hair. I let a few tips pick up the cool light and left gaps along the edge.</li><li><a href="../assets/vi/metal.webp">Metal Reflections</a> — I widened the reflection on the hinge until I could read the curve of the brass. These are the lights I aimed at the gloves.</li><li><a href="../assets/vi/emission.webp">Emission</a> — That little sliver at the bottom right is the crystal. The halo around it comes later, in compositing.</li><li><a href="../assets/vi/reflejo.webp">Bounce Mask</a> — White marks the parts of the cheek and neck where I let the blue from the glove reach her skin.</li><li><a href="../assets/vi/base.webp">Combined</a> — This is the Cycles render. Drag the divider across the crystal and watch the blue spread onto the edge of the glove.</li><li><a href="../assets/vi/final.webp">Final Comp</a> — I checked the finished frame at playback size. I wanted to catch the smile even with the glove at full charge.</li></ol></noscript>
@@ -212,27 +231,34 @@
     </div>
     <div class="assets">
       <h3>Asset credits</h3>
-      <p><a href="https://www.cgtrader.com/free-3d-models/character/woman/arcane-vi-rig-for-blender">Vi character model, rig and gauntlets</a> by XPea</p>
-      <p><a href="https://www.cgtrader.com/free-3d-models/exterior/industrial-exterior/free-underground-garage-3d-model-textured">Underground Garage</a> by Rention</p>
+      <p><a href="https://www.cgtrader.com/free-3d-models/character/woman/arcane-vi-rig-for-blender" target="_blank" rel="noopener noreferrer">Vi character model, rig and gauntlets</a> by XPea</p>
+      <p><a href="https://www.cgtrader.com/free-3d-models/exterior/industrial-exterior/free-underground-garage-3d-model-textured" target="_blank" rel="noopener noreferrer">Underground Garage</a> by Rention</p>
     </div>
-    <div class="links" id="contact">
+    <div class="links">
       <a href="mailto:joshalexmedina@hotmail.com">joshalexmedina@hotmail.com <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
-      <a href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina’s 3D Character Animator CV (PDF, new tab)">View animation CV <span class="format">PDF</span> <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
+      <a href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View animation CV PDF for Joshua Medina, 3D Character Animator, in a new tab">View animation CV <span class="format">PDF</span> <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
     </div>
     <div class="colophon">
       <p>Independent study inspired by <em>Arcane</em>. Vi belongs to Riot Games.</p>
       <a href="#top" class="textlink">Back to the shot <span aria-hidden="true">↑</span></a>
     </div>
   </section>
-  <a class="next-project wrap" href="lighting.html">
-    <div><small>Next project</small><h2>Broken Horizons</h2></div>
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19 19 5M5 5h14v14"/></svg>
-  </a>
-</main>
-<footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    </div>
+    <a class="next-project wrap" href="zelda.html"><div><small>NEXT PROJECT</small><h2>Zelda and the Master Sword</h2></div><span aria-hidden="true">↗</span></a>
+
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p><p><a class="inline-link" href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View animation CV PDF for Joshua Medina, 3D Character Animator, in a new tab">View animation CV PDF <span aria-hidden="true">↗</span></a></p></div>
+      <div class="project-contact-actions">
+        <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2027</span> Joshua Medina</p><p class="footer-role">3D Character Animator<br>Lighting &amp; Compositing</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View 3D Character Animator CV (PDF, new tab)">View CV <span aria-hidden="true">↗</span></a><a href="mailto:joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_3D_Character_Animator_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV for 3D character animation in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
+  <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>
 </html>

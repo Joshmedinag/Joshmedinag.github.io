@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
-  <meta name="description" content="AOVGuard 1.4.0rc1 by Joshua Medina. Verified OpenEXR and AOV quality control with real Maya and Venator renders. Manual Windows review remains pending.">
+  <meta name="description" content="Joshua Medina’s Python tool for reviewing EXR sequences. AOVGuard locates unexpected luminance changes by frame and render pass before compositing.">
   <title>AOVGuard — Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/aovguard.html">
   <link rel="alternate" hreflang="en" href="https://joshmedinag.github.io/projects/aovguard.html">
   <link rel="alternate" hreflang="es" href="https://joshmedinag.github.io/projects/aovguard-es.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AOVGuard — Joshua Medina">
-  <meta property="og:description" content="Release candidate 1.4.0rc1: 1041 tests passed, real-render CLI/Qt acceptance and traceable screenshots. Manual Windows review is pending.">
+  <meta property="og:description" content="AOVGuard processed 144 Venator frames and traced unusual changes in the lighting passes to individual frames.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/aovguard.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/aovguard-rc1-20261019/02-venator-metricas.png">
   <meta property="og:image:alt" content="Automated AOVGuard Qt capture showing 144 processed Venator frames and two expected warnings">
@@ -20,33 +20,35 @@
   <meta property="og:locale:alternate" content="es_MX">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
   <link rel="stylesheet" href="../css/aovguard-case.css?v=20261023-evidence">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261019-aovguard-i18n" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab" class="active" aria-current="location">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
   <main class="project-main aovguard-case" id="main">
     <div class="wrap aovguard-topline">
       <div class="case-topline">
-        <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+        <a class="back-link" href="../index.html#pipeline-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Technical art &amp; pipeline</a>
         <nav class="case-language-nav" aria-label="Case study language">
           <a href="aovguard.html" lang="en" hreflang="en" aria-current="page">English</a>
           <a href="aovguard-es.html" lang="es" hreflang="es">Español</a>
@@ -56,7 +58,7 @@
     <div class="aovguard-opening wrap">
       <div class="project-intro">
         <h1>AOVGuard<span class="title-dot">.</span></h1>
-        <p class="project-lede">Find technical problems in EXR render sequences before compositing.</p>
+        <p class="project-lede">I built a Python tool that takes artists from a warning in an EXR sequence to the exact frame and render pass.</p>
         <p class="aovguard-authorship"><strong>My contribution</strong> Product design · pipeline architecture · Python development</p>
       <div class="project-actions">
         <a class="button button-primary" href="https://github.com/Joshmedinag/AOVGuard" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -67,10 +69,10 @@
       <span class="aovguard-crop-label">Select the capture to inspect the chart and metrics</span>
       <a class="image-detail-link aovguard-chart-detail" aria-label="Open the full AOVGuard interface capture" href="../images/aovguard-rc1-20261019/02-venator-metricas.png" target="_blank" rel="noopener noreferrer"><img src="../images/aovguard-rc1-20261019/02-venator-metricas.png" alt="AOVGuard luminance chart and metrics for 144 Venator master frames, with 18 color AOVs and two expected warnings" width="1460" height="908" fetchpriority="high"></a>
       <figcaption>
-        <p>Venator: 144 frames, two expected warnings. Automated capture; manual review pending.</p>
+        <p>Venator · 144 frames processed · 2 expected warnings · 0 read failures</p>
         <details class="aovguard-capture-details">
           <summary>Capture scope and method</summary>
-          <p>Venator master, frames 1065-1208: 144/144 processed, 55 channels and 18 color AOVs. Two expected warnings, no read failures. Automated Qt offscreen capture from the installed 1.4.0rc1 wheel, 19 October 2026. Local paths are cropped out; this is not manual acceptance.</p>
+          <p>Frames 1065–1208 contained 55 channels and 18 colour AOVs. The automated test captured this view on 19 October 2026 using Qt in offscreen mode and the installed 1.4.0rc1 package. Local file paths are cropped out.</p>
         </details>
       </figcaption>
     </figure>
@@ -78,12 +80,12 @@
 
     <section class="aovguard-summary wrap" aria-labelledby="overview-title">
       <div class="aovguard-result-copy">
-        <h2 id="overview-title">Real renders, traceable findings.</h2>
-        <p>144 Venator master frames processed with two expected warnings and no read failures. One real Maya frame also checked colour, technical and Cryptomatte handling.</p>
+        <h2 id="overview-title">Which pass changed?</h2>
+        <p>The saved Venator report flags a change in the sun key at frame 1065. On a separate Maya frame, AOVGuard excluded eight Cryptomatte passes from the brightness check and flagged an empty volume pass.</p>
       </div>
       <div class="aovguard-release">
-      <p class="project-context">Release candidate 1.4.0rc1. Verification recorded on 19 October 2026. Open-source MSc project, MIT License.</p>
-      <p class="aovguard-status" data-aovguard-manual-status><strong>Manual Windows review pending.</strong> Automated acceptance passed. This remains a release candidate, not stable 1.4.0.</p>
+      <p class="project-context">Release candidate 1.4.0rc1 · 19 October 2026 · MSc project · MIT licence</p>
+      <p class="aovguard-status" data-aovguard-manual-status><strong>Automated checks passed.</strong> Manual Windows review pending.</p>
       </div>
     </section>
     <nav class="case-nav wrap" aria-label="On this project">
@@ -93,20 +95,20 @@
     <section class="aovguard-decisions wrap" aria-labelledby="decisions-title">
       <h2 id="decisions-title">Three decisions behind the tool.</h2>
       <div class="aovguard-decision-list">
-        <article class="aovguard-decision"><h3>Structure before assumptions</h3><p>Channels and metadata establish how each AOV is handled. Colour, technical, Cryptomatte and unknown data retain appropriate diagnostics without forcing one interpretation onto every pass.</p></article>
-<article class="aovguard-decision"><h3>Find the exact frame</h3><p>Robust temporal statistics expose unusual luminance changes. Charts, an ordered Outliers view and Locate Selected Frame connect an aggregate warning to its evidence.</p></article>
-<article class="aovguard-decision"><h3>Ready for automation</h3><p>GUI and CLI share the same typed models, while strict reports, baseline comparison, deterministic exit codes and bounded discovery support publishing checks.</p></article>
+        <article class="aovguard-decision"><h3>Separate the passes</h3><p>Channel names and metadata distinguish colour from depth, normals and Cryptomatte IDs. Only colour passes contribute to the luminance check.</p></article>
+        <article class="aovguard-decision"><h3>Locate the frame</h3><p>The chart highlights unusual changes in brightness. Artists can select a point or an entry in the Outliers list and inspect the frame in context.</p></article>
+        <article class="aovguard-decision"><h3>Repeat the check</h3><p>The desktop app and command line share the same checks. JSON and HTML reports let artists compare a new render with a previous version.</p></article>
       </div>
     </section>
 
     <section class="project-gallery document-gallery wrap" aria-label="Dated AOVGuard render evidence and outlier illustration">
       <figure>
         <a class="image-detail-link" href="../images/aovguard-rc1-20261019/01-maya-metricas.png" target="_blank" rel="noopener noreferrer"><img src="../images/aovguard-rc1-20261019/01-maya-metricas.png" alt="Metrics for one Maya frame with seven color AOVs, eight Cryptomatte passes excluded from luminance, normal and depth diagnostics" width="1460" height="908" loading="lazy"></a>
-        <figcaption><h2>Maya and Cryptomatte separation</h2><p>One real frame, not a repeat of the historical 301-frame sequence: 56 channels, 17 AOVs, zero read failures or NaN/Inf. The empty <code>volume</code> warning is retained. Automated Qt offscreen capture, 19 October 2026; the source-path strip is removed.</p><span class="image-detail-hint">Select the image to view full size ↗</span></figcaption>
+        <figcaption><h2>Colour and Cryptomatte in Maya</h2><p>One frame contained 56 channels across 17 AOVs. The seven colour passes had no NaN or infinite values. An empty <code>volume</code> pass triggered a warning. Automated Qt capture, 19 October 2026, with the local path removed.</p><span class="image-detail-hint">Select the image to view full size ↗</span></figcaption>
       </figure>
       <figure>
         <a class="image-detail-link" href="../images/aovguard-rc1-20261019/03-venator-outliers-ilustracion.png" target="_blank" rel="noopener noreferrer"><img src="../images/aovguard-rc1-20261019/03-venator-outliers-ilustracion.png" alt="Saved Venator JSON report replay showing 15 AOV-frame outlier samples, with beauty_sun_key frame 1065 selected" width="1460" height="980" loading="lazy"></a>
-        <figcaption><h2>Outliers with exact-frame evidence</h2><p>15 AOV-frame samples across nine unique frames: six in <code>beauty_ship_diffuse</code> and nine in <code>beauty_sun_key</code>. This image is a saved-report replay in the rc1 interface, captured on 13 October 2026, not a new analysis or 15 confirmed defects. Automated navigation to frame 1065 passed on 19 October.</p><span class="image-detail-hint">Select the image to view full size ↗</span></figcaption>
+        <figcaption><h2>Two passes across nine frames</h2><p>This saved report shows six samples in <code>beauty_ship_diffuse</code> and nine in <code>beauty_sun_key</code> for artistic review. The screenshot shows a replay of the report on 13 October 2026. An automated check on 19 October confirmed navigation to frame 1065.</p><span class="image-detail-hint">Select the image to view full size ↗</span></figcaption>
       </figure>
     </section>
 
@@ -118,14 +120,18 @@
         <div><dt>Combined statement / branch coverage</dt><dd>96.34%</dd></div>
         <div><dt>Venator master frames processed</dt><dd>144/144</dd></div>
       </dl>
-      <p class="source-note">Source: the 19 October 2026 verification record and illustrated update report. The full locked suite ran on Windows/Python 3.12.12; Ruff and mypy passed. These are recorded AOVGuard results, not tests executed by this website. The separate published rc1 CI covered Windows/Linux and Python 3.11/3.12.</p>
-      <p class="source-note">Installed-wheel CLI/Qt acceptance checked one Maya frame and 144 Venator masters, semantic parity, unchanged baseline findings, JSON/HTML export, protected-destination rejection/retry, active cancellation, restart and process cleanup. The selected EXRs retained their names, sizes and <code>mtime_ns</code>; this repetition did not hash the entire render corpus.</p>
+      <p class="source-note">The 19 October 2026 verification covered one Maya frame and 144 Venator frames. The command line and Qt interface agreed on the results. The Windows suite ran on Python 3.12.12. Ruff and mypy passed. The separate continuous integration run covered Windows and Linux with Python 3.11 and 3.12.</p>
       <div class="aovguard-manual-note" role="note" aria-labelledby="manual-review-title">
-        <h3 id="manual-review-title">Manual Windows review is still pending</h3>
-        <p>Qt acceptance ran automatically offscreen, substituting file and message dialogs. A separate native review attempt could not bind the application's window through Computer Use after refresh and retry. It stopped before interaction; that tooling failure does not establish an AOVGuard defect.</p>
-        <p>Native dialogs, keyboard focus, Windows display scaling and closing during active work still need interactive review. No participant timings or SUS scores were collected. Expected warnings and outliers require artistic context; this is not production certification or a stable 1.4.0 release.</p>
+        <h3 id="manual-review-title">What still needs review</h3>
+        <p>Qt ran offscreen with simulated dialogs. Native dialogs, keyboard focus, display scaling and closing the app during analysis still need manual testing. Artists decide whether a flagged change was intentional.</p>
       </div>
       <p class="reference-links"><a href="../assets/documents/AOVGuard_revision_visual_2026-10-19_es.pdf" type="application/pdf" hreflang="es" target="_blank" rel="noopener noreferrer">Read illustrated verification report (Spanish PDF)<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <details class="technical-notes">
+        <summary>What the release checks covered</summary>
+        <p>The installed package passed export and baseline checks in the CLI and Qt. The tests also covered rejecting a protected destination, retrying the export, cancelling an analysis, restarting it and cleaning up worker processes.</p>
+        <p>The Maya test covered a single frame. An earlier run covered 301 frames. The selected EXRs retained their names, sizes and modification times. The test did not hash the full sequence. The saved Venator report identifies 15 samples for review across nine frames.</p>
+        <p>The native review stopped before the operator could connect to the window. No participant timings or usability scores were collected. These results cover the release candidate only.</p>
+      </details>
       <details class="technical-notes">
         <summary>Historical benchmark and current limits</summary>
         <p>A controlled benchmark used 12 generated 320 × 180 frames, five AOVs and 30 repetitions per strategy on one Windows workstation. Frame-first processing reduced application-level reader calls from 60 to 12 while preserving the output checksum. Median elapsed time changed from 0.4387 s to 0.1181 s; Python-tracked peak memory increased from about 5.55 MB to 11.08 MB.</p>
@@ -205,9 +211,9 @@
       <p>Developed as my Master’s project at Bournemouth University.</p>
       <p>Source code, documentation and release history: <a class="inline-link" href="https://github.com/Joshmedinag/AOVGuard" target="_blank" rel="noopener noreferrer">github.com/Joshmedinag/AOVGuard <span aria-hidden="true">↗</span></a></p>
     </section>
-    <a class="next-project wrap" href="raytracer.html"><div><small>NEXT PROJECT</small><h2>CPU Raytracer — Triforce</h2></div><span aria-hidden="true">↗</span></a>
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <a class="next-project wrap" href="farmflow.html"><div><small>NEXT PROJECT</small><h2>FarmFlow</h2></div><span aria-hidden="true">↗</span></a>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -215,9 +221,9 @@
     </section>
   </main>
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

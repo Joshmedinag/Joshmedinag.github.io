@@ -33,13 +33,17 @@
 
   const navigation = document.querySelector('.navigation');
   const navLinks = Array.from(navigation?.querySelectorAll('a') || []);
-  const activeNav = () => navLinks.find(link => link.classList.contains('active')) || navLinks[0];
+  const activeNav = () => navLinks.find(link => link.classList.contains('active'));
   const positionIndicator = link => {
-    if (!navigation || !link || innerWidth <= 1050) return;
+    if (!navigation || innerWidth <= 1050) return;
+    if (!link) {
+      navigation.style.setProperty('--nav-opacity', '0');
+      return;
+    }
     const navRect = navigation.getBoundingClientRect();
     const rect = link.getBoundingClientRect();
     navigation.style.setProperty('--nav-left', `${rect.left - navRect.left}px`);
-    navigation.style.setProperty('--nav-width', `${rect.width}px`);
+    navigation.style.setProperty('--nav-width', String(rect.width - 20));
     navigation.style.setProperty('--nav-opacity', '1');
   };
   document.fonts.ready.then(() => positionIndicator(activeNav()));
@@ -114,13 +118,36 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'gallery-viewer';
   dialog.setAttribute('aria-label', labels.gallery);
-  dialog.innerHTML = `<div class="viewer-toolbar"><p data-viewer-count aria-live="polite"></p><button type="button" data-viewer-close aria-label="${labels.closeGallery}">${labels.close}</button></div>
-    <div class="viewer-image-stage"><img data-viewer-image alt=""><p class="viewer-error" data-viewer-error hidden>${labels.imageError}</p></div>
-    <div class="viewer-caption"><div><h2 data-viewer-title></h2><p data-viewer-description></p><a data-viewer-original target="_blank" rel="noopener noreferrer">${labels.original}<span class="sr-only">${labels.newTab}</span></a></div><div class="viewer-navigation"><button type="button" data-viewer-previous aria-label="${labels.previous}">←</button><button type="button" data-viewer-next aria-label="${labels.next}">→</button></div></div>`;
+  dialog.innerHTML = `
+    <div class="viewer-image-stage">
+      <img data-viewer-image alt="">
+      <p class="viewer-error" data-viewer-error hidden>${labels.imageError}</p>
+    </div>
+    <div class="viewer-toolbar">
+      <button type="button" data-viewer-close aria-label="${labels.closeGallery}" autofocus><span>${labels.close}</span><span class="viewer-icon" aria-hidden="true">×</span></button>
+      <p data-viewer-count aria-live="polite" aria-atomic="true"></p>
+      <button type="button" data-viewer-details aria-expanded="false" aria-controls="viewer-details">${spanish ? 'Detalles' : 'Details'}</button>
+      <a data-viewer-original target="_blank" rel="noopener noreferrer" aria-label="${labels.original}${labels.newTab}"><span>${labels.original}</span><span class="viewer-icon" aria-hidden="true">↗</span></a>
+      <div class="viewer-navigation">
+        <button type="button" data-viewer-previous aria-label="${labels.previous}">←</button>
+        <button type="button" data-viewer-next aria-label="${labels.next}">→</button>
+      </div>
+    </div>
+    <section class="viewer-caption" id="viewer-details" aria-labelledby="viewer-title" tabindex="0">
+      <h2 id="viewer-title" data-viewer-title></h2>
+      <p data-viewer-description></p>
+    </section>`;
   document.body.append(dialog);
   dialog.querySelector('.viewer-navigation').hidden = links.length < 2;
   const viewerImage = dialog.querySelector('[data-viewer-image]');
   const viewerError = dialog.querySelector('[data-viewer-error]');
+  const details = dialog.querySelector('[data-viewer-details]');
+  const panel = dialog.querySelector('#viewer-details');
+  details.addEventListener('click', () => {
+    const expanded = details.getAttribute('aria-expanded') === 'true';
+    details.setAttribute('aria-expanded', String(!expanded));
+    panel.scrollTop = 0;
+  });
   let current = 0;
   let returnFocus;
   let originalOverflow;
@@ -130,10 +157,12 @@
     const img = link.querySelector('img');
     const figure = link.closest('figure');
     const caption = figure?.querySelector('figcaption');
-    const title = caption?.querySelector('h2,h3')?.textContent || img.alt;
-    const description = caption?.querySelector('p')?.textContent || (!caption?.querySelector('h2,h3') ? caption?.textContent : '') || '';
+    const heading = caption?.querySelector('h2,h3');
+    const title = heading?.textContent || img.alt;
+    const description = caption?.querySelector('p:not(.reference-label)')?.textContent || (!heading && caption?.textContent) || '';
     dialog.querySelector('[data-viewer-title]').textContent = title;
     dialog.querySelector('[data-viewer-description]').textContent = description;
+    panel.scrollTop = 0;
     dialog.querySelector('[data-viewer-count]').textContent = `${String(current + 1).padStart(2,'0')} / ${String(links.length).padStart(2,'0')}`;
     dialog.querySelector('[data-viewer-original]').href = link.href;
     viewerError.hidden = true;
@@ -157,6 +186,7 @@
       returnFocus = link;
       originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      details.setAttribute('aria-expanded', 'false');
       showImage(index);
       dialog.showModal();
     });

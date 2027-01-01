@@ -24,7 +24,7 @@
       document.body.classList.toggle('menu-open', open);
       if (open) nav.querySelector('a')?.focus();
     });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+    document.querySelectorAll('.site-header a').forEach(link => link.addEventListener('click', () => closeMenu()));
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu(true);
       if (event.key === 'Tab' && toggle.getAttribute('aria-expanded') === 'true') {
@@ -42,20 +42,19 @@
   }
 
   const sectionLinks = new Set(Array.from(document.querySelectorAll('.navigation a'), link => link.getAttribute('href')));
-  const sections = Array.from(document.querySelectorAll('main > section[id]')).filter(section => sectionLinks.has('#' + section.id));
-  if ('IntersectionObserver' in window && sections.length) {
+  const sections = Array.from(document.querySelectorAll('main > section[id]')).filter(section => section.id === 'home' || sectionLinks.has('#' + section.id));
+  if ('IntersectionObserver' in window && sections.length > 1) {
     const sectionVisibility = new Map(sections.map(section => [section, 0]));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => sectionVisibility.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0));
       const visible = Array.from(sectionVisibility.entries()).filter(([, ratio]) => ratio > 0).sort((a, b) => b[1] - a[1]);
-      if (!visible.length) return;
-      const current = '#' + visible[0][0].id;
+      const current = visible.length ? '#' + visible[0][0].id : null;
       document.querySelectorAll('.navigation a').forEach(link => {
         const active = link.getAttribute('href') === current;
         link.classList.toggle('active', active);
         if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
       });
-    }, { rootMargin: '-15% 0px -55% 0px', threshold: [0, 0.1, 0.3] });
+    }, { rootMargin: '-14% 0px -36% 0px', threshold: [0, 0.1, 0.3] });
     sections.forEach(section => observer.observe(section));
   }
 
@@ -84,7 +83,6 @@
         if (category === 'all') url.searchParams.delete('category'); else url.searchParams.set('category',category);
         history.replaceState(history.state,'',url);
       }
-      document.dispatchEvent(new CustomEvent('portfolio:workchange'));
     };
     workToolbar.hidden = false;
     buttons.forEach(button => button.addEventListener('click',() => filterWork(button.dataset.filter,true)));

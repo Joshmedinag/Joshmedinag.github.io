@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101315">
+  <meta name="theme-color" content="#121211">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="A six-second character lighting study of Zelda and the Master Sword. Watch the final shot, inspect the lighting passes and read about the animation, shading and compositing.">
   <title>Zelda and the Master Sword · Joshua Medina</title>
@@ -19,30 +19,38 @@
   <meta property="og:image:alt" content="Zelda lowers her gaze to the Master Sword resting across her palms against the turquoise sky.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../images/zelda/final-shot.webp?v=09" as="image">
-  <link rel="stylesheet" href="../css/zelda.css">
-  <script src="../js/zelda.js" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <link rel="stylesheet" href="../css/zelda.css?v=frame-02">
+  <script src="../js/zelda.js?v=frame-02" defer></script>
 </head>
-<body>
-  <a class="skip" href="#shot">Skip to the final shot</a>
-  <header class="mast" id="top">
-    <a class="identity" href="../index.html#home" aria-label="Joshua Medina, portfolio home">
-      <span class="monogram" aria-hidden="true">JM<i></i></span>Joshua Medina
-    </a>
-    <a class="all-work" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-    <nav aria-label="Project sections">
-      <a href="#shot">Shot</a>
-      <a href="#breakdown">Breakdown</a>
-      <a href="#process">Process</a>
-      <a href="#credits">Credits</a>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+    <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="../index.html#work" class="active" aria-current="location">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
+      <a href="../index.html#showreel">Showreel</a>
+      <a href="../index.html#about">About</a>
+      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
-    <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina’s Lighting TD CV in a new tab">CV ↗</a>
   </header>
-  <main id="main">
+
+  <main class="project-main" id="main">
+    <div class="zelda-study">
     <section id="shot" class="opening" aria-labelledby="title">
       <div class="heading">
-        <h1 id="title">Zelda <em>and the</em> Master Sword</h1>
+        <h1 id="title">Zelda <em>and the Master Sword</em></h1>
         <p class="facts">6 s <span>1920 × 1080</span> 24 fps</p>
       </div>
       <div class="media" data-player="hero">
@@ -54,6 +62,16 @@
       </div>
       <p class="sr" id="description">Zelda holds the damaged Master Sword across both palms. She blinks, lowers her gaze and lets the sword settle, then gently lifts it against the bright sky.</p>
     </section>
+
+    <div class="mast">
+    <nav aria-label="Project sections">
+      <a href="#shot">Shot</a>
+      <a href="#breakdown">Breakdown</a>
+      <a href="#process">Process</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <a class="download" href="../assets/zelda/shot.mp4" download="Zelda_Final_Shot.mp4">Final shot · MP4</a>
+    </div>
 
     <div class="reading intro">
       <section>
@@ -76,7 +94,7 @@
           <video id="cut" controls playsinline preload="none" width="1920" height="1080" poster="../images/zelda/final-shot.webp?v=09" src="../assets/video/zelda-breakdown.mp4?v=09" aria-label="Lighting breakdown, 22 seconds, silent" aria-describedby="cut-note">
             <a href="../assets/video/zelda-breakdown.mp4?v=09">Watch the lighting breakdown</a>
           </video>
-          <img id="still" hidden width="1920" height="1080" alt="">
+          <img id="still" hidden src="../images/zelda/final-shot.webp?v=09" width="1920" height="1080" alt="">
         </div>
       </div>
       <div id="now" class="now">
@@ -237,11 +255,11 @@
             <dt>My role</dt>
             <dd>Animation, lighting, look development, rendering and compositing. I also worked on the scripts that carried the lighting and grade through the shot.</dd>
             <dt>Character</dt>
-            <dd><a href="https://www.cgtrader.com/3d-models/character/fantasy-character/legend-of-zelda-tears-of-the-kingdom-zelda-zonai-dress">Zelda Zonai Dress, listed by Breakaway</a> on CGTrader. The supplied asset included the game rig and TGA textures.</dd>
+            <dd><a href="https://www.cgtrader.com/3d-models/character/fantasy-character/legend-of-zelda-tears-of-the-kingdom-zelda-zonai-dress" target="_blank" rel="noopener noreferrer">Zelda Zonai Dress, listed by Breakaway</a> on CGTrader. The supplied asset included the game rig and TGA textures.</dd>
             <dt>Sword</dt>
-            <dd><a href="https://sketchfab.com/3d-models/decayed-master-sword-60e9877e3fe843bf84ccf4ec0f6f4f79">Decayed Master Sword</a> by <a href="https://sketchfab.com/naviogutierrezdavid">ThatMelGuy</a> on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I imported the model and its PNG textures into Maya, rebuilt the shaders and lit the reflections.</dd>
+            <dd><a href="https://sketchfab.com/3d-models/decayed-master-sword-60e9877e3fe843bf84ccf4ec0f6f4f79" target="_blank" rel="noopener noreferrer">Decayed Master Sword</a> by <a href="https://sketchfab.com/naviogutierrezdavid" target="_blank" rel="noopener noreferrer">ThatMelGuy</a> on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. I imported the model and its PNG textures into Maya, rebuilt the shaders and lit the reflections.</dd>
             <dt>Reference &amp; sky</dt>
-            <dd>I studied the <a href="https://www.youtube.com/watch?v=Zf04u_1No1Y&amp;t=2591s">game cinematic at 43:11</a> in ToDo JR’s recording. I lit the scene with a solid color on the sky dome. I kept the visible sky from the reference still, used generative fill where the figure and sword had been and added an Arnold volume.</dd>
+            <dd>I studied the <a href="https://www.youtube.com/watch?v=Zf04u_1No1Y&amp;t=2591s" target="_blank" rel="noopener noreferrer">game cinematic at 43:11</a> in ToDo JR’s recording. I lit the scene with a solid color on the sky dome. I kept the visible sky from the reference still, used generative fill where the figure and sword had been and added an Arnold volume.</dd>
             <dt>Technical assistance</dt>
             <dd>I used OpenAI Codex to help with rig and shader scripting, animation refinements, render automation, the animated composite, quality checks, editing and this presentation.</dd>
           </dl>
@@ -251,17 +269,24 @@
     </div>
     <div class="continue">
       <a href="../index.html#work">All work</a>
-      <a href="vi.html" class="next-project">Next project · Vi on Guard <span aria-hidden="true">→</span></a>
+      <a href="#top">Back to top ↑</a>
     </div>
+    </div>
+    <a class="next-project wrap" href="raytracer.html"><div><small>NEXT PROJECT</small><h2>The Golden Triforce</h2></div><span aria-hidden="true">↗</span></a>
+
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
+      <div class="project-contact-actions">
+        <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer" id="contact">
-    <div class="credit"><a href="../index.html#home">Joshua Medina</a><span>Lighting TD / Compositor</span><span>Technical Artist / Pipeline TD</span></div>
-    <div class="end-links">
-    <a href="#top">Back to top</a>
-    <a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener" aria-label="View Joshua Medina’s CV (PDF, new tab)">Lighting TD CV ↗</a>
-    <a href="mailto:Joshalexmedina@hotmail.com">Email me</a>
-    <a class="download" href="../assets/zelda/shot.mp4" download="Zelda_Final_Shot.mp4">Final shot · MP4</a>
-    </div>
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
+    <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
+  <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>
 </html>

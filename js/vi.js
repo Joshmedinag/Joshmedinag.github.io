@@ -19,7 +19,7 @@ function updateHero(){
  cover.hidden=!phones.matches&&hero.classList.contains('playing');
  const verb=film.ended?'Replay':film.paused?'Play':'Pause';
  $('.playlabel').textContent=verb+' shot';
- watch.setAttribute('aria-label',verb+' shot');
+ watch.setAttribute('aria-label',verb+' shot 00:09');
  $('.playicon path').setAttribute('d',film.paused?'M5 2.9v14.2l12-7.1z':'M4 3h4v14H4ZM12 3h4v14h-4Z');
 }
 phones.addEventListener('change',()=>{toggleMenu(false);updateHero()});
@@ -45,7 +45,7 @@ films.forEach(v=>{
  if(v!==film && v!==gray)v.nextElementSibling.onclick=()=>{playVideo(v);v.focus({preventScroll:true})};
 });
 film.addEventListener('pause',updateHero);
-watch.onclick=()=>{if(film.paused){playVideo(film);if(!phones.matches)film.focus({preventScroll:true})}else film.pause()};
+watch.onclick=()=>{if(film.paused){playVideo(film);film.focus({preventScroll:true})}else film.pause()};
 hero.addEventListener('click',e=>{
  if(!hero.classList.contains('playing') && !e.target.closest('button') && (e.target===film||!phones.matches))playVideo(film)
 });
@@ -149,7 +149,6 @@ transport.onclick = toggleStudy;
 fullStudy.onclick = () => playGesture(0);
 cues.forEach(b => {
   b.setAttribute('aria-controls','gray acting-note');
-  b.setAttribute('aria-label','Play '+b.lastChild.textContent.trim().toLowerCase()+' around frame '+b.dataset.f);
   b.onclick = () => playGesture(Number(b.dataset.f));
 });
 rates.forEach(b => b.onclick = () => {
@@ -451,10 +450,10 @@ function choose(i){
  left.textContent=pair.title;right.textContent='Final Comp';
  left.classList.toggle('darkText',p.slug==='mist');
  note.textContent=p.note;$('#solo').href='../assets/vi/'+p.slug+'.webp';
- $('#solo').setAttribute('aria-label','View '+p.title+' at full size');
+ $('#solo').setAttribute('aria-label','Open image of '+p.title+' at full size');
  $('#number').textContent=String(i+1).padStart(2,'0')+' / 13';
  $('#kind').textContent=p.kind;
- jump.setAttribute('aria-label','Find '+p.title+' in the breakdown video');
+ jump.setAttribute('aria-label','Find in breakdown, '+p.title);
  range.value=({clay:54,color:55,mist:53,fog:77,key:44,fill:57,eye:65,rim:66,metal:86,emission:96,reflejo:66,base:72,final:0})[p.slug];
  draw();
 }
@@ -480,7 +479,7 @@ function selectReel(changeCut = false) {
   const name = cut === 'quick' ? 'Quick' : 'Extended';
   saveReel.href = source;
   saveReel.download = 'Joshua-Medina-Vi-Breakdown-V08-' + cut + suffix + '.mp4';
-  saveReel.setAttribute('aria-label', 'Download the ' + cut + ' breakdown');
+  saveReel.setAttribute('aria-label', 'Download video of the ' + cut + ' breakdown');
   $('#reel-time').textContent = '00:' + seconds;
   reel.setAttribute('aria-label', name + ' breakdown, ' + seconds + ' seconds. Thirteen passes at frame 139.');
 

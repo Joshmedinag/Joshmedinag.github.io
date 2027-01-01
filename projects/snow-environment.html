@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
   <meta name="description" content="Snowbound Environment by Joshua Medina — cinematic winter environment lighting in Unreal Engine with final colour correction in DaVinci Resolve.">
   <title>Snowbound Environment — Joshua Medina</title>
@@ -13,39 +13,42 @@
   <meta property="og:description" content="Snowbound Environment by Joshua Medina — cinematic winter environment lighting in Unreal Engine with final colour correction in DaVinci Resolve.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/snow-environment.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/snow-breakdown.jpg">
-  <meta property="og:image:alt" content="Snowbound Environment — Joshua Medina">
+  <meta property="og:image:alt" content="Tyre tracks and a timber fence lead into a snowy forest with misty mountains in the distance">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
+  <script src="../js/poster-loading.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work">Shots</a>
+      <a href="lighting.html" class="active" aria-current="location">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
 
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All work</a>
       <div class="project-title-row">
-        <div class="project-heading"><h1>Snowbound Environment<span class="title-dot">.</span></h1><p class="project-discipline">Environment lighting</p></div>
+        <div class="project-heading"><h1>Snowbound <em>Environment</em></h1><p class="project-discipline">Environment lighting</p></div>
         <div class="project-intro-copy">
-          <p class="project-lede">A winter landscape shaped through daylight, atmospheric depth, snowfall and a cinematic final grade.</p>
+          <p class="project-lede">I lit a 20-second pan in Unreal Engine and graded it in Resolve to hold detail in the snow and separate the distant peaks.</p>
           <p class="project-contribution"><span>My contribution</span> Lighting · look development · camera · colour correction</p>
         </div>
       </div>
@@ -55,11 +58,11 @@
       <h2 id="final-title">Winter in motion.</h2>
       <div class="project-video-grid">
         <figure>
-          <video controls playsinline preload="metadata" poster="../images/snow-main.jpg" width="1920" height="1080" aria-label="Final Snowbound Environment camera pan">
+          <video controls playsinline preload="none" poster="../images/thumbs/snow-main-1200.webp" width="1920" height="1080" aria-label="Final Snowbound Environment camera pan">
             <source src="../assets/video/snow-pan.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/snow-pan.mp4">Open the final camera pan</a>.
           </video>
-          <figcaption><h3>Final cinematic pan</h3><p>The completed 20-second shot, rendered in Unreal Engine and colour-corrected in DaVinci Resolve.</p></figcaption>
+          <figcaption><h3>Final cinematic pan · 0:20 · Silent</h3><p>The final shot, rendered in Unreal Engine and colour-corrected in DaVinci Resolve.</p></figcaption>
         </figure>
       </div>
       <p class="reference-intro">The moving camera reveals the finished lighting across the road, frozen water, tree line and distant mountains.</p>
@@ -74,20 +77,13 @@
     </section>
 
     <figure class="project-video wrap">
-      <video controls playsinline preload="none" poster="../images/snow-breakdown.jpg" width="1920" height="1080" aria-label="Breakdown of the Snowbound Environment transformation">
+      <video controls playsinline preload="none" poster="../images/thumbs/snow-breakdown-240.webp" data-poster="../images/thumbs/snow-breakdown-1200.webp" width="1920" height="1080" aria-label="Breakdown of the Snowbound Environment transformation">
         <source src="../assets/video/snow-breakdown.mp4" type="video/mp4">
         Your browser does not support embedded video. <a href="../assets/video/snow-breakdown.mp4">Open the environment breakdown</a>.
       </video>
-      <figcaption>Environment breakdown · 12 seconds · base environment to final snow-covered shot</figcaption>
+      <figcaption>Environment breakdown · 0:12 · Silent · From the base environment to the snow-covered shot.</figcaption>
       <a class="inline-link" href="../assets/video/snow-breakdown.mp4" target="_blank" rel="noopener noreferrer">Open the breakdown <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     </figure>
-
-    <div class="project-video-links wrap">
-      <p>The breakdown follows the final shot and shows the transformation as snow, weather and the finished lighting treatment are introduced.</p>
-      <nav class="project-jumps" aria-label="Snowbound Environment sections">
-        <a href="#approach">Lighting approach ↓</a><a href="#final">Final sequence ↓</a><a href="#studies">Shot studies ↓</a>
-      </nav>
-    </div>
 
     <div class="project-details wrap">
       <div class="project-meta">
@@ -100,9 +96,9 @@
     <section class="project-story wrap" id="approach" aria-labelledby="overview-title">
       <div><p class="eyebrow">Overview</p></div>
       <div class="story-copy">
-        <h2 id="overview-title">Keeping a bright winter scene dimensional.</h2>
-        <p>This project explores how lighting can turn a broad mountain environment into a readable cinematic image. The challenge was to preserve detail in the snow and sky while maintaining enough contrast to separate the foreground, frozen valley and distant peaks.</p>
-        <p>I used a cool daylight palette as the foundation, then shaped the image through value, shadow and atmospheric falloff. Dark trees and fencing frame the scene, brighter snow leads the eye through the landscape, and haze softens the background to reinforce scale.</p>
+        <h2 id="overview-title">Holding detail in bright snow</h2>
+        <p>The snow and sky were close in brightness. I used the tree line and dark fence posts to give the eye a path through the white foreground.</p>
+        <p>Cool daylight holds the foreground together. Haze progressively softens the frozen valley and the mountains behind it.</p>
       </div>
     </section>
 
@@ -126,11 +122,11 @@
 
     <section class="project-gallery wrap" aria-label="Snowbound Environment final frames">
       <figure>
-        <a class="image-detail-link" href="../images/snow-environment.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/snow-environment.jpg" alt="Snowy lakeside environment with foreground grass, trees and atmospheric mountain layers" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/snow-environment.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/snow-environment-1200.webp" srcset="../images/thumbs/snow-environment-640.webp 640w, ../images/thumbs/snow-environment-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Snowy lakeside environment with foreground grass, trees and atmospheric mountain layers" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Layered depth</h2><p>Foreground foliage, the frozen valley and softened mountains create three clear planes within the environment.</p></figcaption>
       </figure>
       <figure>
-        <a class="image-detail-link" href="../images/snowfall.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/snowfall.jpg" alt="Mountain forest environment during dense snowfall with softened distant silhouettes" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/snowfall.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/snowfall-1200.webp" srcset="../images/thumbs/snowfall-640.webp 640w, ../images/thumbs/snowfall-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Mountain forest environment during dense snowfall with softened distant silhouettes" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Weather and readability</h2><p>The denser snowfall changes contrast and visibility, shifting attention toward the nearer trees and terrain.</p></figcaption>
       </figure>
     </section>
@@ -140,18 +136,18 @@
       <p class="reference-intro">These additional views show how the lighting, weather and composition behave across different camera positions.</p>
       <div class="project-video-grid">
         <figure>
-          <video controls playsinline preload="none" poster="../images/snow-environment.jpg" width="1920" height="1080" aria-label="Snowbound Environment lakeside lighting study">
+          <video controls playsinline preload="none" poster="../images/thumbs/snow-environment-240.webp" data-poster="../images/thumbs/snow-environment-1200.webp" width="1920" height="1080" aria-label="Snowbound Environment lakeside lighting study">
             <source src="../assets/video/snow-environment.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/snow-environment.mp4">Open the lakeside study</a>.
           </video>
-          <figcaption><h3>Lakeside view</h3><p>A closer composition using vegetation and branches as a dark frame around the brighter snowfield and water.</p></figcaption>
+          <figcaption><h3>Lakeside view · 0:14 · Silent</h3><p>A closer composition using vegetation and branches as a dark frame around the brighter snowfield and water.</p></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="../images/snowfall.jpg" width="1920" height="1080" aria-label="Snowbound Environment heavy snowfall study">
+          <video controls playsinline preload="none" poster="../images/thumbs/snowfall-240.webp" data-poster="../images/thumbs/snowfall-1200.webp" width="1920" height="1080" aria-label="Snowbound Environment heavy snowfall study">
             <source src="../assets/video/snowfall.mp4" type="video/mp4">
             Your browser does not support embedded video. <a href="../assets/video/snowfall.mp4">Open the snowfall study</a>.
           </video>
-          <figcaption><h3>Heavy snowfall</h3><p>A weather variation where denser particles and softer background contrast create a more enclosed atmosphere.</p></figcaption>
+          <figcaption><h3>Heavy snowfall · 0:08 · Silent</h3><p>A weather variation where denser particles and softer background contrast create a more enclosed atmosphere.</p></figcaption>
         </figure>
       </div>
     </section>
@@ -162,10 +158,10 @@
       <p>Lighting and rendering completed in Unreal Engine. Final colour correction completed in DaVinci Resolve. This case study documents that lighting and finishing work; it does not attribute modelling or original environment-asset creation to me.</p>
     </section>
 
-    <a class="next-project wrap" href="renderman.html"><div><small>NEXT PROJECT</small><h2>RenderMan — Orange Study</h2></div><span aria-hidden="true">↗</span></a>
+    <a class="next-project wrap" href="going-merry.html"><div><small>NEXT PROJECT</small><h2>Going Merry Ocean Simulation</h2></div><span aria-hidden="true">↗</span></a>
 
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -174,9 +170,9 @@
   </main>
 
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

@@ -3,47 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
   <meta name="description" content="Joshua Medina's lighting, cinematography and render workflow for Broken Horizons, an Unreal Engine group cinematic inspired by Tout Quarry and Death Stranding.">
-  <title>Broken Horizons — Lighting &amp; Look Development — Joshua Medina</title>
+  <title>Broken Horizons — Unreal Engine Lighting &amp; Cinematography — Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/lighting.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Broken Horizons — Lighting &amp; Look Development — Joshua Medina">
+  <meta property="og:title" content="Broken Horizons — Unreal Engine Lighting &amp; Cinematography — Joshua Medina">
   <meta property="og:description" content="Joshua Medina's lighting, cinematography and render workflow for Broken Horizons, an Unreal Engine group cinematic inspired by Tout Quarry and Death Stranding.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/lighting.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/lighting-main.jpg">
-  <meta property="og:image:alt" content="Broken Horizons — Lighting &amp; Look Development — Joshua Medina">
+  <meta property="og:image:alt" content="Red flowers and a stone sculpture in the misty quarry of Broken Horizons">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
+  <script src="../js/film-cue.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work">Shots</a>
+      <a href="lighting.html" class="active" aria-current="page">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-      <div class="project-title-row"><div class="project-heading"><h1>Broken Horizons<span class="title-dot">.</span></h1><p class="project-discipline">Lighting &amp; look development</p></div><div class="project-intro-copy">
-          <p class="project-lede">Light, atmosphere and camera work that give an environment its emotional tone.</p>
-          <p class="project-contribution"><span>My contribution</span> Lighting · cinematography</p>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All work</a>
+      <div class="project-title-row"><div class="project-heading"><h1>Broken <em>Horizons</em></h1><p class="project-discipline">Unreal Engine · Cinematic lighting</p></div><div class="project-intro-copy">
+          <p class="project-lede">I developed lighting and camera setups for around 20 shots in Unreal Engine. Fourteen made the final film.</p>
+          <p class="project-contribution"><span>My contribution</span> Lighting · cinematography · rendering</p>
         </div>
       </div>
     </div>
@@ -53,12 +56,16 @@
     </section>
 
     <figure class="project-video wrap project-lead-media">
-      <video controls playsinline preload="metadata" poster="../images/lighting-main.jpg" width="1920" height="1080" aria-label="Broken Horizons final group film">
+      <video id="broken-horizons-film" controls playsinline preload="none" poster="../images/thumbs/lighting-main-1200.webp" width="1920" height="1080" aria-label="Broken Horizons final group film">
+        <source media="(max-width: 760px)" src="../assets/video/broken-horizons-720p.mp4" type="video/mp4">
         <source src="../assets/video/broken-horizons.mp4" type="video/mp4">
         Your browser does not support embedded video. <a href="../assets/video/broken-horizons.mp4">Open Broken Horizons</a>.
       </video>
-      <figcaption>Final group film · 1 min 58 sec, including titles and credits · 1080p / 24 fps</figcaption>
-      <a class="inline-link" href="../assets/video/broken-horizons.mp4" target="_blank" rel="noopener noreferrer">Open the film <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <figcaption class="film-caption">
+        <a class="film-cue inline-link" href="../assets/video/broken-horizons.mp4#t=65" aria-controls="broken-horizons-film"><time datetime="PT1M5S">01:05</time> Play the Roy Dog shot</a>
+        <p class="film-credit">Lighting, camera and rendering by Joshua Medina. Roy Dog sculpture by Youyang Dong.</p>
+        <p class="film-meta">1:58 · 24 fps · <a href="../assets/video/broken-horizons.mp4" target="_blank" rel="noopener noreferrer">Open film in 1080p <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+      </figcaption>
     </figure>
 
     <div class="project-details wrap">
@@ -70,21 +77,14 @@
     </div>
 
     <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#film-title">Cinematic</a><a href="#scope-title">Contribution</a><a href="#workflow-title">Workflow</a><a href="#references-title">References</a><a href="#credits-title">Credits</a>
+      <a href="#film-title">Cinematic</a><a href="#scope-title">Contribution</a><a href="#process">Process</a><a href="#workflow-title">Render settings</a><a href="#references-title">References</a><a href="#credits-title">Credits</a>
     </nav>
-
-    <div class="project-video-links wrap">
-      <p>A cinematic recreation of Tout Quarry Sculpture Park in Portland, Dorset.</p>
-      <nav class="project-jumps" aria-label="Broken Horizons sections">
-        <a href="#contribution">My contribution ↓</a><a href="#process">Process ↓</a><a href="#references">References ↓</a><a href="#credits">Team credits ↓</a>
-      </nav>
-    </div>
 
     <section class="project-story wrap" aria-labelledby="overview-title">
       <div><p class="eyebrow">Overview</p></div>
-      <div class="story-copy"><h2 id="overview-title">A landscape shaped by light.</h2>
-        <p>For Broken Horizons, I helped turn the team's recreation of Tout Quarry into a cinematic sequence with a sense of solitude and melancholy. Death Stranding informed the visual direction: open landscapes, diffuse light, atmospheric depth and a deliberate, trailer-like rhythm.</p>
-        <p>My contribution combined lighting and cinematography. I developed around twenty working shots, with fourteen selected for the cinematic, refining light and camera together so the environment and its sculptures became the visual focus.</p>
+      <div class="story-copy"><h2 id="overview-title">Overcast light at Tout Quarry</h2>
+        <p>Our team recreated Tout Quarry Sculpture Park in Portland, Dorset. The open landscapes in Death Stranding inspired the sense of isolation we wanted for the film.</p>
+        <p>I adjusted fog density and camera exposure shot by shot. The sculptures needed to hold their silhouettes against the mist, while the red flowers gave the eye a point of focus in wider views.</p>
       </div>
     </section>
 
@@ -107,12 +107,12 @@
 
     <section class="project-gallery wrap" aria-label="Frames from the Broken Horizons group film">
       <figure>
-        <a class="image-detail-link" href="../images/broken-horizons-atmosphere.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/broken-horizons-atmosphere.jpg" alt="A low camera view through grass and rocks into the bright, misty quarry in Broken Horizons" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/broken-horizons-atmosphere.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/broken-horizons-atmosphere-1200.webp" srcset="../images/thumbs/broken-horizons-atmosphere-640.webp 640w, ../images/thumbs/broken-horizons-atmosphere-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="A low camera view through grass and rocks into the bright, misty quarry in Broken Horizons" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Atmosphere and depth</h2><p>Foreground silhouettes and a bright, misty distance create layers within the landscape. Frame from the group film.</p></figcaption>
       </figure>
       <figure>
-        <a class="image-detail-link" href="../images/broken-horizons-sculpture.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/broken-horizons-sculpture.jpg" alt="The Roy Dog sculpture framed by quarry vegetation in the final Broken Horizons film" width="1920" height="1080" loading="lazy"></a>
-        <figcaption><h2>Giving the sculpture a frame</h2><p>Camera placement and light focus attention on the Roy Dog. Sculpture asset by Youyang Dong; my contribution was lighting, camera work and rendering.</p></figcaption>
+        <a class="image-detail-link" href="../images/broken-horizons-sculpture.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/broken-horizons-sculpture-1200.webp" srcset="../images/thumbs/broken-horizons-sculpture-640.webp 640w, ../images/thumbs/broken-horizons-sculpture-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="The Roy Dog sculpture framed by quarry vegetation in the final Broken Horizons film" width="1920" height="1080" loading="lazy"></a>
+        <figcaption><h2>Giving the sculpture a frame</h2><p>Light picks out the carved face and lettering against the dark recess. Sculpture by Youyang Dong.</p></figcaption>
       </figure>
     </section>
 
@@ -125,7 +125,7 @@
         </figure>
         <figure>
           <a class="image-detail-link" href="../images/broken-horizons-render-settings.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the Movie Render Queue preset at full size in a new tab"><img src="../images/broken-horizons-render-settings.jpg" alt="Four screenshots documenting Joshua's Movie Render Queue output, anti-aliasing, game overrides and console variables" width="1441" height="956" loading="lazy"></a>
-          <figcaption><h3>The render preset</h3><p>My Movie Render Queue configuration, documented alongside the final EXR workflow.</p><span class="image-detail-hint">View full size ↗</span></figcaption>
+          <figcaption><h3>The render preset</h3><p>I rendered the film as a sequence of EXR frames in Movie Render Queue.</p><span class="image-detail-hint">View full size ↗</span></figcaption>
         </figure>
       </div>
       <details class="technical-notes">
@@ -136,7 +136,7 @@
           <div><dt>Sampling</dt><dd>32 spatial samples · 16 temporal samples</dd></div>
           <div><dt>Quality overrides</dt><dd>Cinematic Quality Settings · texture streaming disabled · LOD0 forced · HLODs disabled · r.ScreenPercentage = 150</dd></div>
         </dl>
-        <p>These are the settings recorded in my contribution report. The emphasis was cinematic image quality, with render tests and shot-specific adjustments supporting the final sequence.</p>
+        <p>The 24 fps delivery rate sets the timing of the finished film. Measuring real-time performance would require a separate viewport test.</p>
       </details>
     </section>
 
@@ -183,10 +183,10 @@
       <a class="inline-link" href="../index.html#showreel">Watch my lighting showreel <span aria-hidden="true">↗</span></a>
     </section>
 
-    <a class="next-project wrap" href="norwegian-lakeside.html"><div><small>NEXT PROJECT</small><h2>Norwegian Lakeside</h2></div><span aria-hidden="true">↗</span></a>
+    <a class="next-project wrap" href="renderman.html"><div><small>NEXT PROJECT</small><h2>RenderMan — Orange Study</h2></div><span aria-hidden="true">↗</span></a>
 
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -194,9 +194,9 @@
     </section>
   </main>
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

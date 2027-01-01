@@ -2,6 +2,12 @@
 
 El material de Spaceship, R2-D2, FarmFlow, AOVGuard, The Golden Triforce, Norwegian Lakeside, Going Merry, RenderMan y Broken Horizons procede de los archivos proporcionados por Joshua. FarmFlow combina material real de Maya y Arnold con un diagrama técnico construido en HTML y CSS. AOVGuard utiliza logotipos vectoriales de Maya y Python y un símbolo de AOVs creado para este portfolio. Los originales no se modifican. Las imágenes extraídas de los documentos conservan su resolución disponible, sin ampliación artificial. Los números de página indicados para los PDF cuentan desde la primera página, incluida la portada.
 
+## Entrega web del diseño editorial
+
+- El reel principal de Lighting TD es el archivo local de 63 segundos. El montaje anterior continúa enlazado en Vimeo. Cinematography conserva su propio vídeo de Vimeo y los catorce fotogramas extraídos del original.
+- Las imágenes de las galerías enlazan a los originales. Las variantes WebP de `thumbs/` y los pósteres progresivos reducen el peso antes de abrir un estudio. Broken Horizons y Going Merry tienen vídeo alternativo a 720p para pantallas pequeñas.
+- La portada usa el compuesto v23 de Venator y las imágenes vigentes de Station / Moon, R2-D2, Vi y Zelda. Los pases 01, 03 y 04 de Zelda corresponden al fotograma 72 de la v09 y se sirven desde los WebP de esa entrega.
+
 ## Zelda and the Master Sword
 
 La página `projects/zelda.html` utiliza la entrega pública `Zelda_Lighting_v09/07_WEBSITE` del 31 de diciembre de 2026. El plano tiene 144 fotogramas a 24 fps y se presenta a 1920 × 1080. En el breakdown la animación se detiene en el fotograma 72 y continúa en el 73.

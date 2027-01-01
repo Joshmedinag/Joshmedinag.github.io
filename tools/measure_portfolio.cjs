@@ -1,7 +1,8 @@
 /* Local image-body measurement, not a field or Lighthouse benchmark.
    Start a local server, then: node tools/measure_portfolio.cjs label [page1,page2]
-   Optional: PORTFOLIO_BASE_URL, PORTFOLIO_PLAYWRIGHT_PATH, PORTFOLIO_BROWSER_PATH.
-   Each run uses a fresh context, DPR 1, reduced motion and no network/CPU throttle.
+   Optional: PORTFOLIO_BASE_URL, PORTFOLIO_PLAYWRIGHT_PATH, PORTFOLIO_BROWSER_PATH,
+   PORTFOLIO_VERIFICATION_OUTPUT, PORTFOLIO_DPR (override all screen densities).
+   Each run uses a fresh context, reduced motion and no network/CPU throttle.
    External traffic and MP4s are blocked identically to isolate local images. */
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +17,12 @@ const executablePath = process.env.PORTFOLIO_BROWSER_PATH || (fs.existsSync(edge
 const base = new URL(process.env.PORTFOLIO_BASE_URL || 'http://127.0.0.1:4183/');
 const label = (process.argv[2] || 'local').replace(/[^a-z0-9_-]/gi, '_');
 const pages = process.argv[3]?.split(',') || ['index.html', 'projects/farmflow.html', 'projects/spaceship.html'];
-const output = path.join(root, '.verification/20261017-audit');
+const output = path.resolve(root, process.env.PORTFOLIO_VERIFICATION_OUTPUT || '.verification/measurements');
+const screens = [
+  { width: 390, height: 844, dpr: 3 },
+  { width: 768, height: 1024, dpr: 2 },
+  { width: 1440, height: 900, dpr: 1 }
+];
 fs.mkdirSync(output, { recursive: true });
 const fingerprint = () => {
   const names = ['index.html', ...['css', 'js', 'projects'].flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => /\.(?:html|css|js)$/.test(f)).map(f => d + '/' + f))];
@@ -26,9 +32,10 @@ const fingerprint = () => {
   const browser = await playwright.chromium.launch({ headless: true, executablePath });
   let repositoryCommit;
   try { repositoryCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); } catch { repositoryCommit = null; }
-  const report = { label, base: base.href, date: new Date().toISOString(), browser: await browser.version(), repositoryCommit, sourcesAtStart: fingerprint(), conditions: '3 runs per viewport/page; headless; DPR1; reduced motion; fresh contexts; routing disables HTTP cache; localhost without CPU/network throttle; external requests and MP4 blocked; wait fonts + 900ms, scroll 720px every 45ms, then wait 600ms. No More work/filter/video interactions. Counts are local image response bodies, not headers, field metrics, LCP, CLS or INP.', runs: [] };
-  for (const target of pages) for (const width of [390, 1440]) for (let run = 1; run <= 3; run++) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  const report = { label, base: base.href, date: new Date().toISOString(), browser: await browser.version(), repositoryCommit, sourcesAtStart: fingerprint(), conditions: '3 runs per viewport/page; headless; DPR reported per run; reduced motion; fresh contexts; routing disables HTTP cache; localhost without CPU/network throttle; external requests and MP4 blocked; wait fonts + 900ms, scroll 720px every 45ms, then wait 600ms. No More work/filter/video interactions. Counts are local image response bodies, not headers, field metrics, LCP, CLS or INP.', runs: [] };
+  for (const target of pages) for (const {width, height, dpr} of screens) for (let run = 1; run <= 3; run++) {
+    const deviceScaleFactor = Number(process.env.PORTFOLIO_DPR || dpr);
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, isMobile: width < 800, hasTouch: width < 800, reducedMotion: 'reduce' });
     const page = await context.newPage();
     const responses = [], errors = [];
     await page.route('**/*', route => { const url = new URL(route.request().url()); return url.origin !== base.origin || /\.mp4$/i.test(url.pathname) ? route.abort() : route.continue(); });
@@ -48,9 +55,10 @@ const fingerprint = () => {
       try { files.push({ url: new URL(response.url()).pathname, bytes: (await response.body()).length }); }
       catch (error) { files.push({ url: new URL(response.url()).pathname, bytes: null, error: error.message }); }
     }
-    const item = { target, width, run, initialImageCount, totalImageCount: files.length, totalImageBytes: files.reduce((sum, f) => sum + (f.bytes || 0), 0), unreadableBodies: files.filter(f => f.bytes === null).length, files, errors };
+    const initialImageBytes = files.slice(0, initialImageCount).reduce((sum, file) => sum + (file.bytes || 0), 0);
+    const item = { target, width, height, deviceScaleFactor, run, initialImageCount, initialImageBytes, totalImageCount: files.length, totalImageBytes: files.reduce((sum, f) => sum + (f.bytes || 0), 0), unreadableBodies: files.filter(f => f.bytes === null).length, files, errors };
     report.runs.push(item);
-    console.log(JSON.stringify({ target, width, run, totalImageCount: item.totalImageCount, totalImageBytes: item.totalImageBytes }));
+    console.log(JSON.stringify({ target, width, deviceScaleFactor, run, initialImageBytes, totalImageCount: item.totalImageCount, totalImageBytes: item.totalImageBytes }));
     await context.close();
   }
   report.sourcesAtEnd = fingerprint();

@@ -16,21 +16,37 @@
 <meta property="og:image:alt" content="Light picking out the aluminium dome and red indicator against the canyon wall">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../assets/r2d2/media/poster.webp" as="image">
 
-<link rel="stylesheet" href="../css/r2d2.css">
-<script defer src="../js/r2d2.js"></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <link rel="stylesheet" href="../css/r2d2.css?v=frame-02">
+<script defer src="../js/r2d2.js?v=frame-02"></script>
 <noscript><style>.choose,.comparison,.presets{display:none}</style></noscript>
 </head>
 <body id="top">
-<a class="skip" href="#shot">Skip to shot</a>
-<header>
-  <a class="brand" href="../index.html#home" aria-label="Joshua Medina, home"><span class="monogram" aria-hidden="true">JM<i></i></span><span>Joshua Medina</span></a>
-  <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-  <nav aria-label="Project sections"><a href="#passes">Breakdown</a><a href="#compare">Compare</a><a href="#materials">Materials</a><a href="#notes">Shot notes</a><a href="#credits">Credits</a></nav>
-</header>
-<main id="main">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+    <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+      <a href="../index.html#work" class="active" aria-current="location">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
+      <a href="../index.html#showreel">Showreel</a>
+      <a href="../index.html#about">About</a>
+      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="project-main" id="main">
+    <div class="r2-study">
 <div class="title"><h1>R2-D2 <em>in the Canyon</em></h1><p>Look development, lighting &amp; compositing<br><span>Katana &nbsp;·&nbsp; RenderMan &nbsp;·&nbsp; Nuke</span></p></div>
 <div id="shot">
 <div class="screen">
@@ -40,13 +56,14 @@
 <div class="strip">
 <div class="cuts" aria-label="Choose a video" role="group">
 <a data-cut="final" href="../assets/r2d2/media/final.mp4" aria-current="true">Final shot <small>04s</small></a>
-<a data-cut="quick" aria-label="Quick breakdown, 12 seconds" href="../assets/r2d2/media/quick.mp4">Quick<span> breakdown</span> <small>12s</small></a>
-<a data-cut="extended" aria-label="Extended breakdown, 18 seconds" href="../assets/r2d2/media/extended.mp4">Extended<span> breakdown</span> <small>18s</small></a>
+<a data-cut="quick" href="../assets/r2d2/media/quick.mp4">Quick<span> breakdown</span> <small>12s</small></a>
+<a data-cut="extended" href="../assets/r2d2/media/extended.mp4">Extended<span> breakdown</span> <small>18s</small></a>
 </div>
-<a href="../assets/r2d2/media/final.mp4" download id="download" aria-label="Download final shot MP4"><svg width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg> <span>Download MP4</span></a>
+<a href="../assets/r2d2/media/final.mp4" download id="download" aria-label="Download MP4 of the final shot"><svg width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg> <span>Download MP4</span></a>
 </div>
 <p id="status" role="status" hidden></p>
 </div>
+<nav class="case-nav" aria-label="Project sections"><a href="#passes">Breakdown</a><a href="#compare">Compare</a><a href="#materials">Materials</a><a href="#notes">Shot notes</a><a href="#credits">Credits</a></nav>
 <div class="intro"><p>As R2-D2 turns, the dome catches the cool sky and the warm canyon floor. I kept the dust still so the eye follows the red indicator.</p><p class="spec">1920 × 816 &nbsp; / &nbsp; 24 fps<br>96 frames &nbsp; / &nbsp; Silent<br>Film edition &nbsp; / &nbsp; v062</p></div>
 <section id="passes">
 <span id="breakdown-title"></span>
@@ -63,7 +80,7 @@
 <a href="../assets/r2d2/media/08.png" data-pass="7" ><small>08</small><img loading="lazy" src="../assets/r2d2/media/08-sm.webp" width="88" height="37" alt="">Final Comp</a>
 </div>
 <div class="view">
-<a id="image" href="../assets/r2d2/media/01.png" target="_blank" rel="noopener" aria-label="Open the selected full-resolution PNG in a new tab"><img id="plate" loading="lazy" src="../assets/r2d2/media/01.webp" width="1920" height="816" alt="Clay render of R2-D2 and the canyon"></a>
+<a id="image" href="../assets/r2d2/media/01.png" target="_blank" rel="noopener noreferrer" aria-label="Open the selected full-resolution PNG in a new tab"><img id="plate" loading="lazy" src="../assets/r2d2/media/01.webp" width="1920" height="816" alt="Clay render of R2-D2 and the canyon"></a>
 <div class="caption" aria-live="polite"><h3 id="pass-title">Clay Render</h3><p id="description">I checked the contact under the three feet and the gap between the shoulders and the body before judging the paint.</p></div>
 <div class="tools"><button id="find" hidden>Find in video <span aria-hidden="true">↑</span></button><a href="../assets/r2d2/media/01.png" download id="save">Download PNG <span aria-hidden="true">↓</span></a></div>
 </div>
@@ -108,11 +125,11 @@
   </div>
   <div id="studies" data-region="character">
     <figure>
-      <a href="../assets/r2d2/media/v062_042.webp" target="_blank" rel="noopener" class="crop" data-edition="v062"><img loading="lazy" src="../assets/r2d2/media/v062_042.webp" alt="Film finish at frame 042, full image" width="1920" height="816"></a>
+      <a href="../assets/r2d2/media/v062_042.webp" target="_blank" rel="noopener noreferrer" class="crop" data-edition="v062"><img loading="lazy" src="../assets/r2d2/media/v062_042.webp" alt="Film finish at frame 042, full image" width="1920" height="816"></a>
       <figcaption>Film finish <small>v062</small></figcaption>
     </figure>
     <figure>
-      <a href="../assets/r2d2/media/v064_042.webp" target="_blank" rel="noopener" class="crop" data-edition="v064"><img loading="lazy" src="../assets/r2d2/media/v064_042.webp" alt="Revised materials at frame 042, full image" width="1920" height="816"></a>
+      <a href="../assets/r2d2/media/v064_042.webp" target="_blank" rel="noopener noreferrer" class="crop" data-edition="v064"><img loading="lazy" src="../assets/r2d2/media/v064_042.webp" alt="Revised materials at frame 042, full image" width="1920" height="816"></a>
       <figcaption>Material study <small>v064</small></figcaption>
     </figure>
   </div>
@@ -123,9 +140,9 @@
 <div class="section-head"><h2>Shot <em>notes</em></h2><p>My decisions in look development, lighting and compositing.</p></div>
 <div class="notes">
 <div class="detail" aria-label="Open details at full size">
-<a href="../assets/r2d2/media/detail-dome.png" target="_blank" rel="noopener"><img src="../assets/r2d2/media/detail-dome.png" alt="The red lens and the changing roughness on the dome" width="504" height="222" loading="lazy"></a>
-<a href="../assets/r2d2/media/detail-panels.png" target="_blank" rel="noopener"><img src="../assets/r2d2/media/detail-panels.png" alt="Dirt collected in the seams of the white paint" width="504" height="268" loading="lazy"></a>
-<a href="../assets/r2d2/media/detail-feet.png" target="_blank" rel="noopener"><img src="../assets/r2d2/media/detail-feet.png" alt="The feet and their contact shadows on the sand" width="504" height="238" loading="lazy"></a>
+<a href="../assets/r2d2/media/detail-dome.png" target="_blank" rel="noopener noreferrer"><img src="../assets/r2d2/media/detail-dome.png" alt="The red lens and the changing roughness on the dome" width="504" height="222" loading="lazy"></a>
+<a href="../assets/r2d2/media/detail-panels.png" target="_blank" rel="noopener noreferrer"><img src="../assets/r2d2/media/detail-panels.png" alt="Dirt collected in the seams of the white paint" width="504" height="268" loading="lazy"></a>
+<a href="../assets/r2d2/media/detail-feet.png" target="_blank" rel="noopener noreferrer"><img src="../assets/r2d2/media/detail-feet.png" alt="The feet and their contact shadows on the sand" width="504" height="238" loading="lazy"></a>
 </div>
 <div>
 <h3>Keeping the paint white</h3><p>I used OSL to concentrate grime along panel seams and around the lower mechanisms. Leaving broad areas of paint exposed helped preserve the white and blue pattern at the size it occupies in the shot.</p>
@@ -140,18 +157,26 @@
 <div class="credits">
 <div><h3>Joshua Medina</h3><p>Scene integration, look development, lighting, rendering, compositing and Python automation. I used OpenAI Codex to assist with scripting, review and breakdown assembly.</p></div>
 <div><h3>Source assets</h3><p>Supplied R2-D2 model and desert terrain. Surface maps from Poly Haven and additional supplied textures. Personal fan study using Nuke Non-commercial. R2-D2 and Star Wars belong to Lucasfilm Ltd.</p></div>
-<div><a href="../assets/r2d2/docs/Joshua_Medina_R2D2_Breakdown.pdf" target="_blank" rel="noopener">Illustrated breakdown · PDF ↗</a><a href="../assets/r2d2/docs/project-en.md" download>Project notes · EN ↓</a><a href="../assets/r2d2/docs/project-es.md" download>Notas del proyecto · ES ↓</a><a href="../assets/r2d2/docs/pass-guide.csv" download>Pass timecodes · CSV ↓</a><a href="../assets/r2d2/project.json" download>Film data · JSON ↓</a><a href="../assets/r2d2/docs/credits.txt">Full credits ↗</a></div>
+<div><a href="../assets/r2d2/docs/Joshua_Medina_R2D2_Breakdown.pdf" target="_blank" rel="noopener noreferrer">Illustrated breakdown · PDF ↗</a><a href="../assets/r2d2/docs/project-en.md" download>Project notes · EN ↓</a><a href="../assets/r2d2/docs/project-es.md" download>Notas del proyecto · ES ↓</a><a href="../assets/r2d2/docs/pass-guide.csv" download>Pass timecodes · CSV ↓</a><a href="../assets/r2d2/project.json" download>Film data · JSON ↓</a><a href="../assets/r2d2/docs/credits.txt">Full credits ↗</a></div>
 </div>
 </section>
-<nav class="next" aria-label="More work">
-  <a href="../index.html#showreel">Watch showreel <span aria-hidden="true">↗</span></a>
-  <a href="zelda.html">Next project · Zelda <span aria-hidden="true">→</span></a>
-</nav>
-</main>
+<p class="reel-link"><a href="../index.html#showreel">Watch showreel <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <a class="next-project wrap" href="vi.html"><div><small>NEXT PROJECT</small><h2>Vi on Guard</h2></div><span aria-hidden="true">↗</span></a>
+
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
+      <div class="project-contact-actions">
+        <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
+  <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>
 </html>

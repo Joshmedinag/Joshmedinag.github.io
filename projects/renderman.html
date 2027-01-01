@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
   <meta name="description" content="RenderMan — Orange Study by Joshua Medina. A physically based rendering study of an orange, built through Python-generated RIB.">
   <title>RenderMan — Orange Study — Joshua Medina</title>
@@ -13,43 +13,45 @@
   <meta property="og:description" content="RenderMan — Orange Study by Joshua Medina. A physically based rendering study of an orange, built through Python-generated RIB.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/renderman.html">
   <meta property="og:image" content="https://joshmedinag.github.io/images/renderman-main.png">
-  <meta property="og:image:alt" content="RenderMan — Orange Study — Joshua Medina">
+  <meta property="og:image:alt" content="A soft highlight catches the pores of a procedurally modelled orange">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work" class="active" aria-current="location">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-      <div class="project-title-row"><div class="project-heading"><h1>RenderMan Orange Study<span class="title-dot">.</span></h1><p class="project-discipline">Lighting &amp; rendering</p></div><div class="project-intro-copy">
-          <p class="project-lede">A physically based rendering study of an orange, built through Python-generated RIB.</p>
+      <a class="back-link" href="../index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All work</a>
+      <div class="project-title-row"><div class="project-heading"><h1>RenderMan <em>Orange Study</em></h1><p class="project-discipline">Lighting &amp; rendering</p></div><div class="project-intro-copy">
+          <p class="project-lede">I generated an orange in Python and displaced its surface to form recessed pores. I tested the peel’s highlights from four angles in RenderMan.</p>
           <p class="project-contribution"><span>My contribution</span> Procedural scene generation · materials · rendering</p>
         </div>
       </div>
     </div>
 
     <figure class="project-hero artwork-full wrap project-lead-media">
-      <a class="image-detail-link" href="../images/renderman-main.png" target="_blank" rel="noopener noreferrer"><img src="../images/thumbs/renderman-main-1200.webp" srcset="../images/thumbs/renderman-main-640.webp 640w, ../images/thumbs/renderman-main-1200.webp 1200w, ../images/renderman-main.png 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(100vw - 64px), 1440px" alt="Refined procedural RenderMan orange with detailed peel, warm highlights and a soft tabletop shadow" width="1920" height="1080" fetchpriority="high"></a><figcaption>Refined close-up render · 1920 × 1080.</figcaption></figure>
+      <a class="image-detail-link" href="../images/renderman-main.png" target="_blank" rel="noopener noreferrer"><img src="../images/thumbs/renderman-main-1200.webp" srcset="../images/thumbs/renderman-main-640.webp 640w, ../images/thumbs/renderman-main-1200.webp 1200w, ../images/thumbs/renderman-main-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) 93vw, 1440px" decoding="async" alt="Refined procedural RenderMan orange with detailed peel, warm highlights and a soft tabletop shadow" width="1920" height="1080" fetchpriority="high"></a><figcaption>Refined close-up render · 1920 × 1080.</figcaption></figure>
 
     <div class="project-details wrap">
       <div class="project-meta">
@@ -65,7 +67,7 @@
 
     <section class="project-story wrap" aria-labelledby="overview-title">
       <div><p class="eyebrow">Overview</p></div>
-      <div class="story-copy"><h2 id="overview-title">Realism in the smallest details.</h2>
+      <div class="story-copy"><h2 id="overview-title">Why the pores needed depth</h2>
         <p>I studied reference photographs of a real orange, then built the fruit procedurally using Python and RenderMan. The goal was to recreate its asymmetric silhouette, recessed pores and waxy highlights without a pre-made fruit model or bitmap peel texture.</p>
         <p>The scene generates four camera views: close-up, wide, top and side texture. Together they show how geometry, surface detail and light contribute to the result from different angles.</p>
       </div>
@@ -90,15 +92,15 @@
 
     <section id="gallery" class="project-gallery render-gallery wrap" aria-label="Final RenderMan views">
       <figure>
-        <a class="image-detail-link" href="../images/renderman-breakdown.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/renderman-breakdown.png" alt="Refined left texture view of the procedural orange revealing its peel under angled light" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/renderman-breakdown.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/renderman-breakdown-1200.webp" srcset="../images/thumbs/renderman-breakdown-640.webp 640w, ../images/thumbs/renderman-breakdown-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Refined left texture view of the procedural orange revealing its peel under angled light" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Side texture view</h2><p>Angled light reveals the rind relief and the way highlights break across the pores.</p></figcaption>
       </figure>
       <figure>
-        <a class="image-detail-link" href="../images/renderman-top.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/renderman-top.png" alt="Refined top view of the orange showing its silhouette and procedural peel" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/renderman-top.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/renderman-top-1200.webp" srcset="../images/thumbs/renderman-top-640.webp 640w, ../images/thumbs/renderman-top-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Refined top view of the orange showing its silhouette and procedural peel" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Top view</h2><p>The irregular crown and silhouette, viewed from above.</p></figcaption>
       </figure>
       <figure>
-        <a class="image-detail-link" href="../images/renderman-wide.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/renderman-wide.png" alt="Refined wide composition of the orange on a neutral tabletop with its shadow" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/renderman-wide.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/renderman-wide-1200.webp" srcset="../images/thumbs/renderman-wide-640.webp 640w, ../images/thumbs/renderman-wide-1200.webp 1200w, ../images/thumbs/renderman-wide-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) 93vw, 1440px" decoding="async" alt="Refined wide composition of the orange on a neutral tabletop with its shadow" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Wide composition</h2><p>A minimal setting keeps the focus on the fruit, its material and the contact shadow.</p></figcaption>
       </figure>
     </section>
@@ -110,10 +112,10 @@
       <p class="source-note">Technical details are drawn from the project report. The images shown here are the refined full-resolution 1920 × 1080 renders supplied separately.</p>
     </section>
 
-    <a class="next-project wrap" href="farmflow.html"><div><small>NEXT PROJECT</small><h2>FarmFlow</h2></div><span aria-hidden="true">↗</span></a>
+    <a class="next-project wrap" href="norwegian-lakeside.html"><div><small>NEXT PROJECT</small><h2>Norwegian Lakeside</h2></div><span aria-hidden="true">↗</span></a>
 
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -121,9 +123,9 @@
     </section>
   </main>
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

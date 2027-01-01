@@ -43,7 +43,7 @@
     const link = cuts.find(a => a.dataset.cut === name);
     current(cuts, link);
     $('download').href = link.href;
-    $('download').setAttribute('aria-label', 'Download ' + name + ' MP4');
+    $('download').setAttribute('aria-label', 'Download MP4 of the ' + (name === 'final' ? 'final shot' : name + ' breakdown'));
     if (film.src !== link.href) {
       film.pause();
       film.src = link.href;
@@ -59,7 +59,7 @@
   }
   if (film.error) error();
   else { film.controls = false; play.hidden = false; }
-  $('download').setAttribute('aria-label','Download final shot MP4');
+  $('download').setAttribute('aria-label','Download MP4 of the final shot');
   play.addEventListener('click', start);
   film.addEventListener('play', controls);
   film.addEventListener('error', error);

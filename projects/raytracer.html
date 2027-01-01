@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#121211">
   <meta name="author" content="Joshua Medina">
   <meta name="description" content="I developed a Python ray tracer for brushed gold. Watch the 10-second Triforce reel, the full 26-second breakdown or the clean turntable.">
   <title>The Golden Triforce | Ray Tracing &amp; Lookdev — Joshua Medina</title>
@@ -16,14 +16,14 @@
   <meta property="og:image:alt" content="Brushed gold Triforce at 32 degrees against a deep green background">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=frame-02">
+  <link rel="stylesheet" href="../css/site-system.css?v=frame-02">
+  <link rel="stylesheet" href="../css/project-experience.css?v=frame-02">
+  <script src="../js/site-config.js?v=frame-02" defer></script>
+  <script src="../js/main.js?v=frame-02" defer></script>
+  <script src="../js/site-experience.js?v=frame-02" defer></script>
+  <script src="../js/video-experience.js?v=frame-02" defer></script>
   <link rel="stylesheet" href="../assets/triforce/cuts.css">
   <script src="../assets/triforce/cuts.js" defer></script>
   <link rel="stylesheet" href="../assets/triforce/plates.css">
@@ -32,22 +32,24 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg id="jm-monogram" class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><path fill="currentColor" d="M13 2h6v18c0 6.4-3.7 10-10 10H1v-6h8c2.9 0 4-1.2 4-4zM23 30V2h6l8 15 8-15h6v28h-6V13l-8 14-8-14v17z"/><path fill="var(--accent-gold)" d="M54 24h6v6h-6z"/></svg></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
     <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
+      <a href="../index.html#work">Shots</a>
+      <a href="lighting.html">Unreal</a>
+      <a href="../index.html#pipeline-lab" class="active" aria-current="location">Technical art</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
       <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a class="nav-contact" href="#contact">Contact <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     </nav>
   </header>
 
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <a class="back-link" href="../index.html#pipeline-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Technical art &amp; pipeline</a>
       <div class="project-title-row">
-        <div class="project-heading"><h1>The Golden <em>Triforce</em></h1><p class="project-discipline">RENDERING ENGINEERING</p></div>
+        <div class="project-heading"><h1>The Golden <em>Triforce</em></h1><p class="project-discipline">Rendering engineering</p></div>
         <div class="project-intro-copy">
           <p class="project-lede">I revisited my Python ray tracer to see how brushed gold would hold up in motion. I kept the lights still and watched the highlights travel across the bevels as the piece turned.</p>
           <p class="project-contribution"><span>My contribution</span> Renderer development · PBR shading · look development</p>
@@ -98,31 +100,31 @@
       <div class="tr-plates" aria-live="polite">
         <figure>
           <a href="../assets/triforce/malla.png" target="_blank" rel="noopener"><img src="../assets/triforce/malla.webp" width="1280" height="720" alt="Triangular topology across the front, bevels and inner walls" loading="lazy"></a>
-          <figcaption><p><strong>Wireframe</strong> The mesh has 132 triangles and forms a single closed surface. The opening goes all the way through, with a matching bevel on the back.</p><a href="../assets/triforce/malla.png" aria-label="Open wireframe in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Wireframe</strong> The mesh has 132 triangles and forms a single closed surface. The opening goes all the way through, with a matching bevel on the back.</p><a href="../assets/triforce/malla.png" aria-label="4K PNG ↗ — wireframe (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
         <figure>
           <a href="../assets/triforce/normales.png" target="_blank" rel="noopener"><img src="../assets/triforce/normales.webp" width="1280" height="720" alt="RGB shading normals on the gold faces and narrow edges" loading="lazy"></a>
-          <figcaption><p><strong>Normals</strong> RGB encodes the shading normal. I used this view to check the changes in slope across the bevel and the fine relief of the brush marks.</p><a href="../assets/triforce/normales.png" aria-label="Open normals in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Normals</strong> RGB encodes the shading normal. I used this view to check the changes in slope across the bevel and the fine relief of the brush marks.</p><a href="../assets/triforce/normales.png" aria-label="4K PNG ↗ — normals (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
         <figure>
           <a href="../assets/triforce/material.png" target="_blank" rel="noopener"><img src="../assets/triforce/material.webp" width="1280" height="720" alt="Gold reflectance without lighting" loading="lazy"></a>
-          <figcaption><p><strong>Base color</strong> This is the gold’s reflectance at normal incidence, before lighting. The subtle changes in tint come from the grain.</p><a href="../assets/triforce/material.png" aria-label="Open base color in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Base color</strong> This is the gold’s reflectance at normal incidence, before lighting. The subtle changes in tint come from the grain.</p><a href="../assets/triforce/material.png" aria-label="4K PNG ↗ — base color (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
         <figure>
           <a href="../assets/triforce/rugosidad.png" target="_blank" rel="noopener"><img src="../assets/triforce/rugosidad.webp" width="1280" height="720" alt="Light grey faces and darker, smoother bevels" loading="lazy"></a>
-          <figcaption><p><strong>Roughness</strong> I scaled the values by 3.5 for display. The lighter faces spread the highlights while the darker bevels keep them sharp.</p><a href="../assets/triforce/rugosidad.png" aria-label="Open roughness in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Roughness</strong> I scaled the values by 3.5 for display. The lighter faces spread the highlights while the darker bevels keep them sharp.</p><a href="../assets/triforce/rugosidad.png" aria-label="4K PNG ↗ — roughness (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
         <figure>
           <a href="../assets/triforce/directa.png" target="_blank" rel="noopener"><img src="../assets/triforce/directa.webp" width="1280" height="720" alt="A dark left wall inside the triangular opening" loading="lazy"></a>
-          <figcaption><p><strong>Direct light</strong> At the first hit, the gold reflects the two panels and the environment. The left wall of the opening stays almost black.</p><a href="../assets/triforce/directa.png" aria-label="Open direct light in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Direct light</strong> At the first hit, the gold reflects the two panels and the environment. The left wall of the opening stays almost black.</p><a href="../assets/triforce/directa.png" aria-label="4K PNG ↗ — direct light (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
         <figure>
           <a href="../assets/triforce/rebotes.png" target="_blank" rel="noopener"><img src="../assets/triforce/rebotes.webp" width="1280" height="720" alt="Reflected light isolated against black" loading="lazy"></a>
-          <figcaption><p><strong>Indirect light</strong> I isolated light reflected from other parts of the gold. I show it at 8× gain with bloom disabled to make the contribution easy to locate.</p><a href="../assets/triforce/rebotes.png" aria-label="Open indirect light in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Indirect light</strong> I isolated light reflected from other parts of the gold. I show it at 8× gain with bloom disabled to make the contribution easy to locate.</p><a href="../assets/triforce/rebotes.png" aria-label="4K PNG ↗ — indirect light (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
         <figure>
           <a href="../assets/triforce/final.png" target="_blank" rel="noopener"><img src="../assets/triforce/final.webp" width="1280" height="720" alt="Brushed gold Triforce tilted 32 degrees against deep green" loading="lazy"></a>
-          <figcaption><p><strong>Beauty</strong> I added both contributions at their original intensities in linear HDR, then applied exposure, bloom and tone mapping for sRGB output.</p><a href="../assets/triforce/final.png" aria-label="Open beauty in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+          <figcaption><p><strong>Beauty</strong> I added both contributions at their original intensities in linear HDR, then applied exposure, bloom and tone mapping for sRGB output.</p><a href="../assets/triforce/final.png" aria-label="4K PNG ↗ — beauty (opens in a new tab)" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
         </figure>
       </div>
     </section>
@@ -186,6 +188,10 @@
         <div><dt>CPU render time</dt><dd>258.8 s</dd></div>
         <div><dt>Reflection depth</dt><dd>4 bounces</dd></div>
       </dl>
+      <details class="technical-notes"><summary>CPU test settings</summary>
+      <p class="source-note">The 1920 × 1080 render took 258.8 seconds with 40 shadow samples, 20 GGX samples, 20 HDRI samples and four bounces.</p>
+      <p class="source-note">In a separate 320 × 180 test, the compiled kernel took about 0.3 seconds and the scalar reference took 22.6 seconds. These timings apply only to the small test in the development report. Hardware, revision and test date were unspecified.</p>
+      </details>
       <p class="source-note">I recorded these numbers in September 2026 for the <a href="../images/raytracer-main.png" class="inline-link" target="_blank" rel="noopener noreferrer">original 1920 × 1080 still</a>. The images below show how I worked through the first version of the geometry and lighting.</p>
     </section>
 
@@ -195,7 +201,7 @@
         <figcaption><h2>Early renderer output</h2><p>The first pass exposed the need for solid depth, shared geometry and more controlled reflections.</p></figcaption>
       </figure>
       <figure>
-        <a class="image-detail-link" href="../images/raytracer-reflections.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/raytracer-reflections.png" alt="Intermediate Triforce render during HDRI reflection and material development" width="1920" height="1080" loading="lazy"></a>
+        <a class="image-detail-link" href="../images/raytracer-reflections.png" target="_blank" rel="noopener noreferrer" aria-label="Open image at full size in a new tab"><img src="../images/thumbs/raytracer-reflections-1200.webp" srcset="../images/thumbs/raytracer-reflections-640.webp 640w, ../images/thumbs/raytracer-reflections-1200.webp 1200w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(46.5vw - 12px), 708px" decoding="async" alt="Intermediate Triforce render during HDRI reflection and material development" width="1920" height="1080" loading="lazy"></a>
         <figcaption><h2>Reflection development</h2><p>HDR environment sampling gave the metal readable variation before the final material and framing pass.</p></figcaption>
       </figure>
       <figure>
@@ -221,10 +227,10 @@
       </details>
     </section>
 
-    <a class="next-project wrap" href="going-merry.html"><div><small>NEXT PROJECT</small><h2>Going Merry Ocean Simulation</h2></div><span aria-hidden="true">↗</span></a>
+    <a class="next-project wrap" href="aovguard.html"><div><small>NEXT PROJECT</small><h2>AOVGuard</h2></div><span aria-hidden="true">↗</span></a>
 
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+    <section class="project-contact wrap" id="contact" aria-labelledby="project-contact-title">
+      <div><h2 id="project-contact-title">Get in <em>touch</em></h2><p>United Kingdom · Available for on-site or remote work</p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -233,9 +239,9 @@
   </main>
 
   <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home"><svg class="jm-mark" viewBox="0 0 60 32" aria-hidden="true"><use href="#jm-monogram"/></svg></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a data-profile="linkedin" href="https://www.linkedin.com/in/joshua-alexander-medina-gracia-3561981a3/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

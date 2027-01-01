@@ -11,6 +11,7 @@
     const title = caption.querySelector('[data-carousel-project-title]');
     const role = caption.querySelector('[data-carousel-project-role]');
     const status = document.querySelector('[data-carousel-status]');
+    const counter = document.querySelector('[data-carousel-index]');
     let current = 0;
     let selection = 0;
 
@@ -32,9 +33,10 @@
       next.classList.add('is-active');
       next.removeAttribute('aria-hidden');
       current = index;
+      counter.textContent = String(index + 1).padStart(2, '0');
+      counter.parentElement.style.setProperty('--frame-progress', String((index + 1) / slides.length));
       picks.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
-      carousel.href = caption.href = next.dataset.projectHref;
-      carousel.setAttribute('aria-label', 'View ' + next.dataset.projectTitle);
+      caption.href = next.dataset.projectHref;
       title.textContent = next.dataset.projectTitle;
       role.textContent = next.dataset.projectRole;
       status.textContent = `Showing ${next.dataset.projectTitle}`;
@@ -42,7 +44,7 @@
 
     picks.forEach((button, index) => button.addEventListener('click', () => showFrame(index)));
     controls.addEventListener('keydown', event => {
-      if (!picks.includes(event.target)) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || !picks.includes(event.target)) return;
       const index = picks.indexOf(event.target);
       const next = {
         ArrowLeft: (index - 1 + picks.length) % picks.length,
@@ -58,12 +60,12 @@
     // Follow the current artwork on tap. Horizontal gestures only switch slides.
     let origin;
     let swiped = false;
-    carousel.addEventListener('pointerdown', event => {
+    caption.addEventListener('pointerdown', event => {
       swiped = false;
       origin = event.isPrimary && event.pointerType !== 'mouse' ? event : null;
     });
-    carousel.addEventListener('pointercancel', () => { origin = null; });
-    carousel.addEventListener('pointerup', event => {
+    caption.addEventListener('pointercancel', () => { origin = null; });
+    caption.addEventListener('pointerup', event => {
       if (event.pointerId !== origin?.pointerId) return;
       const x = event.clientX - origin.clientX;
       const y = event.clientY - origin.clientY;
@@ -72,44 +74,35 @@
       swiped = true;
       showFrame((current + (x < 0 ? 1 : -1) + picks.length) % picks.length);
     });
-    carousel.addEventListener('click', event => {
+    caption.addEventListener('click', event => {
       if (swiped && event.detail) event.preventDefault();
       swiped = false;
     });
     controls.hidden = false;
   }
 
-  document.querySelectorAll('[data-keyboard-hint]').forEach(hint => { hint.hidden = false; });
   document.querySelectorAll('.project-grid').forEach(projectGrid => {
     const cards = Array.from(projectGrid.querySelectorAll('.project-card'));
-    let selected = cards[0];
-    const visible = () => cards.filter(card => !card.hidden);
-    const sync = () => {
-      if (!visible().includes(selected)) selected = visible()[0];
-      cards.forEach(card => { card.tabIndex = card === selected && !card.hidden ? 0 : -1; });
-    };
-    projectGrid.addEventListener('focusin',event => { if (cards.includes(event.target)) { selected = event.target; sync(); } });
+    // Keep every visible link in the native Tab order. Arrow keys are optional.
     projectGrid.addEventListener('keydown',event => {
       if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-      const available = visible();
+      const available = cards.filter(card => !card.hidden);
       const index = available.indexOf(event.target);
       if (index < 0) return;
       event.preventDefault();
       let next = (index + (event.key === 'ArrowLeft' ? -1 : 1) + available.length) % available.length;
       if (event.key === 'Home') next = 0;
       if (event.key === 'End') next = available.length - 1;
-      selected = available[next]; sync();
+      const selected = available[next];
       selected.focus({preventScroll:true});
       selected.scrollIntoView({block:'nearest',behavior:'instant'});
     });
-    document.addEventListener('portfolio:workchange',sync);
-    sync();
   });
   const reelSection = document.querySelector('.reel-section');
   const reelStage = document.querySelector('#reel-stage');
   const video = reelStage?.querySelector('video');
-  if (!video) return;
-  const poster = reelStage.querySelector('.reel-poster');
+  const poster = reelStage?.querySelector('.reel-poster');
+  if (!video || !poster) return;
   const launch = poster.querySelector('button');
   const alert = reelSection.querySelector('.reel-alert');
   const toggle = reelSection.querySelector('[data-theater-toggle]');
@@ -150,13 +143,26 @@
       else c.removeAttribute('aria-current');
     });
   }
+  document.querySelector('[data-start-reel]')?.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    if (location.hash !== '#showreel') history.pushState(null, '', '#showreel');
+    video.controls = true;
+    video.focus({preventScroll:true});
+    play();
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    // Keep the heading and chapter list in view wherever the player fits below it.
+    const playerBottom = reelStage.getBoundingClientRect().bottom - reelSection.getBoundingClientRect().top;
+    const target = playerBottom + offset <= innerHeight ? reelSection : reelStage;
+    target.scrollIntoView({block: target === reelStage ? 'center' : 'start', behavior: event.detail ? 'auto' : 'instant'});
+  });
   launch.addEventListener('click',()=>play());
   alert.querySelector('button').addEventListener('click',()=>play());
   video.addEventListener('error',failed);
   video.addEventListener('play',()=>{
+    video.controls = true;
     if (document.activeElement === launch || alert.contains(document.activeElement)) video.focus({preventScroll:true});
     poster.hidden = true;
-    video.controls = true;
     reelSection.classList.add('is-playing');
     updateChapter();
   });
