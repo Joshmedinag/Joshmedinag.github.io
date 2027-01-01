@@ -12,11 +12,11 @@ Joshua Medina: **Lighting TD / Compositor · Technical Artist / Pipeline TD**. T
 
 - General visitor: understand the image-making and technical connection, see work and contact Joshua.
 - Lighting/compositing recruiter or supervisor: Watch Showreel, final shots, precise contribution and diagnostic stages.
-- Technical art/pipeline supervisor: find AOVGuard, FarmFlow and Asset Publisher & Loader directly, understand the production problem, workflow, implementation, evidence and limits.
+- Technical art/pipeline supervisor: find The Golden Triforce, AOVGuard, FarmFlow and Asset Publisher & Loader directly, understand the production problem, workflow, implementation, evidence and limits.
 
 ## Initial curation
 
-Seven featured projects: Venator, Spaceship, R2-D2 and Zelda in Lighting & Compositing; AOVGuard, FarmFlow and Asset Publisher & Loader in Technical Art & Pipeline. Both paths remain visible. More Work preserves access to Broken Horizons, RenderMan, CPU Raytracer, Norwegian Lakeside, Snowbound Environment, Going Merry and Cinematography. Each project has one canonical page. Zelda is a personal animated fan study using external models, a rig and game textures. Its credits distinguish Joshua’s animation, shading, lighting, rendering and compositing from the source assets.
+Lighting & Compositing includes Venator, Spaceship, R2-D2 and Zelda. Technical Art & Pipeline opens with The Golden Triforce, followed by AOVGuard, FarmFlow and Asset Publisher & Loader. The ray tracer card and the Rendering & FX filter link to the same case study. Both paths remain visible. More Work preserves access to Broken Horizons, RenderMan, The Golden Triforce, Norwegian Lakeside, Snowbound Environment, Going Merry and Cinematography. Each project has one canonical page. Zelda is a personal animated fan study using external models, a rig and game textures. Its credits distinguish Joshua’s animation, shading, lighting, rendering and compositing from the source assets.
 
 ## Constraints
 

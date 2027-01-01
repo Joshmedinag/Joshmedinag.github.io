@@ -55,9 +55,11 @@ const prepare = async context => {
     });
     await check('Visual and technical routes are visible together', async () => {
       assert.equal(await page.locator('#project-grid .project-card:visible').count(), 5);
-      assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 3);
-      for (const href of ['aovguard.html', 'farmflow.html', 'asset-publisher.html']) assert.equal(await page.locator(`.technical-grid a[href$="${href}"]`).count(), 1);
+      assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 4);
+      for (const href of ['raytracer.html', 'aovguard.html', 'farmflow.html', 'asset-publisher.html']) assert.equal(await page.locator(`.technical-grid a[href$="${href}"]`).count(), 1);
       assert.equal(await page.locator('#more-work').getAttribute('open'), null);
+      assert.equal(await page.locator('#pipeline-lab #triforce-project:visible').count(), 1);
+      assert.equal(await page.locator('#more-work [data-category~="rendering"][href="projects/raytracer.html"]').count(), 1);
     });
     await check('Featured frame opens at Venator and follows thumbnail selection', async () => {
       const activePick = page.locator('[data-carousel-pick][aria-pressed="true"]');
@@ -94,13 +96,13 @@ const prepare = async context => {
       assert.equal(await page.locator('#more-work .project-card:visible').count(), 7);
       await page.locator('#more-work [data-filter="lighting"]').click();
       assert.equal(await page.locator('#project-grid .project-card:visible').count(), 5);
-      assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 3);
+      assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 4);
       assert.equal(await page.locator('#more-work .project-card:visible').count(), 3);
       await page.locator('#more-work [data-filter="all"]').click();
     });
     await check('Legacy category URL exposes the same technical projects', async () => {
       await page.goto(new URL('index.html?category=pipeline#home', base).href, { waitUntil: 'domcontentloaded' }); await settle(page);
-      assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 3);
+      assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 4);
     });
     await check('Zelda comparison opens at final and offers keyboard, presets and touch', async () => {
       const slider = page.locator('#zelda-comparison-range');
@@ -229,7 +231,7 @@ const prepare = async context => {
     await check('Essential content and native More Work work without JavaScript', async () => {
       const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } }); await prepare(nojs); const p = await nojs.newPage();
       await p.goto(base.href, { waitUntil: 'domcontentloaded' }); await settle(p);
-      assert.equal(await p.locator('#project-grid .project-card:visible').count(), 5); assert.equal(await p.locator('.technical-grid .project-card:visible').count(), 3);
+      assert.equal(await p.locator('#project-grid .project-card:visible').count(), 5); assert.equal(await p.locator('.technical-grid .project-card:visible').count(), 4);
       await p.locator('[data-shot-fallback] summary').click(); assert.equal(await p.locator('[data-shot-key]').isVisible(), true);
       await p.locator('#more-work > summary').click(); assert.equal(await p.locator('#more-work .project-card:visible').count(), 7);
       assert(await p.locator('a[href^="mailto:"]:visible').count()); assert.equal(await p.locator('[data-copy-email]').isVisible(), false); assert(await p.locator('a[data-reel-link]:visible').count());
