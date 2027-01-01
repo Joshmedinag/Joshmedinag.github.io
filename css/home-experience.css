@@ -162,3 +162,17 @@ kbd { padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 2px
   .footer-identity { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-image { transition: none; } }
+
+/* The wider fifth frame keeps both gauntlets in view. */
+.hero-image--vi { --hero-focus: 44% 42%; }
+.work-gallery .project-grid .vi-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.vi-card .card-media { aspect-ratio: 1920/804; }
+.vi-card .card-heading { margin-top: 0; }
+.vi-card .card-description { max-width: 46ch; margin-top: 14px; }
+.vi-compare-link { margin-top: 16px; color: var(--accent-gold); font-weight: 500; font-size: 0.9375rem; line-height: 1.5; }
+@media (max-width: 760px) {
+  .work-gallery .project-grid .vi-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .vi-card .card-description, .vi-compare-link { margin-top: 7px; }
+  .carousel-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 390px); gap: 8px; }
+  .carousel-controls button { min-width: 0; width: 100%; }
+}

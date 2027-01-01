@@ -54,7 +54,7 @@ const prepare = async context => {
       assert.doesNotMatch(await page.locator('.site-header').innerText(), /Available/);
     });
     await check('Visual and technical routes are visible together', async () => {
-      assert.equal(await page.locator('#project-grid .project-card:visible').count(), 4);
+      assert.equal(await page.locator('#project-grid .project-card:visible').count(), 5);
       assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 3);
       for (const href of ['aovguard.html', 'farmflow.html', 'asset-publisher.html']) assert.equal(await page.locator(`.technical-grid a[href$="${href}"]`).count(), 1);
       assert.equal(await page.locator('#more-work').getAttribute('open'), null);
@@ -67,7 +67,11 @@ const prepare = async context => {
       assert.equal(await page.locator('[data-carousel-project]').getAttribute('href'), 'projects/spaceship.html');
       await page.locator('[data-carousel-pick="2"]').click();
       await page.waitForFunction(() => document.querySelector('[data-carousel-pick="2"]').getAttribute('aria-pressed') === 'true');
-      await page.locator('[data-carousel-pick="2"]').press('Home');
+      await page.locator('[data-carousel-pick="3"]').click();
+      await page.waitForFunction(() => document.querySelector('[data-carousel-pick="3"]').getAttribute('aria-pressed') === 'true');
+      assert.equal(await page.locator('[data-carousel-project]').getAttribute('href'), 'projects/vi.html');
+      assert.equal(await page.locator('#project-grid .vi-card').getAttribute('href'), 'projects/vi.html');
+      await page.locator('[data-carousel-pick="3"]').press('Home');
       await page.waitForFunction(() => document.querySelector('[data-carousel-pick="0"]').getAttribute('aria-pressed') === 'true');
     });
     await check('Project arrows and Enter open the selected case study', async () => {
@@ -83,7 +87,7 @@ const prepare = async context => {
       assert.equal(await page.locator('#more-work').evaluate(e => e.open), true);
       assert.equal(await page.locator('#more-work .project-card:visible').count(), 7);
       await page.locator('#more-work [data-filter="lighting"]').click();
-      assert.equal(await page.locator('#project-grid .project-card:visible').count(), 4);
+      assert.equal(await page.locator('#project-grid .project-card:visible').count(), 5);
       assert.equal(await page.locator('.technical-grid .project-card:visible').count(), 3);
       assert.equal(await page.locator('#more-work .project-card:visible').count(), 3);
       await page.locator('#more-work [data-filter="all"]').click();
@@ -145,7 +149,7 @@ const prepare = async context => {
           await page.goto(new URL(name, base).href, { waitUntil: 'domcontentloaded' }); await settle(page);
           const layout = await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth, overflow: document.documentElement.scrollWidth > innerWidth + 1 }));
           report.layouts.push({ page: name, ...layout });
-          if ((width === 1440 || width === 390) && ['index.html', 'projects/venator.html', 'projects/aovguard.html', 'projects/aovguard-es.html', 'projects/farmflow.html', 'projects/asset-publisher.html'].includes(name)) await screenshot(page, `after-${path.basename(name, '.html')}-${width}.png`);
+          if ((width === 1440 || width === 390) && ['index.html', 'projects/vi.html', 'projects/venator.html', 'projects/aovguard.html', 'projects/aovguard-es.html', 'projects/farmflow.html', 'projects/asset-publisher.html'].includes(name)) await screenshot(page, `after-${path.basename(name, '.html')}-${width}.png`);
         }
       }
       const failed = report.layouts.filter(r => r.overflow); assert.equal(failed.length, 0, JSON.stringify(failed));
@@ -179,7 +183,7 @@ const prepare = async context => {
     await check('Essential content and native More Work work without JavaScript', async () => {
       const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } }); await prepare(nojs); const p = await nojs.newPage();
       await p.goto(base.href, { waitUntil: 'domcontentloaded' }); await settle(p);
-      assert.equal(await p.locator('#project-grid .project-card:visible').count(), 4); assert.equal(await p.locator('.technical-grid .project-card:visible').count(), 3);
+      assert.equal(await p.locator('#project-grid .project-card:visible').count(), 5); assert.equal(await p.locator('.technical-grid .project-card:visible').count(), 3);
       await p.locator('[data-shot-fallback] summary').click(); assert.equal(await p.locator('[data-shot-key]').isVisible(), true);
       await p.locator('#more-work > summary').click(); assert.equal(await p.locator('#more-work .project-card:visible').count(), 7);
       assert(await p.locator('a[href^="mailto:"]:visible').count()); assert.equal(await p.locator('[data-copy-email]').isVisible(), false); assert(await p.locator('a[data-reel-link]:visible').count());

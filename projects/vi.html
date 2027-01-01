@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vi on Guard · Joshua Medina · 3D Character Animator</title>
+<meta name="description" content="Joshua Medina, 3D Character Animator. Watch Vi raise her guard and compare the clay animation with the final render. Animation, lighting and compositing in Blender.">
+<meta name="theme-color" content="#0d1013">
+<meta property="og:title" content="Vi on Guard · Joshua Medina · 3D Character Animator">
+<meta name="author" content="Joshua Medina">
+<meta property="og:type" content="article">
+<meta property="og:description" content="A close-up of Vi, the weight of a gauntlet and the six frames it took to find a smile. Animation, lighting and compositing by Joshua Medina.">
+<meta property="og:image" content="https://joshmedinag.github.io/assets/vi/poster.jpg">
+<meta property="og:image:alt" content="Vi looks straight ahead, her blue gauntlet raised in the light of the garage.">
+<meta property="og:url" content="https://joshmedinag.github.io/projects/vi.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joshmedinag.github.io/projects/vi.html">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/vi.css">
+<link rel="preload" href="../assets/vi/final.webp" as="image">
+<script defer src="../js/vi.js"></script>
+</head>
+<body id="top">
+<a href="#plano" class="skip">Skip to the shot</a>
+<header class="wrap">
+  <a class="signature" href="../index.html" aria-label="Joshua Medina, portfolio home">
+    <svg viewBox="0 0 49 33" fill="currentColor" aria-hidden="true"><path d="M13 1h7l-6.3 21C11.4 30 7.5 32 .5 32L2 26c3-.4 4.2-1.4 5.1-4.3L13 1Z"/><path d="M23 1h5l2.5 17L43 1h5L39 32h-6l4.9-16.4L28 29h-1.3l-2.5-13.5L19.5 32H13Z"/></svg>
+    <span>Joshua Medina<small>3D Character Animator</small></span>
+  </a>
+  <a class="work-link" href="../index.html#work"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3l-7 7 7 7M2 10h16"/></svg>All work</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button>
+  <nav id="sections" aria-label="Project sections"><a href="#actuacion" class="optional">Animation</a><a href="#luces">Passes</a><a href="#breakdown">Breakdown</a><a class="optional" href="#production">Production notes</a><a class="optional" href="#creditos">Credits &amp; contact</a></nav>
+</header>
+<main>
+  <section id="plano" class="hero" aria-labelledby="project">
+    <video id="film" controls preload="none" playsinline width="1920" height="804" poster="../assets/vi/final.webp" aria-label="Vi on Guard. Final shot with sound." aria-describedby="descr"><source src="../assets/vi/vi.mp4" type="video/mp4"><a href="../assets/vi/vi.mp4">Watch Vi on Guard</a></video>
+    <div class="cover" hidden>
+      <div class="title">
+        <h1 id="project">Vi <em>on guard</em></h1>
+        <p class="meta byline">A personal study inspired by Arcane</p>
+        <button id="watch" class="play" type="button"><span class="playicon"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2.9v14.2l12-7.1z"/></svg></span><span class="playlabel">Play shot</span> <small>00:09</small></button>
+      </div>
+    </div>
+    <span class="sr" id="descr">Vi looks straight ahead with both gauntlets raised. A sound catches her attention. The metal plates shift and the blue crystal lights up. She exhales with a hint of a smile. No dialogue.</span>
+  </section>
+  <div class="credit-strip wrap">
+    <p>Character animation, lighting and compositing <span>by <a href="#creditos" aria-label="Joshua Medina, project credits">Joshua Medina</a></span></p>
+    <small>Blender <b>·</b> Cycles <b>·</b> 24 fps</small>
+  </div>
+  <section class="chapter wrap" id="actuacion" aria-labelledby="performance">
+    <div class="heading">
+      <h2 id="performance">Six frames for <em>a half-smile</em></h2>
+      <div class="copy">
+        <p>I wanted to catch that second before a fight when Vi realizes she’s going to enjoy it.</p>
+        <p>I kept replaying the same six frames. Her fist closes. One corner of her mouth lifts on frame 139. I gave her cheek two more frames to catch up.</p>
+      </div>
+    </div>
+    <div class="study">
+      <div class="study-player" id="animation-compare">
+        <div id="motion-tabs" hidden>
+          <div id="views" role="group" aria-label="Animation view">
+            <button type="button" data-view="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-view="compare" aria-pressed="true">Compare</button>
+            <button type="button" data-view="final" aria-pressed="false">Final Render</button>
+          </div>
+          <span id="motion-tip">Drag the divider</span>
+        </div>
+        <div class="watch-frame" id="motion-stage">
+          <canvas id="motion-frame" width="1920" height="804" role="img" aria-label="Vi lifting her guard. Compare the clay animation with the finished shot at the same frame." hidden></canvas>
+          <video id="gray" poster="../assets/vi/clay-study.webp" controls muted playsinline preload="metadata" width="1920" height="804" aria-label="Animation study, silent"><source src="../assets/vi/arcilla.mp4" type="video/mp4"></video>
+          <button hidden class="start-frame" type="button" tabindex="-1" aria-label="Play animation study" aria-controls="gray"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></svg></span></button>
+          <span class="pass-label" id="left-pass" aria-hidden="true" hidden>Clay</span>
+          <span class="pass-label" id="right-pass" aria-hidden="true" hidden>Final Render</span>
+          <div id="motion-wipe" role="slider" aria-label="Divide Clay and Final Render" aria-valuemin="3" aria-valuemax="97" aria-valuenow="44" tabindex="0" hidden>
+            <span><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2 4 8l6 6m10-12 6 6-6 6"/></svg></span>
+          </div>
+        </div>
+        <p id="study-fallback" hidden>Showing the clay study. <a href="../assets/vi/clay-vs-final.mp4">Open the synchronized comparison</a>.</p>
+        <noscript><p><a href="../assets/vi/clay-vs-final.mp4">Watch Clay and Final Render together</a></p></noscript>
+        <div id="study-bar" hidden>
+          <button id="study-play" type="button" aria-label="Play animation study" aria-controls="gray"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.9v14.2l12-7.1z"/></svg></button>
+          <input id="study-position" type="range" min="1" max="214" value="1" step="1" aria-label="Animation frame" aria-controls="gray">
+          <span id="study-frame" aria-hidden="true">F001</span>
+          <div id="rates" role="group" aria-label="Animation study playback speed">
+            <button type="button" data-speed="1" aria-pressed="true" aria-label="Normal speed">1×</button>
+            <button type="button" data-speed="0.5" aria-pressed="false" aria-label="Half speed">0.5×</button>
+          </div>
+          <button id="study-expand" type="button" hidden aria-label="Full screen" aria-controls="gray"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V3h5m6 0h5v5m0 4v5h-5m-6 0H2v-5"/></svg></button>
+        </div>
+      </div>
+      <div class="moments">
+        <div>
+          <div class="study-title">
+            <h3>Acting beats</h3>
+            <button type="button" id="full-study" aria-controls="gray" hidden>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-.3 5M4 2v5h5"/></svg>Play all
+            </button>
+          </div>
+          <p id="acting-note" aria-live="polite">Both fists rose together at first. I held one still and gave the blue glove a two-frame delay.</p>
+        </div>
+        <div id="cues" role="group" aria-label="Replay a gesture" hidden>
+          <button type="button" data-f="37"><span>F037</span>Blink</button>
+          <button type="button" data-f="91"><span>F091</span>Guard shift</button>
+          <button type="button" data-f="139"><span>F139</span>Half-smile</button>
+          <button type="button" data-f="168"><span>F168</span>Exhale</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter wrap" id="luces">
+    <div class="heading">
+      <h2>Light from <em>the gauntlet</em></h2>
+      <p class="copy">I liked the little flash of blue in her eyes. The crystal kept drawing my eye away from her face, so I dimmed just the core in the compositor and kept the soft blue on her cheek.</p>
+    </div>
+    <div class="passhead"><span>Frame 139</span><span>Drag to compare with the final shot</span></div>
+    <div class="compare" id="compare">
+      <img src="../assets/vi/final.webp" alt="Final composite of Vi at frame 139." width="1920" height="804">
+      <img class="before" id="layer" src="../assets/vi/base.webp" alt="The Cycles image before compositing." width="1920" height="804">
+      <span class="tag left" id="layername">Combined</span><span class="tag right" id="reference">Final Comp</span>
+      <span class="rule" aria-hidden="true"><i><svg viewBox="0 0 30 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 4 8l6 6m10-12 6 6-6 6"/></svg></i></span>
+      <input id="split" type="range" min="0" max="100" value="72" aria-label="Drag to compare the selected pass with the final composite">
+    </div>
+    <div id="compact-passes" hidden>
+      <button id="back-pass" aria-label="Previous pass" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <select id="pass-select" aria-label="Choose a pass"></select>
+      <button id="next-pass" aria-label="Next pass" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div id="lights" role="group" aria-label="Passes in breakdown order"></div>
+    <div class="passnote">
+      <div class="pass-id"><span id="number">12 / 13</span><span id="kind">Cycles render</span></div>
+      <p id="note" aria-live="polite">This is the Cycles render. Drag the divider across the crystal and watch the blue spread onto the edge of the glove.</p>
+      <div class="pass-actions">
+        <a class="textlink" id="solo" href="../assets/vi/base.webp" target="_blank" rel="noopener">Open image <span aria-hidden="true">↗</span></a>
+        <button class="textlink" id="infilm" type="button" hidden>Find in breakdown <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+    <details class="passprep"><summary>How I prepared the passes</summary>
+      <p>I lit a gray version of Vi with four soft lights to check the motion. For the lighting study, I grouped the lights in Cycles by what they illuminate. I denoised each group and adjusted its exposure so you can see the detail against black.</p>
+      <p>These three views explain the blue around Vi. Mist tells me how far away a surface is. Volume shows the light in the air. Bounce Mask is the custom output I used to put a little of that blue on her cheek and neck.</p>
+      <div class="minipasses"><figure><a href="../assets/vi/mist.webp" target="_blank" rel="noopener"><img src="../assets/vi/mist.webp" loading="lazy" alt="A dark silhouette of Vi against a pale depth gradient." width="1920" height="804"></a><figcaption>Mist <span>Depth pass</span></figcaption></figure><figure><a href="../assets/vi/fog.webp" target="_blank" rel="noopener"><img src="../assets/vi/fog.webp" loading="lazy" alt="Blue skylight scattered through the air behind Vi." width="1920" height="804"></a><figcaption>Volume <span>Volume Direct</span></figcaption></figure><figure><a href="../assets/vi/reflejo.webp" target="_blank" rel="noopener"><img src="../assets/vi/reflejo.webp" loading="lazy" alt="A white mask covering part of the cheek and neck." width="1920" height="804"></a><figcaption>Bounce Mask <span>Custom AOV</span></figcaption></figure></div>
+      <p class="adjust">Display adjustments in stops &nbsp; · &nbsp; Key +1 &nbsp; / &nbsp; Fill and Eye +2 &nbsp; / &nbsp; Rim and Metal +1.5 &nbsp; / &nbsp; Volume +1.2</p>
+    </details>
+    <noscript><ol><li><a href="../assets/vi/clay.webp">Clay Render</a> — I watched the wrist in this render. It trails the shoulder by two frames as she brings the glove back up.</li><li><a href="../assets/vi/color.webp">Diffuse Color</a> — The warm strokes on the cheekbone are part of the skin material. I anchored them to the mesh so they move with the smile.</li><li><a href="../assets/vi/mist.webp">Mist</a> — I used this depth gradient to soften the garage. The dark shape protects Vi’s face and the fine tips of her hair.</li><li><a href="../assets/vi/fog.webp">Volume</a> — The patch of blue just behind her head comes from the skylight scattering through the haze.</li><li><a href="../assets/vi/key.webp">Key Light</a> — The window catches the bridge of her nose. I kept the shadow from her fringe across the brow.</li><li><a href="../assets/vi/fill.webp">Fill Light</a> — The corner of her mouth was my guide. As soon as I could see it lift, I stopped adding fill.</li><li><a href="../assets/vi/eye.webp">Eye Light</a> — I kept the glints small. The shadow from the upper lid still cuts across each iris.</li><li><a href="../assets/vi/rim.webp">Rim Light</a> — Magenta catches the top of her hair. I let a few tips pick up the cool light and left gaps along the edge.</li><li><a href="../assets/vi/metal.webp">Metal Reflections</a> — I widened the reflection on the hinge until I could read the curve of the brass. These are the lights I aimed at the gloves.</li><li><a href="../assets/vi/emission.webp">Emission</a> — That little sliver at the bottom right is the crystal. The halo around it comes later, in compositing.</li><li><a href="../assets/vi/reflejo.webp">Bounce Mask</a> — White marks the parts of the cheek and neck where I let the blue from the glove reach her skin.</li><li><a href="../assets/vi/base.webp">Combined</a> — This is the Cycles render. Drag the divider across the crystal and watch the blue spread onto the edge of the glove.</li><li><a href="../assets/vi/final.webp">Final Comp</a> — I checked the finished frame at playback size. I wanted to catch the smile even with the glove at full charge.</li></ol></noscript>
+  </section>
+  <section id="breakdown" class="chapter wrap">
+    <div class="heading">
+      <h2>Shot <em>breakdown</em></h2>
+      <p class="copy">The shot pauses on frame 139, just as Vi starts to smile. All 13 passes share that pose. When the wipe clears, the shot picks up on 140.</p>
+    </div>
+    <div id="cuts" role="group" aria-label="Choose a breakdown cut" hidden>
+      <button type="button" aria-controls="reel" aria-pressed="true" data-cut="extended" data-clip="breakdown-long" data-seconds="30">Extended <span>· 30 s</span></button>
+      <button type="button" aria-controls="reel" aria-pressed="false" data-cut="quick" data-clip="breakdown" data-seconds="20">Quick <span>· 20 s</span></button>
+    </div>
+    <div class="watch-frame"><video id="reel" playsinline preload="metadata" width="1920" height="804" controls poster="../assets/vi/rim.webp" aria-label="Extended breakdown. Thirteen views of frame 139."><source src="../assets/vi/breakdown-long-mobile.mp4" media="(max-width: 600px)" type="video/mp4"><source src="../assets/vi/breakdown-long.mp4" type="video/mp4"></video><button hidden class="start-frame" type="button" aria-controls="reel" aria-label="Play breakdown"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z" fill="currentColor"/></svg></span></button></div>
+    <div class="reellinks"><span><span id="reel-time">00:30</span> <b>/</b> 1920 × 804</span><a class="textlink" href="../assets/vi/breakdown-long.mp4" aria-label="Download the extended breakdown" download="Joshua-Medina-Vi-Breakdown-V08-extended.mp4">Download video <span aria-hidden="true">↓</span></a></div>
+    <noscript><p><a href="../assets/vi/breakdown.mp4">Watch the quick cut · 20 s</a></p></noscript>
+  </section>
+  <section class="chapter wrap" id="production" aria-labelledby="making">
+    <div class="heading">
+      <h2 id="making">Production <em>notes</em></h2>
+      <p class="copy">The last thing I went back to was a brass ring on the glove. Every time Vi raised her guard, my eye went straight to that highlight.</p>
+    </div>
+    <div class="details-shot">
+      <figure><div><img alt="The painted cheek, tattoo and reflection in Vi’s eyes." src="../assets/vi/final.webp" loading="lazy" width="1920" height="804"></div>
+        <figcaption><h3>Skin</h3><p>I tied the brushstrokes to the mesh so the paint on her cheek moves with her smile.</p></figcaption></figure>
+      <figure><div><img alt="A close view of the brushed brass and steel on the blue glove." src="../assets/vi/final.webp" loading="lazy" width="1920" height="804"></div>
+        <figcaption><h3>Brass</h3><p>A painted stroke along the bevel helped me narrow the reflection as her wrist turned.</p></figcaption></figure>
+    </div>
+    <div class="makinggrid">
+      <div class="process">
+        <h3>Making room for the smile</h3>
+        <p>It only took a small turn of the wrist to hide her mouth. I kept one fist a little lower, then moved the camera in slowly with the focus between her eyes.</p>
+        <h3>The exhale</h3>
+        <p>Listen for the click of the latch. The crystal flares a frame later. I let the hum fade just in time to hear Vi breathe out.</p>
+      </div>
+      <aside class="pipeline" aria-label="How I made the shot">
+        <h3>Working in Blender</h3>
+        <p>I animated, lit and composited the shot in Blender. In Cycles I gave the brass its own light so I could shape the reflections without touching the shadows on Vi’s face.</p>
+        <details>
+          <summary>Render settings &amp; workflow</summary>
+          <dl class="settings">
+          <dt>Length</dt><dd>214 frames · 8.92 s</dd>
+          <dt>Format</dt><dd>1920 × 804 · 2.39:1 · 24 fps</dd>
+          <dt>Camera</dt><dd>103 mm · f/4.5 · 31.75 cm push-in</dd>
+          <dt>Animation</dt><dd>Blender 5.0 · Rig controls and shape keys</dd>
+          <dt>Final render</dt><dd>Cycles · 320 samples · 16-bit RGB PNG sequence</dd>
+          <dt>Color</dt><dd>AgX · Medium High Contrast · −0.25&nbsp;EV</dd>
+          <dt>Master</dt><dd>ProRes 4444 XQ · Rec. 709 · Stereo PCM, 24-bit / 48 kHz</dd>
+          <dt>Web</dt><dd>H.264 · AAC stereo · MP4</dd>
+          <dt>Lighting</dt><dd>Light linking for the gloved hands and light groups for the breakdown</dd>
+          <dt>Composite</dt><dd>Blender Compositor · Mist and custom masks · Crystal core −0.15 stops</dd>
+          <dt>Sound edit</dt><dd>Blender Video Sequencer</dd>
+          <dt>Breakdown</dt><dd>Python for render tests and pass preparation, FFmpeg for editing and encoding</dd>
+          </dl>
+        </details>
+        <div class="pdf-links">
+          <h4>Project notes <span>PDF</span></h4>
+          <div><a id="dossier" class="textlink" href="../assets/vi/vi-joshua-medina.pdf" download>Desktop <span aria-hidden="true">↓</span></a>
+          <a class="textlink" href="../assets/vi/vi-joshua-medina-mobile.pdf" download>Mobile <span aria-hidden="true">↓</span></a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <a class="next-project wrap" href="lighting.html">
+    <div><small>Next project</small><h2>Broken Horizons</h2></div>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19 19 5M5 5h14v14"/></svg>
+  </a>
+<section class="wrap case-footer" id="creditos" aria-label="Credits">
+  <div>
+    <h3>Joshua Medina</h3>
+    <p class="role">3D Character Animator</p>
+    <p>Animation, lighting and compositing on this shot</p>
+    <div class="links" id="contact"><a href="mailto:joshalexmedina@hotmail.com">joshalexmedina@hotmail.com <svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M4 3h11v11"/></svg></a></div>
+  </div>
+  <div class="assets">
+    <h3>Asset credits</h3>
+    <p><a href="https://www.cgtrader.com/free-3d-models/character/woman/arcane-vi-rig-for-blender">Vi character model, rig and gauntlets</a> by XPea</p>
+    <p><a href="https://www.cgtrader.com/free-3d-models/exterior/industrial-exterior/free-underground-garage-3d-model-textured">Underground Garage</a> by Rention</p>
+  </div>
+  <div class="colophon">
+    <p>Independent study inspired by <em>Arcane</em>. Vi belongs to Riot Games.</p>
+    <a href="#top" class="textlink">Back to the shot <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
+</main>
+<footer class="site-footer wrap">
+    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina home">JM<span class="brand-dot" aria-hidden="true"></span></a>
+    <div class="footer-identity"><p>© <span data-year>2027</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
