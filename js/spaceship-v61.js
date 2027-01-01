@@ -13,23 +13,17 @@
   const names = figures.map(f => one('h3', f).textContent);
   const main = one('.orbit-final video');
 
-  // Keep playback and keyboard focus on just the selected edit.
+  // Original wipe starts in each edit, counted at 24 fps from frame zero.
   const cuts = all('.cut-options button');
-  function selectCut(i) {
-    cuts.forEach((b, j) => {
-      const film = document.getElementById(b.getAttribute('aria-controls'));
-      if (i !== j) one('video', film).pause();
-      film.hidden = i !== j;
-      b.setAttribute('aria-pressed', String(i === j));
-    });
+  const sequences = [
+    [74,106,140,174,220,266,301,336,371,406,440].map((frame,i)=>[frame,i]),
+    [74,104,135,171,208,238,272].map((frame,i)=>[frame,[1,2,3,4,6,9,10][i]])
+  ];
+  function timecode(frame) {
+    const pad=n=>String(n).padStart(2,'0');
+    return '00:'+pad(Math.floor(frame/24))+':'+pad(frame%24);
   }
-  cuts.forEach((b, i) => b.addEventListener('click', () => selectCut(i)));
-  selectCut(0);
-  one('.cut-options').hidden = false;
-
-  // Wipe starts from the two 24 fps edit lists. Indices are zero-based.
-  const longCut = [74,106,140,174,220,266,301,336,371,406,440].map((f,i) => [f,names[i]]);
-  const shortCut = [74,104,135,171,208,238,272].map((f,i) => [f,names[[1,2,3,4,6,9,10][i]]]);
+  const [longCut,shortCut] = sequences.map(seq=>seq.map(([f,i])=>[f,names[i]]));
   function captionTrack(video, cues, resume) {
     const label = document.createElement('span');
     label.className = 'pass-clock';
@@ -108,22 +102,7 @@
     retry.addEventListener('click', () => { warning.hidden=true; video.load(); launch(); });
   });
 
-  // A crop links to its exact source frame. Without JS the MP4 fragment is still usable.
-  all('[data-frame]').forEach(link => link.addEventListener('click', e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    all('video').forEach(v => v.pause());
-    const time = (Number(link.dataset.frame)-469+.25)/24;
-    function cue() {
-      main.currentTime = time;
-      main.controls = true;
-      one('.orbit-player button', main.closest('figure')).hidden = true;
-      main.focus({preventScroll:true});
-    }
-    main.scrollIntoView({block:'center'});
-    if (main.readyState) cue();
-    else { main.addEventListener('loadedmetadata',cue,{once:true}); main.load(); }
-  }));
+  // Keep the visitor's chosen stage when it exists in both edits.
 
   const stages = one('.orbit-stages');
   const picker = document.createElement('div');
@@ -136,39 +115,74 @@
   mobile.className = 'orbit-mobile';
   const select = document.createElement('select');
   select.setAttribute('aria-label','Choose lighting stage');
-  let index = 0;
+  let index = location.hash==='#solar-pass' ? 4 : 0;
+  let visible=[];
+  const buttons = figures.map((f,i) => {
+    const b=button(names[i]);
+    b.append(one('figcaption span',f).cloneNode(true));
+    b.addEventListener('click',()=>show(i));
+    return b;
+  });
   function show(i) {
-    index = (i+figures.length)%figures.length;
-    select.selectedIndex = index;
+    index = visible.includes(i) ? i : visible[0];
+    select.value = String(index);
     figures.forEach((f,j) => {
       f.hidden = j!==index;
       buttons[j].setAttribute('aria-pressed',String(index===j));
       buttons[j].tabIndex = index===j ? 0 : -1;
     });
   }
-  const buttons = figures.map((f,i) => {
-    select.add(new Option(names[i],i));
-    const b=button(names[i]);
-    b.append(one('figcaption span',f).cloneNode(true));
-    b.addEventListener('click',()=>show(i));
-    list.append(b);
-    return b;
-  });
+  const step = n => show(visible[(visible.indexOf(index)+n+visible.length)%visible.length]);
   list.addEventListener('keydown',e=>{
-    const to={ArrowUp:index-1,ArrowLeft:index-1,ArrowDown:index+1,ArrowRight:index+1,Home:0,End:figures.length-1};
-    if (!Object.hasOwn(to,e.key)) return;
+    if (['ArrowUp','ArrowLeft'].includes(e.key)) step(-1);
+    else if (['ArrowDown','ArrowRight'].includes(e.key)) step(1);
+    else if (e.key==='End') show(visible.at(-1));
+    else if (e.key==='Home') show(visible[0]);
+    else return;
     e.preventDefault();
-    show(to[e.key]);
     buttons[index].focus();
   });
   const prev = button('←','Previous stage'), next = button('→','Next stage');
-  prev.addEventListener('click',()=>show(index-1));
-  next.addEventListener('click',()=>show(index+1));
-  select.addEventListener('change',()=>show(select.selectedIndex));
+  prev.addEventListener('click',()=>step(-1));
+  next.addEventListener('click',()=>step(1));
+  select.addEventListener('change',()=>show(Number(select.value)));
   mobile.append(prev,select,next);
   picker.append(list,mobile);
   stages.prepend(picker);
-  show(location.hash==='#solar-pass' ? 4 : 0);
+
+  function selectCut(i) {
+    cuts.forEach((b,j)=>{
+      const film=document.getElementById(b.getAttribute('aria-controls'));
+      if(i!==j) one('video',film).pause();
+      film.hidden=i!==j;
+      b.setAttribute('aria-pressed',String(i===j));
+    });
+    one('[data-edit-label]').textContent=i?'Short cut · 15 s · 24 fps':'Full breakdown · 22 s · 24 fps';
+    visible=sequences[i].map(pair=>pair[1]);
+    list.replaceChildren();
+    select.replaceChildren();
+    figures.forEach((f,j)=>one('a',f).toggleAttribute('data-skip-gallery',!visible.includes(j)));
+    let group;
+    sequences[i].forEach(([frame,j])=>{
+      const title=j<7?'Station':j<9?'Moon':'Composite';
+      if(group?.label!==title) {
+        const marker=document.createElement('div');
+        marker.textContent=title;
+        marker.className='stage-group';
+        list.append(marker);
+        group=document.createElement('optgroup');
+        group.label=title;
+        select.append(group);
+      }
+      group.append(new Option(names[j],j));
+      one('figcaption span',figures[j]).textContent=one('span',buttons[j]).textContent=timecode(frame);
+      list.append(buttons[j]);
+    });
+    show(index);
+  }
+  cuts.forEach((b,i)=>b.addEventListener('click',()=>selectCut(i)));
+  selectCut(location.hash==='#reel-title'?1:0);
+  one('.cut-options').hidden=false;
   one('.orbit-frames').setAttribute('aria-live','polite');
   one('[data-glass]').addEventListener('click',e=>{
     e.preventDefault();
@@ -197,9 +211,142 @@
     output.value=description;
     range.setAttribute('aria-valuetext',description);
   };
-  range.addEventListener('input',readout);
-  readout();
-  output.hidden=range.hidden=cursor.hidden=false;
+  const solar=one('#array-film');
+  const transport=one('.solar-loop .frame-controls');
+  const solarPlay=one('[data-solar-play]');
+  const frameNumber=one('.frame-number',transport);
+  const stops=all('[data-frame]');
+  const frameHelp=one('[data-chart-help]');
+  const updateFilm=frame=>{
+    range.value=frame;
+    frameNumber.textContent='F'+frame;
+    stops.forEach(a=>a.classList.toggle('selected',Number(a.dataset.frame)===frame));
+    all('[data-step]',transport).forEach(b=>{b.disabled=frame+Number(b.dataset.step)<469||frame+Number(b.dataset.step)>828;});
+    readout();
+  };
+  const tiedToVideo=t=>updateFilm(Math.min(828,469+Math.floor(t*24+.0001)));
+  let pendingFrame;
+  solar.addEventListener('loadedmetadata',()=>{
+    if (pendingFrame!==undefined) {
+      solar.currentTime=(pendingFrame-469+.5)/24;
+      pendingFrame=undefined;
+    }
+  });
+  function inspect(frame) {
+    if (solar.error) return;
+    solar.pause();
+    updateFilm(frame);
+    if (solar.readyState>=1) {
+      solar.currentTime=(frame-469+.5)/24;
+    } else {
+      pendingFrame=frame;
+      if(solar.preload==='none') { solar.preload='auto'; solar.load(); }
+    }
+  }
+  solar.controls=false;
+  let tick;
+  function follow(_,info) {
+    if (solar.paused) return;
+    tiedToVideo(info.mediaTime);
+    tick=solar.requestVideoFrameCallback(follow);
+  }
+  solar.addEventListener('play',()=>{
+    solarPlay.textContent='Pause';
+    if (solar.requestVideoFrameCallback) tick=solar.requestVideoFrameCallback(follow);
+  });
+  solar.addEventListener('pause',()=>{
+    if(tick!==undefined) solar.cancelVideoFrameCallback(tick);
+    solarPlay.textContent='Play motion';
+  });
+  if(!solar.requestVideoFrameCallback) solar.addEventListener('timeupdate',()=>{if(!solar.paused)tiedToVideo(solar.currentTime);});
+  solar.addEventListener('error',()=>{
+    transport.hidden=frameHelp.hidden=true;
+    solar.hidden=true;
+    one('.open-detail').textContent='Open solar panel video ↗';
+  });
+  solarPlay.addEventListener('click',()=>{
+    if(!solar.paused) {solar.pause();return;}
+    if (Number(range.value)===828) inspect(469);
+    solar.play().catch(e=>{if(e.name!=='AbortError')solar.controls=true;});
+  });
+  all('[data-step]',transport).forEach(b=>b.addEventListener('click',()=>inspect(Number(range.value)+Number(b.dataset.step))));
+  range.addEventListener('input',()=>{
+    if(solar.error) readout();
+    else inspect(Number(range.value));
+  });
+  stops.forEach(a=>a.addEventListener('click',e=>{
+    if (solar.error || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    inspect(Number(a.dataset.frame));
+  }));
+  one('[data-reflection]').addEventListener('click',e=>{
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { main.pause();inspect(634); }
+  });
+  updateFilm(634);
+  output.hidden=range.hidden=cursor.hidden=transport.hidden=frameHelp.hidden=false;
+
+  // The two comparisons share a wipe. Only the ring comparison changes over time.
+  const ringView=one('[data-compare="rings"]');
+  const frameKeys=all('[data-ring]');
+  const ringSources=all('.compare-images img',ringView);
+  const means={655:['85.46','82.37','84.97'],656:['85.77','83.00','85.65'],657:['85.50','82.49','85.15']};
+  const cycle=one('[data-cycle]');
+  const ringDetail=one('.ring-replay');
+  const contextVideo=one('video',ringDetail);
+  let activeFrame=656, ringTimer;
+  const stills=ringSources.map(img=>img.src);
+  const frames=[655,656,657];
+  const ringURL=(src,n)=>n===656?src:src.replace('.webp','-'+n+'.webp');
+  // Warm the two neighbouring frames just before the wipe enters view.
+  if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+    const warm=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      warm.disconnect();
+      for (const n of [655,657]) for (const src of stills) {
+        const img=new Image();
+        img.fetchPriority='low';
+        img.src=ringURL(src,n);
+      }
+    },{rootMargin:'450px 0px'});
+    warm.observe(ringView);
+  }
+  function setRings(n) {
+    activeFrame=n;
+    one('[data-ring-label]').textContent='F'+n;
+    frameKeys.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.ring)===n)));
+    all('.ring-stats dd').forEach((el,i)=>el.textContent=means[n][i]);
+    ringSources.forEach((img,i)=>{img.src=ringURL(stills[i],n);});
+    ringView.dispatchEvent(new Event('update-frame'));
+  }
+  function stopCycle() {
+    clearInterval(ringTimer);
+    ringTimer=undefined;
+    cycle.textContent='Play comparison';
+  }
+  frameKeys.forEach(b=>b.addEventListener('click',()=>{stopCycle();setRings(Number(b.dataset.ring));}));
+  cycle.addEventListener('click',()=>{
+    if(ringTimer!==undefined) {stopCycle();return;}
+    all('video').forEach(v=>v.pause());
+    setRings(655);
+    cycle.textContent='Pause';
+    ringTimer=setInterval(()=>setRings(frames[(frames.indexOf(activeFrame)+1)%3]),500);
+  });
+  one('.ring-transport').hidden=false;
+  ringDetail.addEventListener('toggle',()=>{if(!ringDetail.open)contextVideo.pause();});
+  all('video').forEach(video=>video.addEventListener('play',()=>{
+    stopCycle();
+    all('video').forEach(v=>{if(v!==video)v.pause();});
+  }));
+  if ('IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if (!entry.isIntersecting) {
+        if(entry.target===ringView) stopCycle();
+        else entry.target.pause();
+      }
+    }));
+    [solar,contextVideo,ringView].forEach(el=>observer.observe(el));
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCycle();});
 
   // Same-frame wipes. The optional third view lets the user compare the
   // original XPU rendering to the grade as well as to the RIS reference.
@@ -243,8 +390,9 @@
       line.hidden=value===100||value===0;
       const desc=value===0?images[last].alt:value===100?images[left].alt:images[left].alt+' left · '+images[last].alt+' right';
       slider.setAttribute('aria-valuetext',value+'% '+images[left].alt+', '+(100-value)+'% '+images[last].alt);
-      cap.textContent=prefix+' · '+desc;
+      cap.textContent=(f===ringView?'Frame '+activeFrame:prefix)+' · '+desc;
     }
+    f.addEventListener('update-frame',draw);
     stage.classList.add('is-interactive');
     stage.append(line,slider);
     f.insertBefore(choices,cap);

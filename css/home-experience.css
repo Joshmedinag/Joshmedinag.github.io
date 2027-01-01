@@ -176,3 +176,39 @@ kbd { padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 2px
   .carousel-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 390px); gap: 8px; }
   .carousel-controls button { min-width: 0; width: 100%; }
 }
+
+/* Lighting reel. The editorial column doubles as the shot index. */
+.reel-section {grid-template-areas:'heading player' 'shots player';grid-template-rows:auto 1fr;row-gap:22px}
+.reel-heading {grid-area:heading}
+.reel-theater {grid-area:player}
+.reel-index {grid-area:shots;min-width:0}
+.reel-index ol {padding:0;list-style:none;margin:0}
+.reel-index li {display:grid;grid-template-columns:1fr 40px;align-items:center;border-top:1px solid var(--line-subtle);padding:5px 0 13px}
+.chapter-seek,.chapter-study,.archive-cut {display:flex;align-items:center;min-height:44px}
+.chapter-seek {gap:14px;line-height:1.25;font-size:1rem;font-weight:500}
+.chapter-seek span {color:var(--accent-gold);font:400 .87rem/1.3 var(--font-telemetry)}
+.chapter-study {justify-content:center;color:var(--text-secondary)}
+.chapter-seek[aria-current],.chapter-seek:hover,.chapter-study:hover,.archive-cut:hover {color:var(--accent-gold)}
+.reel-index small {grid-column:1/-1;color:var(--text-secondary);font-size:.875rem;line-height:1.45}
+.archive-cut {gap:8px;font-size:.88rem;color:var(--text-secondary);border-top:1px solid var(--line-subtle)}
+.reel-stage video {width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.reel-stage .reel-poster {background:transparent}
+.reel-alert {padding:12px 0;color:var(--text-primary)}
+.reel-alert :is(a,button) {color:var(--accent-gold);text-decoration:underline;cursor:pointer;font:inherit;background:none;border:none}
+.cv-panel .other-cv {margin-top:18px;font-size:.94rem}
+.cv-panel .other-cv a {color:var(--text-secondary);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.cv-panel .other-cv a:hover {color:var(--text-primary)}
+@media(max-width:1050px) {
+  .reel-section {grid-template-areas:'heading' 'player' 'shots';grid-template-rows:auto;row-gap:14px}
+  .reel-index ol {display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .reel-index li:nth-child(-n+2) {border-top:0}
+}
+@media(max-width:620px) {
+  .reel-index ol {display:block}
+  .reel-index li:nth-child(2) {border-top:1px solid var(--line-subtle)}
+  .reel-index li {padding:0 0 11px}
+  .chapter-study {justify-content:flex-end}
+  .reel-play {padding:0;border-radius:50%;background:rgba(21,20,17,.88);border-color:rgba(243,238,229,.66)}
+  svg.reel-play-icon {height:48px;width:48px;flex-basis:48px;padding:10px;background:transparent;color:var(--text-primary)}
+  .reel-play-copy {display:none}
+}

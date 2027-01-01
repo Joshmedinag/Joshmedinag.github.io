@@ -224,8 +224,6 @@
 .orbit-frames img { aspect-ratio:1920/858; }
 .orbit-frames figure figcaption { max-width:none; }
 .orbit-picker button { padding-inline:14px; }
-.orbit-picker button:nth-child(8) { margin-top:12px; border-top:1px solid var(--line-strong); }
-.orbit-picker button:nth-child(10) { margin-top:12px; border-top:1px solid var(--line-strong); }
 .orbit-frames figure [href]:focus-visible { outline:2px solid var(--line-focus); }
 .orbit-section img { display:block; max-width:100%; height:auto; }
 .orbit-columns { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:clamp(30px,5.5vw,90px); margin-top:30px; }
@@ -367,4 +365,81 @@
 @media print {
   .orbit-data,.orbit-section { break-inside:avoid; }
   .cut-options,.orbit-chart input,.chart-cursor,.compare-options { display:none; }
+}
+
+/* Local motion studies retain their own framing while the visitor scrubs. */
+.project-discipline a {color:var(--text-primary);font-weight:500;border-bottom:1px solid var(--line-strong)}
+.project-discipline a:hover {border-color:var(--accent-gold)}
+.orbit-section h2[id] {scroll-margin-top:calc(var(--header,76px) + 20px)}
+.case-nav a:is([href="#lighting-title"],[href="#comp-title"]) {color:var(--accent-gold)}
+.orbit-intro [data-edit-label] {display:block;color:var(--text-primary);margin-top:6px;font-size:.94rem}
+.stage-group {font-size:.88rem;font-weight:500;color:var(--text-primary);padding:15px 0 6px}
+.stage-group:first-child {padding-top:0}
+.orbit-frames:has(figure[hidden]) {position:sticky;top:calc(var(--header,76px) + 12px)}
+.solar-lab {margin-top:32px;display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(30px,4vw,72px);align-items:start}
+.solar-lab video,.replay-media video {display:block;width:100%;height:auto;object-fit:contain;background:#070a10}
+.solar-lab .glass-triptych {margin:0 0 24px;gap:clamp(12px,1.35vw,24px)}
+.solar-lab .triptych-caption {display:block;font-size:.91rem;padding-top:8px}
+.triptych-caption span {display:block;margin-bottom:3px}
+.glass-triptych a.selected img {outline:1px solid var(--accent-gold);outline-offset:-1px}
+.glass-triptych a.selected .triptych-caption,.glass-triptych a:hover .triptych-caption {color:var(--text-primary)}
+.open-detail {color:var(--text-secondary);font-size:.9rem;display:inline-flex;align-items:center;min-height:44px}
+.open-detail:hover {color:var(--accent-gold);text-decoration:underline}
+.plot svg {height:clamp(102px,8vw,140px)}
+.orbit-chart {padding-top:18px}
+.orbit-chart output {font-size:.9rem}
+.orbit-chart figcaption {text-align:left}
+.frame-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 6px;border-block:1px solid var(--line-subtle);min-height:49px;font-size:.94rem}
+.frame-controls button {min-width:44px;min-height:44px;align-self:stretch;border:0;border-bottom:2px solid transparent;padding:4px 6px;background:none;color:var(--text-secondary);font:inherit;cursor:pointer}
+.frame-controls button:first-child {padding-left:0;text-align:left;flex:1 0 auto;color:var(--accent-gold)}
+.frame-controls button:hover,.frame-controls button:focus-visible {color:var(--text-primary)}
+.frame-controls button[aria-pressed=true] {border-color:currentColor;color:var(--accent-gold)}
+.frame-controls button:disabled {opacity:.44;cursor:default}
+.frame-controls [data-step] {font-size:1.3rem}
+.frame-number,.frame-controls [data-ring] {font-family:var(--font-telemetry);font-variant-numeric:tabular-nums}
+.ring-transport {margin-top:24px}
+.ring-transport .orbit-note {margin:7px 0 0}
+.ring-replay + .orbit-data {border-top:0;margin:0}
+.replay-media {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,64px)}
+.replay-media a {margin-top:8px}
+@media(max-width:1100px){
+  .solar-lab {grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px}
+  .orbit-chart output {margin-top:6px;text-align:left}
+  .case-nav {column-gap:22px}
+}
+@media(max-width:1000px){
+  .orbit-frames:has(figure[hidden]) {position:static}
+}
+@media(max-width:900px){
+  .case-nav {grid-template-columns:repeat(6,auto);gap:0 12px;justify-content:space-between}
+  .solar-lab {grid-template-columns:1fr;gap:12px}
+  .solar-loop {width:min(100%,485px);justify-self:center}
+  .solar-lab .triptych-caption {display:flex;gap:0 10px}
+  .solar-lab .glass-triptych,.solar-lab .orbit-chart {width:min(100%,660px);margin-inline:auto}
+  .match .comparison {width:min(100%,540px);justify-self:center}
+  .ring-transport {width:min(100%,540px);margin-inline:auto}
+  .match {row-gap:16px}
+}
+@media(max-width:620px){
+  .case-nav {grid-template-columns:repeat(3,1fr);gap:0 12px}
+  .case-nav a {justify-content:flex-start}
+  .replay-media {grid-template-columns:1fr}
+  .orbit-film figcaption>span {gap:0 14px}
+  .orbit-final figcaption a {font-size:.85rem}
+  .solar-lab {margin-top:20px}
+  .solar-lab .triptych-caption {display:block;font-size:.87rem}
+  .replay-media .orbit-link {margin:0}
+  .solar-lab .glass-triptych {gap:9px;margin-bottom:18px}
+  .orbit-chart output {font-size:.85rem}
+}
+@media(max-width:420px){
+  .orbit-final figcaption > span:last-child {width:100%;justify-content:flex-start;gap:0 22px}
+  .orbit-final figcaption > span:last-child a:first-child {flex-basis:100%}
+  .orbit-final figcaption > span:last-child a {min-height:38px}
+  .frame-controls {font-size:.87rem;gap:0 3px}
+}
+@media(max-width:360px){
+  .frame-controls button {min-width:39px;padding-inline:4px}
+  .frame-controls {gap:0;font-size:.82rem}
+  .orbit-chart output {font-size:.79rem}
 }

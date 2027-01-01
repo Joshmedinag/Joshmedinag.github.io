@@ -16,7 +16,7 @@ fs.mkdirSync(output, { recursive: true });
 const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const executablePath = process.env.PORTFOLIO_BROWSER_PATH || (fs.existsSync(edge) ? edge : undefined);
 const pages = ['index.html', ...fs.readdirSync(path.join(root, 'projects')).filter(f => f.endsWith('.html')).map(f => `projects/${f}`), '404.html'];
-const report = { time: new Date().toISOString(), base: base.href, conditions: 'Playwright; Edge Chromium headless; reduced motion; no throttling. External media blocked except a mocked Vimeo SDK. Mobile viewport emulation, not a physical device. No field performance or full WCAG claim.', checks: [], layouts: [], pageErrors: [], missingResources: [], engines: {}, screenshots: [] };
+const report = { time: new Date().toISOString(), base: base.href, conditions: 'Playwright; Edge Chromium headless; reduced motion; no throttling. External media blocked. The local reel is enabled for playback checks. Mobile viewport emulation, not a physical device. No field performance or full WCAG claim.', checks: [], layouts: [], pageErrors: [], missingResources: [], engines: {}, screenshots: [] };
 const check = async (name, operation) => {
   if (process.env.PORTFOLIO_CHECK_PATTERN && !new RegExp(process.env.PORTFOLIO_CHECK_PATTERN).test(name)) return;
   try { await operation(); report.checks.push({ name, status: 'PASS' }); } catch (e) { report.checks.push({ name, status: 'FAIL', detail: e.message }); }
@@ -49,7 +49,7 @@ const prepare = async context => {
     await check('Primary roles, pipeline experience and completed MSc are explicit', async () => {
       const roles = await page.locator('.hero-specialties').textContent();
       assert.equal(roles, 'Lighting TD · Compositor · Technical Artist');
-      assert.match(await page.locator('#about').innerText(), /Pipeline TD/);
+      assert.match(await page.locator('#about').innerText(), /pipeline TD/i);
       assert.match(await page.locator('#education').innerText(), /Completed/);
       assert.doesNotMatch(await page.locator('.site-header').innerText(), /Available/);
     });
@@ -175,21 +175,50 @@ const prepare = async context => {
       const button = page.locator('.menu-toggle'); await button.focus(); await page.keyboard.press('Enter'); assert.equal(await button.getAttribute('aria-expanded'), 'true');
       await page.keyboard.press('Escape'); assert.equal(await button.getAttribute('aria-expanded'), 'false'); assert.equal(await button.evaluate(e => e === document.activeElement), true);
     });
-    await check('Vimeo blocked: clear fallback and an external link', async () => {
-      const stage = page.locator('[data-vimeo-stage]').first(); assert.equal(await stage.locator('iframe').count(), 0);
-      await stage.locator('[data-reel-play]').click(); await page.waitForFunction(() => document.querySelector('[data-vimeo-stage]').dataset.vimeoStatus === 'unavailable', null, { timeout: 20000 });
-      assert.equal(await stage.locator('[data-vimeo-fallback]').isVisible(), true); assert.match(await stage.locator('[data-vimeo-fallback] a').getAttribute('href'), /^https:\/\/vimeo.com\//);
-      assert.equal(await stage.locator('iframe').count(), 1); await screenshot(page, 'after-vimeo-blocked-390.png');
+    await check('Unavailable lighting reel offers retry, the case study and a direct download', async () => {
+      await page.goto(base.href + '#showreel');
+      await page.locator('[data-reel-play]').click();
+      await page.locator('.reel-alert').waitFor({ state:'visible' });
+      assert.equal(await page.locator('.reel-alert a').getAttribute('href'),'projects/spaceship.html');
+      assert(await page.locator('.reel-alert button').isVisible());
+      assert.match(await page.locator('a[data-reel-link]').getAttribute('href'), /lighting-td-reel\.mp4$/);
+      await screenshot(page,'lighting-reel-fallback-390.png');
     });
-    await check('Vimeo mocked handshake: one player, poster until ready', async () => {
-      const mock = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); await prepare(mock);
-      await mock.route('https://player.vimeo.com/api/player.js', route => route.fulfill({ contentType: 'application/javascript', body: 'window.Vimeo={Player:class{on(){}ready(){return new Promise(r=>setTimeout(r,500))}getVideoTitle(){return Promise.resolve("Test reel")}play(){return Promise.resolve()}pause(){return Promise.resolve()}getPaused(){return Promise.resolve(true)}getCurrentTime(){return Promise.resolve(0)}setCurrentTime(){return Promise.resolve()}requestFullscreen(){return Promise.resolve()}}};' }));
-      await mock.route('https://player.vimeo.com/video/**', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Mock player</title><p>Test player</p>' }));
-      const p = await mock.newPage(); let requests = 0; p.on('request', r => { if (r.url().includes('vimeo.com')) requests++; });
-      await p.goto(base.href, { waitUntil: 'domcontentloaded' }); await settle(p); const stage = p.locator('[data-vimeo-stage]').first(); await stage.scrollIntoViewIfNeeded(); assert.equal(requests, 0);
-      await stage.locator('[data-reel-play]').click(); assert.equal(await stage.locator('[data-reel-poster]').isVisible(), true);
-      await p.waitForFunction(() => document.querySelector('[data-vimeo-stage]').dataset.vimeoStatus === 'ready'); assert.equal(await stage.locator('iframe').count(), 1); assert.equal(await stage.locator('[data-reel-poster]').isVisible(), false);
-      assert.equal(await p.locator('script[src*="player.vimeo.com/api/player.js"]').count(), 1); await mock.close();
+    await check('Lighting reel opens locally, chapter links seek and use the current project edit', async () => {
+      const ctx = await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
+      await prepare(ctx);
+      try {
+        await ctx.route('**/assets/video/lighting-td-reel.mp4', route=>route.continue());
+        const p=await ctx.newPage();
+        await p.goto(base.href+'#showreel');
+        assert.match(await p.locator('a.hero-cv').getAttribute('href'),/Lighting_TD_CV\.pdf/);
+        assert.equal(await p.locator('#reel-stage iframe').count(),0);
+        await p.locator('[data-reel-play]').click();
+        await p.waitForFunction(()=>document.querySelector('#reel-stage video').currentTime>0);
+        assert.equal(await p.locator('#reel-stage video').evaluate(v=>v.duration),63);
+        for(const t of [18,42,54,0]){
+          await p.locator('[data-seconds="'+t+'"]').click();
+          await p.waitForFunction(t=>{
+            const v=document.querySelector('#reel-stage video');
+            return !v.seeking && v.currentTime>=t && v.currentTime<t+4 &&
+              document.querySelector('.chapter-seek[aria-current]')?.dataset.seconds===String(t);
+          },t);
+        }
+        await p.keyboard.press('Space');
+        await p.waitForFunction(()=>document.querySelector('#reel-stage video').paused);
+        assert.equal(await p.locator('script[src*="player.vimeo.com/api/player.js"]').count(),0);
+      } finally {await ctx.close();}
+    });
+    await check('Station passes and timecodes follow the chosen breakdown', async () => {
+      await page.goto(new URL('projects/spaceship.html',base).href);
+      await page.locator('[aria-controls="film-reel"]').click();
+      assert.equal(await page.locator('.orbit-mobile option').count(),7);
+      assert.equal(await page.locator('.orbit-list button span').last().innerText(),'00:11:08');
+      await page.locator('[aria-controls="film-web"]').click();
+      assert.equal(await page.locator('.orbit-mobile option').count(),11);
+      assert.equal(await page.locator('.orbit-list button span').last().innerText(),'00:18:08');
+      await page.locator('[data-ring="657"]').click();
+      assert.equal(await page.locator('.ring-stats dd').last().innerText(),'85.15');
     });
     await check('Essential content and native More Work work without JavaScript', async () => {
       const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } }); await prepare(nojs); const p = await nojs.newPage();

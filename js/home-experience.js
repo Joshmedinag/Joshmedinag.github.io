@@ -107,45 +107,93 @@
   });
   const reelSection = document.querySelector('.reel-section');
   const reelStage = document.querySelector('#reel-stage');
-  let reelFrame;
-  const theaterToggle = document.querySelector('[data-theater-toggle]');
-  theaterToggle?.addEventListener('click', () => {
-    const active = !reelSection?.classList.contains('is-darkroom');
-    reelSection?.classList.toggle('is-darkroom', active);
-    theaterToggle.setAttribute('aria-pressed', String(active));
-    theaterToggle.textContent = active ? 'Exit theater view' : 'Theater view';
-  });
-  if (reelSection && reelStage) {
-    let reelInView = false;
-    let reelPlaying = false;
-    const observer = new IntersectionObserver(entries => { reelInView = entries[0].intersectionRatio > .32; }, { threshold: [.32] });
-    observer.observe(reelSection);
-
-    const initialiseVimeo = ({detail:{stage,frame,player}}) => {
-      if (stage !== reelStage) return;
-      reelFrame = frame;
-      player.on('play', () => { reelPlaying = true; reelSection.classList.add('is-playing'); });
-      player.on('pause', () => { reelPlaying = false; reelSection.classList.remove('is-playing'); });
-      player.on('ended', () => { reelPlaying = false; reelSection.classList.remove('is-playing'); });
-      document.addEventListener('keydown', event => {
-        const target = event.target;
-        if (!reelInView || reelFrame.hidden  || event.ctrlKey || event.metaKey || event.altKey || target instanceof HTMLElement && (target.isContentEditable || target.closest('input,textarea,select,button,a,[role="slider"],[role="tab"]'))) return;
-        const key = event.key.toLowerCase();
-        if (key === ' ' || key === 'k') {
-          event.preventDefault();
-          if (reelPlaying) player.pause().catch(() => {}); else player.play().catch(() => {});
-        }
-        if (key === 'f') {
-          event.preventDefault();
-          reelFrame.requestFullscreen?.().catch(() => {});
-        }
-        if (key === 'j' || key === 'l' || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-          event.preventDefault();
-          const amount = key === 'j' || event.key === 'ArrowLeft' ? -5 : 5;
-          player.getCurrentTime().then(time => player.setCurrentTime(Math.max(0, time + amount))).catch(() => {});
-        }
-      });
-    };
-    document.addEventListener('portfolio:reelready',initialiseVimeo);
+  const video = reelStage?.querySelector('video');
+  if (!video) return;
+  const poster = reelStage.querySelector('.reel-poster');
+  const launch = poster.querySelector('button');
+  const alert = reelSection.querySelector('.reel-alert');
+  const toggle = reelSection.querySelector('[data-theater-toggle]');
+  const chapters = Array.from(reelSection.querySelectorAll('.chapter-seek'));
+  toggle.hidden = poster.hidden = false;
+  video.controls = false;
+  function theater(active) {
+    reelSection.classList.toggle('is-darkroom',active);
+    toggle.setAttribute('aria-pressed',String(active));
+    toggle.textContent = active ? 'Exit theater view' : 'Theater view';
   }
+  toggle.addEventListener('click',()=>theater(!reelSection.classList.contains('is-darkroom')));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting && reelSection.classList.contains('is-darkroom')) theater(false);
+    }).observe(reelStage);
+  }
+  function failed() {
+    video.controls = false;
+    poster.hidden = true;
+    alert.hidden = false;
+    theater(false);
+    reelSection.classList.remove('is-playing');
+  }
+  function play(from) {
+    if (video.error) video.load();
+    if (Number.isFinite(from)) video.currentTime = from;
+    video.play().catch(e=>{
+      if (e.name === 'AbortError') return;
+      if (e.name === 'NotAllowedError') { poster.hidden = true; video.controls = true; }
+      else failed();
+    });
+  }
+  function updateChapter() {
+    const current = chapters.filter(c=>Number(c.dataset.seconds) <= video.currentTime).pop();
+    chapters.forEach(c=>{
+      if (c === current) c.setAttribute('aria-current','time');
+      else c.removeAttribute('aria-current');
+    });
+  }
+  launch.addEventListener('click',()=>play());
+  alert.querySelector('button').addEventListener('click',()=>play());
+  video.addEventListener('error',failed);
+  video.addEventListener('play',()=>{
+    if (document.activeElement === launch || alert.contains(document.activeElement)) video.focus({preventScroll:true});
+    poster.hidden = true;
+    video.controls = true;
+    reelSection.classList.add('is-playing');
+    updateChapter();
+  });
+  video.addEventListener('playing',()=>{alert.hidden=true;});
+  video.addEventListener('pause',()=>reelSection.classList.remove('is-playing'));
+  video.addEventListener('ended',()=>{
+    theater(false);
+    chapters.forEach(c=>c.removeAttribute('aria-current'));
+  });
+  video.addEventListener('timeupdate',updateChapter);
+  chapters.forEach(c=>c.addEventListener('click',e=>{
+    if (e.altKey || e.shiftKey || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    video.controls = true;
+    video.focus({preventScroll:true});
+    play(Number(c.dataset.seconds));
+    const box = reelStage.getBoundingClientRect();
+    if (box.top < 70 || box.bottom > innerHeight) reelStage.scrollIntoView({block:'center'});
+  }));
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape') { theater(false); return; }
+    const box=reelStage.getBoundingClientRect();
+    if (box.bottom < innerHeight*.25 || box.top > innerHeight*.7 || e.defaultPrevented ||
+        e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,textarea,select,button,a,[contenteditable],[role=slider]')) return;
+    const key=e.key.toLowerCase();
+    // The native player already consumes Space and the arrow keys when focused.
+    if (e.target===video && video.controls && [' ','arrowleft','arrowright'].includes(key)) return;
+    if (key===' ' || key==='k') { e.preventDefault(); video.paused ? play() : video.pause(); }
+    else if (key==='f') {
+      e.preventDefault();
+      if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+      else if (video.requestFullscreen) video.requestFullscreen().catch(()=>{});
+      else video.webkitEnterFullscreen?.();
+    } else if (['j','l','arrowleft','arrowright'].includes(key) && video.readyState) {
+      e.preventDefault();
+      const delta=key==='j'||key==='arrowleft'?-5:5;
+      video.currentTime=Math.min(video.duration,Math.max(0,video.currentTime+delta));
+    }
+  });
 })();

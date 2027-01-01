@@ -108,7 +108,8 @@
   }); });
 
   const imageLinks = Array.from(document.querySelectorAll('.project-main .image-detail-link'));
-  const links = imageLinks.filter((link,index) => imageLinks.findIndex(item => item.href === link.href) === index);
+  const gallery = imageLinks.filter((link,index) => imageLinks.findIndex(item => item.href === link.href) === index);
+  let links = gallery;
   if (!links.length || typeof HTMLDialogElement === 'undefined') return;
   const dialog = document.createElement('dialog');
   dialog.className = 'gallery-viewer';
@@ -142,12 +143,16 @@
   };
   viewerImage.addEventListener('error', () => { viewerImage.hidden = true; viewerError.hidden = false; });
   imageLinks.forEach(link => {
-    const index = links.findIndex(item => item.href === link.href);
     // Real image URLs remain usable with JavaScript disabled or a modified click.
     link.setAttribute('aria-label', labels.viewImage(link.querySelector('img').alt));
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // A project with multiple cuts may show a different set of passes in each edit.
+      links = gallery.filter(item => !item.hasAttribute('data-skip-gallery'));
+      const index = links.findIndex(item => item.href === link.href);
+      if (index < 0) return;
+      dialog.querySelector('.viewer-navigation').hidden = links.length < 2;
       event.preventDefault();
       returnFocus = link;
       originalOverflow = document.body.style.overflow;

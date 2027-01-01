@@ -19,7 +19,7 @@ Abre http://127.0.0.1:4173/. Si `python` no existe, utiliza `py`. Detén el serv
 
 - La presentación conecta las cuatro especialidades. Son áreas de orientación, no empleos anteriores.
 - El hero permite seleccionar Venator, Spaceship y R2-D2. Empieza **pausado**; Play slideshow activa la rotación de ocho segundos. La navegación manual pausa, al salir de pantalla o cambiar de pestaña no se rota y el movimiento reducido evita las transiciones. Texto e imagen están separados: no hay filtros de color ni capas de sombreado sobre los renders.
-- El showreel principal usa https://vimeo.com/1232872369. Un póster real y un enlace externo están en el HTML; iframe y SDK se cargan tras pulsar Play. Sin JavaScript se mantiene el enlace a Vimeo. No hay reproducción automática con sonido al abrir la página.
+- El reel principal de 63 segundos está en `assets/video/lighting-td-reel.mp4`. El índice usa los capítulos de 00:00, 00:18, 00:42 y 00:54. El reproductor HTML conserva los controles nativos sin JavaScript. La versión de Vimeo está enlazada como archivo.
 - Lighting & Compositing presenta Venator, Spaceship, R2-D2 y Zelda, en ese orden. Broken Horizons se conserva como primer estudio de More Work.
 - Technical Art & Pipeline muestra AOVGuard, FarmFlow y Asset Publisher & Loader en la misma página, sin una pestaña que oculte uno de ellos. Cada caso documenta qué hace la herramienta, evidencia y limitaciones.
 - AOVGuard conserva `projects/aovguard.html` en inglés y añade `projects/aovguard-es.html` en español, con enlaces de idioma que funcionan sin JavaScript. La candidata 1.4.0rc1 presenta la evidencia del 19 de octubre de 2026, cinco imágenes con procedencia y la revisión manual de Windows explícitamente pendiente. No se traduce el resto del portafolio.
@@ -35,7 +35,7 @@ Abre http://127.0.0.1:4173/. Si `python` no existe, utiliza `py`. Detén el serv
 
 Los headers y footers se mantienen como HTML estático en la portada y los catorce casos, más la edición española de AOVGuard; no se descargan con fetch. Esta duplicación pequeña es deliberada. `tools/verify_portfolio.cjs` comprueba su coherencia, enlaces, identidad y recorridos. No se añade un sistema de plantillas ni build para generar las páginas.
 
-El CV existente es `assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf`. View CV abre el PDF y Download PDF tiene el atributo de descarga para alojamiento del mismo origen. No se reescribe el documento en esta revisión. El PDF tiene una página; el enlace interno de reel y sus metadatos requieren una actualización separada (véase REVIEW_2026-10-17.md).
+El CV principal de cine es `assets/documents/Joshua_Medina_Lighting_TD_CV.pdf`. Su enlace al reel abre `/#showreel`. La versión de tiempo real está disponible como alternativa en `#cv`.
 
 ## Material y fidelidad
 
