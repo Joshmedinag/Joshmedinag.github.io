@@ -23,7 +23,7 @@ Neutral surfaces do not alter the render. No CSS brightness/saturation/contrast,
 ## Composition
 
 - Compact consistent navigation: Work / Showreel / About / CV / Contact. Static HTML provides a no-JS baseline; the mobile menu enhances it.
-- Hero: name, roles and actions above an undimmed frame. Venator opens the gallery. The three labelled thumbnails change the shot and its case link.
+- The opening places the name, roles and actions above the frame. Venator opens the gallery. Five labelled thumbnails switch the shot and its case link. Zelda keeps the full height of the 16:9 composition so both hands and the blade stay in frame.
 - Showreel follows the introduction, with clear Play and visible external fallback.
 - Recruiter scan: a compact introduction and prominent real frame lead to the reel and curated work. The reel uses a different genuine shot from the hero; repeated project-link lists are omitted.
 - Four visual projects plus three technical projects create discoverable parallel paths. More Work is a native disclosure, not a hidden second half of the profile.

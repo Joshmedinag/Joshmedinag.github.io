@@ -71,7 +71,13 @@ const prepare = async context => {
       await page.waitForFunction(() => document.querySelector('[data-carousel-pick="3"]').getAttribute('aria-pressed') === 'true');
       assert.equal(await page.locator('[data-carousel-project]').getAttribute('href'), 'projects/vi.html');
       assert.equal(await page.locator('#project-grid .vi-card').getAttribute('href'), 'projects/vi.html');
-      await page.locator('[data-carousel-pick="3"]').press('Home');
+      await page.locator('[data-carousel-pick="3"]').press('ArrowRight');
+      await page.waitForFunction(() => document.querySelector('.hero-image.is-active')?.dataset.projectTitle === 'Zelda and the Master Sword');
+      assert.equal(await activePick.innerText(), 'Zelda');
+      assert.equal(await page.locator('[data-carousel-project]').getAttribute('href'), 'projects/zelda.html');
+      assert.equal(await page.locator('[data-hero-carousel]').getAttribute('href'), 'projects/zelda.html');
+      assert.equal(await page.locator('.hero-image--zelda').evaluate(el => getComputedStyle(el).objectFit), 'contain');
+      await page.locator('[data-carousel-pick="4"]').press('Home');
       await page.waitForFunction(() => document.querySelector('[data-carousel-pick="0"]').getAttribute('aria-pressed') === 'true');
     });
     await check('Project arrows and Enter open the selected case study', async () => {

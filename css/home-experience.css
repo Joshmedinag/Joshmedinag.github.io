@@ -25,6 +25,8 @@ kbd { padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 2px
 .hero-image--venator { --hero-focus: 53% 44%; }
 .hero-image--spaceship { --hero-focus: 9% 51%; }
 .hero-image--r2d2 { --hero-focus: 50% 54%; }
+/* The 16:9 composition fills the frame vertically in the wide gallery. */
+.hero-image--zelda { object-fit: contain; background: #000; }
 .hero-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 11px 0 15px; border-bottom: 1px solid var(--line-strong); }
 .hero-caption .hero-project-link { position: static; display: grid; grid-template-columns: minmax(0, max-content) 16px; align-items: center; column-gap: 8px; min-width: 0; transform: none; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; }
 .hero-project-link strong { grid-column: 1; color: var(--text-primary); font: 500 clamp(.9375rem, 1.35vw, 1.125rem)/1.4 var(--font-body); }
@@ -36,6 +38,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 2px
 .carousel-controls button:hover, .carousel-controls button[aria-pressed="true"] { color: var(--text-primary); }
 .carousel-controls button[aria-pressed="true"] { border-top-color: var(--accent-gold); }
 .carousel-controls img { width: 100%; height: auto; aspect-ratio: 2.15; object-fit: cover; }
+.carousel-controls [data-carousel-pick="4"] img { object-fit: contain; background: #000; }
 
 .reel-section { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 2fr); align-items: start; gap: 16px clamp(24px, 5vw, 80px); }
 .reel-heading { display: block; margin: 0; }
@@ -148,6 +151,7 @@ kbd { padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 2px
   .hero-actions { margin-top: 14px; }
   .hero-actions .button { min-height: 44px; }
   .hero-carousel { aspect-ratio: 1.62; max-height: none; }
+  .hero-image--zelda { object-fit: cover; }
   .hero-caption { display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 12px; }
   .hero-caption .carousel-controls { justify-content: start; }
   .reel-section.is-playing .reel-shortcuts { display: none; }
@@ -173,8 +177,11 @@ kbd { padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 2px
 @media (max-width: 760px) {
   .work-gallery .project-grid .vi-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .vi-card .card-description, .vi-compare-link { margin-top: 7px; }
-  .carousel-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 390px); gap: 8px; }
+  .carousel-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: min(100%, 480px); gap: clamp(4px, 1.6vw, 8px); }
   .carousel-controls button { min-width: 0; width: 100%; }
+}
+@media (max-width: 359px) {
+  .carousel-controls button { font-size: .6875rem; letter-spacing: -.02em; }
 }
 
 /* Lighting reel. The editorial column doubles as the shot index. */

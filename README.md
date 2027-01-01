@@ -18,7 +18,7 @@ Abre http://127.0.0.1:4173/. Si `python` no existe, utiliza `py`. Detén el serv
 ## Recorridos y contenido
 
 - La presentación conecta las cuatro especialidades. Son áreas de orientación, no empleos anteriores.
-- El hero permite seleccionar Venator, Spaceship y R2-D2. Empieza **pausado**; Play slideshow activa la rotación de ocho segundos. La navegación manual pausa, al salir de pantalla o cambiar de pestaña no se rota y el movimiento reducido evita las transiciones. Texto e imagen están separados: no hay filtros de color ni capas de sombreado sobre los renders.
+- El carrusel de portada abre con Venator y permite seleccionar Spaceship, R2-D2, Vi y Zelda. Las miniaturas, el teclado y el gesto horizontal cambian el fotograma y su enlace. En Zelda se usa el fotograma 72 de la v09. El encuadre conserva la altura del plano para mostrar las manos y la espada.
 - El reel principal de 63 segundos está en `assets/video/lighting-td-reel.mp4`. El índice usa los capítulos de 00:00, 00:18, 00:42 y 00:54. El reproductor HTML conserva los controles nativos sin JavaScript. La versión de Vimeo está enlazada como archivo.
 - Lighting & Compositing presenta Venator, Spaceship, R2-D2 y Zelda, en ese orden. Broken Horizons se conserva como primer estudio de More Work.
 - Technical Art & Pipeline muestra AOVGuard, FarmFlow y Asset Publisher & Loader en la misma página, sin una pestaña que oculte uno de ellos. Cada caso documenta qué hace la herramienta, evidencia y limitaciones.
