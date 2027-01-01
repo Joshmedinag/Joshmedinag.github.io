@@ -1,6 +1,6 @@
 # Imágenes y vídeo del portfolio
 
-El material de Spaceship, R2-D2, FarmFlow, AOVGuard, Realtime Raytracer, Norwegian Lakeside, Going Merry, RenderMan y Broken Horizons procede de los archivos proporcionados por Joshua. FarmFlow combina material real de Maya y Arnold con un diagrama técnico construido en HTML y CSS. AOVGuard utiliza logotipos vectoriales de Maya y Python y un símbolo de AOVs creado para este portfolio. Los originales no se modifican. Las imágenes extraídas de los documentos conservan su resolución disponible, sin ampliación artificial. Los números de página indicados para los PDF cuentan desde la primera página, incluida la portada.
+El material de Spaceship, R2-D2, FarmFlow, AOVGuard, The Golden Triforce, Norwegian Lakeside, Going Merry, RenderMan y Broken Horizons procede de los archivos proporcionados por Joshua. FarmFlow combina material real de Maya y Arnold con un diagrama técnico construido en HTML y CSS. AOVGuard utiliza logotipos vectoriales de Maya y Python y un símbolo de AOVs creado para este portfolio. Los originales no se modifican. Las imágenes extraídas de los documentos conservan su resolución disponible, sin ampliación artificial. Los números de página indicados para los PDF cuentan desde la primera página, incluida la portada.
 
 ## Zelda: Lighting & Look Development
 
@@ -128,19 +128,33 @@ Fuentes: renders refinados proporcionados en PNG y `JoshuaMG_RendermanProject_Or
 
 Los cuatro PNG se copiaron sin recomprimir desde los renders refinados entregados. Sustituyen a las versiones de menor resolución extraídas anteriormente del informe. Las fotografías de referencia de las páginas 2–3 no se presentan como renders.
 
-## Physically Based CPU Raytracer — Triforce
+## The Golden Triforce
 
-Fuentes: `triforce_final_premium_256.png` y `Joshua_Raytracer_Development_Report.docx`, proporcionados por Joshua Medina.
+La [página del proyecto](../projects/raytracer.html) utiliza las imágenes de mi raytracer. En [assets/triforce](../assets/triforce/) conservo los siete PNG originales de la toma a 32° y las copias para web de las tres versiones de video.
 
-| Archivo | Fuente | Resolución |
+| Archivos | Origen y uso |
+| --- | --- |
+| `malla.png`, `normales.png`, `material.png`, `rugosidad.png` | Geometría y material a 3840 × 2160. La rugosidad se muestra a 3,5×. |
+| `directa.png`, `rebotes.png`, `final.png` | Luz y resultado a 3840 × 2160. Los rebotes aislados se muestran a 8×. El resultado conserva la intensidad original. |
+| WebP con los mismos nombres | Previsualizaciones a 1280 × 720 y portada de la tarjeta. `cover-640.webp` es la variante de 640 × 360. |
+| `detail-directa.webp` y `detail-final.webp` | Recortes sin pérdida de 960 × 960 desde el píxel (1460, 1010) de los dos PNG. |
+| `giro-237.webp`, `giro-030.webp`, `giro-107.webp` | Vistas de frente, oblicua y de reverso del giro limpio. El número es el índice desde cero. Recorte central y reducción a 1120 × 1080. |
+| `reel_en.mp4`, `breakdown_en.mp4`, `giro.mp4` | 300, 780 y 260 fotogramas a 30 fps, respectivamente. Portadas en `reel_en.jpg`, `comparativa_en.jpg` y `portada.png`. |
+| [Dossier EN](../assets/triforce/Triforce_Joshua_EN.pdf) y [dossier ES](../assets/triforce/Trifuerza_Joshua_ES.pdf) | Siete páginas sobre el proceso, los pases, el giro y las herramientas. |
+
+### Archivo de desarrollo en CPU
+
+Estas imágenes documentan las pruebas de septiembre de 2026. Las referencias al informe corresponden a la edición original de `Joshua_Raytracer_Development_Report.docx`.
+
+| Archivo | Fuente | Tamaño |
 | --- | --- | --- |
-| `raytracer-main.png` | Render final entregado por separado | 1920 × 1080 |
+| `raytracer-main.png` | `triforce_final_premium_256.png` | 1920 × 1080 |
 | `raytracer-early.png` | Imagen incrustada 3 del informe | 960 × 540 |
 | `raytracer-junction-upper.png` | Imagen incrustada 4 del informe | 1160 × 580 |
 | `raytracer-junction-lower.png` | Imagen incrustada 5 del informe | 1240 × 630 |
 | `raytracer-reflections.png` | Imagen incrustada 7 del informe | 1920 × 1080 |
 
-Los cinco PNG se copiaron sin recomprimir. La página distingue el render final de las etapas de desarrollo y reproduce únicamente especificaciones y mediciones documentadas. No se publica la imagen de referencia externa incluida en el informe. La Trifuerza y The Legend of Zelda pertenecen a Nintendo; el proyecto se presenta como un estudio educativo independiente sin afiliación.
+La Trifuerza y The Legend of Zelda pertenecen a Nintendo. Este es un estudio personal independiente. El entorno de iluminación es [Autumn Forest 01](https://polyhaven.com/a/autumn_forest_01), de Andreas Mischok, Poly Haven (CC0).
 
 ## Broken Horizons — Lighting & Look Development
 

@@ -26,6 +26,8 @@
   <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
   <link rel="stylesheet" href="../assets/triforce/cuts.css">
   <script src="../assets/triforce/cuts.js" defer></script>
+  <link rel="stylesheet" href="../assets/triforce/plates.css">
+  <script src="../assets/triforce/plates.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,12 +84,48 @@
         <div><span class="meta-label">Toolkit</span><p>Python · NumPy · Numba · OpenCL / PyOpenCL · PySide6 · OpenEXR · FFmpeg</p></div>
       </div>
       <p class="project-context">Personal project · 4K masters at 30 fps · 1080p web playback</p>
-      <div class="tr-files"><a href="../assets/triforce/final.png" target="_blank" rel="noopener noreferrer">View the 4K still ↗</a><a href="../assets/triforce/Triforce_Joshua_EN.pdf" target="_blank" rel="noopener noreferrer">Read the breakdown PDF ↗</a></div>
+      <div class="tr-files"><a href="../assets/triforce/final.png" target="_blank" rel="noopener noreferrer">View the 4K still ↗</a><a href="../assets/triforce/Triforce_Joshua_EN.pdf" target="_blank" rel="noopener noreferrer">Breakdown PDF · EN ↗</a><a href="../assets/triforce/Trifuerza_Joshua_ES.pdf" lang="es" target="_blank" rel="noopener noreferrer">Desglose en PDF · ES ↗</a></div>
     </div>
 
     <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#overview-title">Look development</a><a href="#scope-title">Renderer</a><a href="#results-title">Early tests</a><a href="#credits-title">Credits</a>
+      <a href="#passes">Render passes</a><a href="#overview-title">Lighting</a><a href="#turntable">Turntable views</a><a href="#scope-title">Renderer</a><a href="#results-title">Early tests</a><a href="#credits-title">Credits</a>
     </nav>
+
+    <section id="passes" class="tr-stills wrap" aria-labelledby="tr-passes-title">
+      <h2 id="tr-passes-title">Seven passes at 32°</h2>
+      <p>I held the camera and the gold in place so I could follow the same edge from wireframe to beauty. Try switching between direct light and beauty along the left side of the opening.</p>
+      <div class="tr-strips" role="group" aria-label="Choose a render pass" hidden></div>
+      <div class="tr-plates" aria-live="polite">
+        <figure>
+          <a href="../assets/triforce/malla.png" target="_blank" rel="noopener"><img src="../assets/triforce/malla.webp" width="1280" height="720" alt="Triangular topology across the front, bevels and inner walls" loading="lazy"></a>
+          <figcaption><p><strong>Wireframe</strong> The mesh has 132 triangles and forms a single closed surface. The opening goes all the way through, with a matching bevel on the back.</p><a href="../assets/triforce/malla.png" aria-label="Open wireframe in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/triforce/normales.png" target="_blank" rel="noopener"><img src="../assets/triforce/normales.webp" width="1280" height="720" alt="RGB shading normals on the gold faces and narrow edges" loading="lazy"></a>
+          <figcaption><p><strong>Normals</strong> RGB encodes the shading normal. I used this view to check the changes in slope across the bevel and the fine relief of the brush marks.</p><a href="../assets/triforce/normales.png" aria-label="Open normals in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/triforce/material.png" target="_blank" rel="noopener"><img src="../assets/triforce/material.webp" width="1280" height="720" alt="Gold reflectance without lighting" loading="lazy"></a>
+          <figcaption><p><strong>Base color</strong> This is the gold’s reflectance at normal incidence, before lighting. The subtle changes in tint come from the grain.</p><a href="../assets/triforce/material.png" aria-label="Open base color in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/triforce/rugosidad.png" target="_blank" rel="noopener"><img src="../assets/triforce/rugosidad.webp" width="1280" height="720" alt="Light grey faces and darker, smoother bevels" loading="lazy"></a>
+          <figcaption><p><strong>Roughness</strong> I scaled the values by 3.5 for display. The lighter faces spread the highlights while the darker bevels keep them sharp.</p><a href="../assets/triforce/rugosidad.png" aria-label="Open roughness in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/triforce/directa.png" target="_blank" rel="noopener"><img src="../assets/triforce/directa.webp" width="1280" height="720" alt="A dark left wall inside the triangular opening" loading="lazy"></a>
+          <figcaption><p><strong>Direct light</strong> At the first hit, the gold reflects the two panels and the environment. The left wall of the opening stays almost black.</p><a href="../assets/triforce/directa.png" aria-label="Open direct light in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/triforce/rebotes.png" target="_blank" rel="noopener"><img src="../assets/triforce/rebotes.webp" width="1280" height="720" alt="Reflected light isolated against black" loading="lazy"></a>
+          <figcaption><p><strong>Indirect light</strong> I isolated light reflected from other parts of the gold. I show it at 8× gain with bloom disabled to make the contribution easy to locate.</p><a href="../assets/triforce/rebotes.png" aria-label="Open indirect light in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/triforce/final.png" target="_blank" rel="noopener"><img src="../assets/triforce/final.webp" width="1280" height="720" alt="Brushed gold Triforce tilted 32 degrees against deep green" loading="lazy"></a>
+          <figcaption><p><strong>Beauty</strong> I added both contributions at their original intensities in linear HDR, then applied exposure, bloom and tone mapping for sRGB output.</p><a href="../assets/triforce/final.png" aria-label="Open beauty in 4K" target="_blank" rel="noopener">4K PNG ↗</a></figcaption>
+        </figure>
+      </div>
+    </section>
 
     <section class="project-story wrap" aria-labelledby="overview-title">
       <div><p class="eyebrow">Look development</p></div>
@@ -98,17 +136,49 @@
       </div>
     </section>
 
+    <div class="tr-detail wrap">
+      <figure>
+        <a href="../assets/triforce/directa.png" target="_blank" rel="noopener"><img src="../assets/triforce/detail-directa.webp" width="960" height="960" alt="The left inner bevel is almost black in direct light." loading="lazy"></a>
+        <figcaption><strong>Direct light</strong><span>First hit only</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../assets/triforce/final.png" target="_blank" rel="noopener"><img src="../assets/triforce/detail-final.webp" width="960" height="960" alt="Light reflected from the other gold surfaces reveals the amber inner bevel." loading="lazy"></a>
+        <figcaption><strong>Beauty</strong><span>With specular bounces</span></figcaption>
+      </figure>
+    </div>
+
+    <section class="tr-angles wrap" id="turntable" aria-labelledby="tr-turn-title">
+      <h2 id="tr-turn-title">The edge and the back</h2>
+      <p>I wanted the three points to meet from the front and the opening to stay clear all the way through. These frames from the <a class="inline-link" href="#limpio">clean turntable</a> show where I gave the bevels room to widen behind each point.</p>
+      <div class="tr-views">
+      <figure>
+        <a href="../assets/triforce/giro-237.webp" target="_blank" rel="noopener"><img src="../assets/triforce/giro-237.webp" width="1120" height="1080" loading="lazy" alt="From the front, the tips meet and the green backdrop shows through the centre."></a>
+        <figcaption><strong>Front</strong><span>0.15°</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../assets/triforce/giro-030.webp" target="_blank" rel="noopener"><img src="../assets/triforce/giro-030.webp" width="1120" height="1080" loading="lazy" alt="As the piece turns, a band of light along the edge reveals the thickness of the gold."></a>
+        <figcaption><strong>Oblique view</strong><span>73.54°</span></figcaption>
+      </figure>
+      <figure>
+        <a href="../assets/triforce/giro-107.webp" target="_blank" rel="noopener"><img src="../assets/triforce/giro-107.webp" width="1120" height="1080" loading="lazy" alt="I repeated the bevel on the back so the highlight would follow the outline on this side too."></a>
+        <figcaption><strong>Back</strong><span>180.15°</span></figcaption>
+      </figure>
+      </div>
+    </section>
+
     <section class="project-scope wrap" aria-labelledby="scope-title">
       <h2 id="scope-title">How I built the shot</h2>
       <ul>
         <li>I generated a closed mesh of 132 triangles. The front faces meet at three points, with the bevels opening up behind them to keep the centre clear.</li>
         <li>I used an anisotropic GGX model with conductor Fresnel. The brush marks follow the mesh in object space. I set roughness to 0.158 on the faces and 0.112 on the polished bevels.</li>
         <li>Two area lights and a studio environment built around an HDRI shape the reflections. The green backdrop is visible only to the camera.</li>
-        <li>I kept my Numba CPU path for comparison and traced the turntable on the GPU with OpenCL, using 16 camera samples per pixel and up to four specular bounces.</li>
+        <li>I kept the Numba CPU path for comparison. For the 4K still I let the sampler take up to 64 camera samples per pixel. For the turntable I used OpenCL on an RTX 4080 Laptop GPU, with 16 samples per pixel and up to four specular bounces.</li>
         <li>I displayed roughness at 3.5× and indirect light at 8× to make them easier to inspect. I kept the original values for the final render.</li>
       </ul>
     </section>
 
+    <details class="tr-history wrap" id="tr-archive">
+      <summary>Early CPU tests · September 2026</summary>
     <section class="project-evidence wrap" aria-labelledby="results-title">
       <h2 id="results-title">The earlier CPU render</h2>
       <dl class="evidence-grid">
@@ -116,7 +186,7 @@
         <div><dt>CPU render time</dt><dd>258.8 s</dd></div>
         <div><dt>Reflection depth</dt><dd>4 bounces</dd></div>
       </dl>
-      <p class="source-note">These figures come from my September 2026 development report for the <a href="../images/raytracer-main.png" class="inline-link" target="_blank" rel="noopener noreferrer">original 1920 × 1080 still</a>. The images below show how I worked through the first version of the geometry and lighting.</p>
+      <p class="source-note">I recorded these numbers in September 2026 for the <a href="../images/raytracer-main.png" class="inline-link" target="_blank" rel="noopener noreferrer">original 1920 × 1080 still</a>. The images below show how I worked through the first version of the geometry and lighting.</p>
     </section>
 
     <section class="project-gallery document-gallery wrap" aria-label="Raytracer development images">
@@ -137,6 +207,8 @@
         <figcaption><h2>Lower contact</h2><p>Specular highlights reveal the relationship between the connected faces and rounded bevels.</p></figcaption>
       </figure>
     </section>
+
+    </details>
 
     <section class="project-credits wrap" aria-labelledby="credits-title">
       <h2 id="credits-title">Project notes</h2>
