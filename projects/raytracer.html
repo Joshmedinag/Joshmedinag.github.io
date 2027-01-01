@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090b">
   <meta name="author" content="Joshua Medina">
-  <meta name="description" content="Physically Based CPU Raytracer — Triforce by Joshua Medina. A Python CPU ray tracer with physically based metallic shading, HDRI lighting and Numba acceleration.">
-  <title>Physically Based CPU Raytracer — Triforce — Joshua Medina</title>
+  <meta name="description" content="I developed a Python ray tracer for brushed gold. Watch the 10-second Triforce reel, the full 26-second breakdown or the clean turntable.">
+  <title>The Golden Triforce | Ray Tracing &amp; Lookdev — Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/raytracer.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Physically Based CPU Raytracer — Triforce — Joshua Medina">
-  <meta property="og:description" content="Physically Based CPU Raytracer — Triforce by Joshua Medina. A Python CPU ray tracer with physically based metallic shading, HDRI lighting and Numba acceleration.">
+  <meta property="og:title" content="The Golden Triforce | Ray Tracing &amp; Lookdev — Joshua Medina">
+  <meta property="og:description" content="I developed a Python ray tracer for brushed gold. Watch the 10-second Triforce reel, the full 26-second breakdown or the clean turntable.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/raytracer.html">
-  <meta property="og:image" content="https://joshmedinag.github.io/images/raytracer-main.png">
-  <meta property="og:image:alt" content="Physically Based CPU Raytracer — Triforce — Joshua Medina">
+  <meta property="og:image" content="https://joshmedinag.github.io/assets/triforce/portada.png">
+  <meta property="og:image:alt" content="Brushed gold Triforce at 32 degrees against a deep green background">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -24,6 +24,8 @@
   <script src="../js/main.js?v=20261120-editorial" defer></script>
   <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
   <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="stylesheet" href="../assets/triforce/cuts.css">
+  <script src="../assets/triforce/cuts.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,65 +45,78 @@
     <div class="project-intro wrap">
       <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
       <div class="project-title-row">
-        <div class="project-heading"><h1>CPU Raytracer<span class="title-dot">.</span></h1><p class="project-discipline">RENDERING ENGINEERING</p></div>
+        <div class="project-heading"><h1>The Golden <em>Triforce</em></h1><p class="project-discipline">RENDERING ENGINEERING</p></div>
         <div class="project-intro-copy">
-          <p class="project-lede">A CPU renderer with physically based metallic shading, HDR sampling and a rendered Triforce showcase.</p>
+          <p class="project-lede">I revisited my Python ray tracer to see how brushed gold would hold up in motion. I kept the lights still and watched the highlights travel across the bevels as the piece turned.</p>
           <p class="project-contribution"><span>My contribution</span> Renderer development · PBR shading · look development</p>
         </div>
       </div>
     </div>
 
-    <figure class="project-hero artwork-full wrap project-lead-media">
-      <a class="image-detail-link" href="../images/raytracer-main.png" target="_blank" rel="noopener noreferrer"><img src="../images/thumbs/raytracer-main-1200.webp" srcset="../images/thumbs/raytracer-main-640.webp 640w, ../images/thumbs/raytracer-main-1200.webp 1200w, ../images/raytracer-main.png 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(100vw - 64px), 1440px" alt="Final gold Triforce with metallic reflections on a dark green background, rendered by Joshua Medina's CPU ray tracer" width="1920" height="1080" fetchpriority="high"></a>
-      <figcaption>Final 1920 × 1080 output · 256 stratified samples per pixel · four reflection bounces.</figcaption>
-    </figure>
-
+  <div class="tr-player wrap" id="reel" data-triforce>
+    <span class="tr-anchor" id="giro"></span><span class="tr-anchor" id="limpio"></span>
+    <div class="tr-choices" role="group" aria-label="Video versions">
+      <a data-cut="reel" href="../assets/triforce/reel_en.mp4" data-poster="../assets/triforce/reel_en.jpg" data-note="One turn through seven passes, from wireframe to beauty." aria-label="Demo reel, 00:10">Demo reel <span>00:10</span></a>
+      <a data-cut="giro" href="../assets/triforce/breakdown_en.mp4" data-poster="../assets/triforce/comparativa_en.jpg" data-note="Three turns with notes on each pass. Select a pass to jump to it." aria-label="Full breakdown, 00:26">Full breakdown <span>00:26</span></a>
+      <a data-cut="limpio" href="../assets/triforce/giro.mp4" data-poster="../assets/triforce/portada.png" data-note="One full turn with a fixed camera, stationary lights and no titles." aria-label="Clean turntable, 8.67 s">Clean turntable <span>8.67 s</span></a>
+    </div>
+    <video controls playsinline preload="metadata" width="1920" height="1080" poster="../assets/triforce/reel_en.jpg" src="../assets/triforce/reel_en.mp4" aria-label="Demo reel, 10 s">
+      <a href="../assets/triforce/reel_en.mp4">MP4</a>
+    </video>
+    <div class="tr-steps" role="group" aria-label="Passes" hidden>
+      <button type="button" data-t="3.28333" data-note="The outer bevel runs around the back. Watch the points where the three triangles meet.">Wireframe</button>
+      <button type="button" data-t="6.28333" data-note="The face changes color as it turns away from the edge-on view. Its shading normal rotates with the mesh.">Normals</button>
+      <button type="button" data-t="9.28333" data-note="With the highlights out of the way, you can see the variation in the gold’s tint.">Base color</button>
+      <button type="button" data-t="12.28333" data-note="The bevels are darker because they’re smoother than the faces. Roughness is scaled by 3.5 for display.">Roughness</button>
+      <button type="button" data-t="15.28333" data-note="The key light sweeps across the face while the left inner wall stays dark.">Direct light</button>
+      <button type="button" data-t="18.28333" data-note="The bright strip moves inside the opening as the piece turns. Bounces shown at 8× over a wireframe guide.">Indirect light</button>
+      <button type="button" data-t="21.28333" data-note="Reflections are back at their original intensity. I left the last few seconds free of titles.">Beauty</button>
+    </div>
+    <div class="tr-tail"><span class="tr-note">One turn through seven passes, from wireframe to beauty.</span>
+      <a class="tr-source" href="../assets/triforce/reel_en.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a>
+    </div>
+  </div>
     <div class="project-details wrap">
       <div class="project-meta">
-        <div><span class="meta-label">My contribution</span><p>Ray tracer development, geometry, PBR shading, sampling, acceleration &amp; look development</p></div>
-        <div><span class="meta-label">Toolkit</span><p>Python 3.13 · NumPy · Numba · PySide6 · OpenGL · EXR / HDRI</p></div>
+        <div><span class="meta-label">My contribution</span><p>Renderer development, procedural geometry, gold shader, lighting and turntable</p></div>
+        <div><span class="meta-label">Toolkit</span><p>Python · NumPy · Numba · OpenCL / PyOpenCL · PySide6 · OpenEXR · FFmpeg</p></div>
       </div>
-      <p class="project-context">Independent rendering engineering project · Completed September 2026</p>
+      <p class="project-context">Personal project · 4K masters at 30 fps · 1080p web playback</p>
+      <div class="tr-files"><a href="../assets/triforce/final.png" target="_blank" rel="noopener noreferrer">View the 4K still ↗</a><a href="../assets/triforce/Triforce_Joshua_EN.pdf" target="_blank" rel="noopener noreferrer">Read the breakdown PDF ↗</a></div>
     </div>
 
     <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#overview-title">Overview</a><a href="#scope-title">Implementation</a><a href="#results-title">Results</a><a href="#credits-title">Credits</a>
+      <a href="#overview-title">Look development</a><a href="#scope-title">Renderer</a><a href="#results-title">Early tests</a><a href="#credits-title">Credits</a>
     </nav>
 
     <section class="project-story wrap" aria-labelledby="overview-title">
-      <div><p class="eyebrow">Overview</p></div>
+      <div><p class="eyebrow">Look development</p></div>
       <div class="story-copy">
-        <h2 id="overview-title">From educational renderer to a controlled PBR image.</h2>
-        <p>I developed an existing CPU ray tracer into a focused look-development renderer and used the Triforce as its final test scene. The symbol is built from three connected triangular prisms around true negative space, with shared points, closed geometry and bevels that catch light along the edges.</p>
-        <p>The final material uses a Cook–Torrance model with GGX distribution, Schlick Fresnel and Smith masking. An EXR environment supplies reflections and image-based light while a separate dark green backdrop keeps the composition graphic and controlled.</p>
+        <h2 id="overview-title">The amber line inside the opening</h2>
+        <p>The detail I kept checking was the left wall of the empty triangle. Under direct light it was almost black. Once I let light bounce between the gold surfaces, a thin amber line picked out the thickness of the metal.</p>
+        <p>For my demo reel I fit all seven passes into one 10-second turn. I timed two wipes to coincide with the edge-on views. In the full 26-second breakdown you can step through the passes and see where that reflection comes from.</p>
       </div>
     </section>
 
     <section class="project-scope wrap" aria-labelledby="scope-title">
-      <h2 id="scope-title">What I built</h2>
+      <h2 id="scope-title">How I built the shot</h2>
       <ul>
-        <li>Three mathematically connected, watertight triangular prisms with face and bevel material groups.</li>
-        <li>Metallic Cook–Torrance shading, area lights, recursive rough reflections and a six-level roughness-aware HDR environment pyramid.</li>
-        <li>Importance sampling with GGX proposals and multiple importance sampling for direct and environment light.</li>
-        <li>A float32 HDR pipeline with guided A-Trous denoising, bloom, ACES-style tone mapping and sRGB output.</li>
-        <li>A Numba parallel render kernel, progressive interactive viewer and a separate high-quality offline render path.</li>
+        <li>I generated a closed mesh of 132 triangles. The front faces meet at three points, with the bevels opening up behind them to keep the centre clear.</li>
+        <li>I used an anisotropic GGX model with conductor Fresnel. The brush marks follow the mesh in object space. I set roughness to 0.158 on the faces and 0.112 on the polished bevels.</li>
+        <li>Two area lights and a studio environment built around an HDRI shape the reflections. The green backdrop is visible only to the camera.</li>
+        <li>I kept my Numba CPU path for comparison and traced the turntable on the GPU with OpenCL, using 16 camera samples per pixel and up to four specular bounces.</li>
+        <li>I displayed roughness at 3.5× and indirect light at 8× to make them easier to inspect. I kept the original values for the final render.</li>
       </ul>
     </section>
 
-    <section class="process-grid wrap" aria-label="Raytracer development process">
-      <article class="process-step"><span>01 /</span><h3>Connected geometry</h3><p>The three pieces share exact coordinates at their junctions. Bevels shape the highlight response without closing the inverted triangular void at the centre.</p></article>
-      <article class="process-step"><span>02 /</span><h3>Metal and environment</h3><p>Roughness, Fresnel response, area lights and HDRI reflections were tuned together so the gold reads as a material rather than a flat yellow surface.</p></article>
-      <article class="process-step"><span>03 /</span><h3>Speed and stability</h3><p>The optimized kernel keeps the original reference path for comparison while accelerating primary rays, shadows, recursive reflections and environment sampling.</p></article>
-    </section>
-
     <section class="project-evidence wrap" aria-labelledby="results-title">
-      <h2 id="results-title">Measured, rendered and tested.</h2>
+      <h2 id="results-title">The earlier CPU render</h2>
       <dl class="evidence-grid">
-        <div><dt>Final sampling</dt><dd>256 SPP</dd></div>
-        <div><dt>Automated checks passed</dt><dd>19</dd></div>
+        <div><dt>Sampling</dt><dd>256 SPP</dd></div>
+        <div><dt>CPU render time</dt><dd>258.8 s</dd></div>
         <div><dt>Reflection depth</dt><dd>4 bounces</dd></div>
       </dl>
-      <p class="source-note">The final 1920 × 1080 image rendered in 258.8 seconds with 40 shadow samples, 20 GGX samples, 20 HDRI samples and four bounces. Source: the supplied raytracer development report. Its low-quality 320 × 180 comparison reports approximately 0.3 seconds compiled versus 22.6 seconds on the scalar reference path. That result is specific to this small test; hardware, code revision and exact run date are not reproduced on this page, so it is not presented as a general speed-up claim.</p>
+      <p class="source-note">These figures come from my September 2026 development report for the <a href="../images/raytracer-main.png" class="inline-link" target="_blank" rel="noopener noreferrer">original 1920 × 1080 still</a>. The images below show how I worked through the first version of the geometry and lighting.</p>
     </section>
 
     <section class="project-gallery document-gallery wrap" aria-label="Raytracer development images">
@@ -125,11 +140,12 @@
 
     <section class="project-credits wrap" aria-labelledby="credits-title">
       <h2 id="credits-title">Project notes</h2>
-      <p>Independent project by Joshua Medina, extending an existing educational CPU renderer. My documented contribution covers scene construction, physically based shading, sampling, acceleration, validation and final look development.</p>
-      <p>The Triforce and The Legend of Zelda are properties of Nintendo. This independent educational rendering study is unaffiliated with and not endorsed by Nintendo.</p>
+      <p>Personal rendering study by Joshua Medina. I used Codex to assist with programming, debugging and renderer tests.</p>
+      <p>Lighting HDRI · <a class="inline-link" href="https://polyhaven.com/a/autumn_forest_01">Autumn Forest 01</a> by Andreas Mischok, Poly Haven (CC0). Gold optical data · <a class="inline-link" href="https://doi.org/10.1103/PhysRevB.6.4370">Johnson &amp; Christy (1972)</a>.</p>
+      <p>The Triforce and The Legend of Zelda belong to Nintendo. This independent study is unaffiliated with Nintendo.</p>
       <details class="technical-notes">
-        <summary>Current renderer scope and limitations</summary>
-        <p class="source-note">The optimized backend is specialized for this scene, uses coarse per-mesh bounds instead of a global SAH BVH, has no OBJ or glTF import, and does not yet implement full global-illumination path tracing.</p>
+        <summary>Renderer scope</summary>
+        <p class="source-note">The renderer uses a bounding volume hierarchy to accelerate intersections with this procedural mesh. I traced specular bounces between the gold surfaces and kept the camera backdrop out of those paths.</p>
       </details>
     </section>
 
