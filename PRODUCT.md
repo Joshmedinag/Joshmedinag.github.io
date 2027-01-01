@@ -16,7 +16,7 @@ Joshua Medina: **Lighting TD / Compositor · Technical Artist / Pipeline TD**. T
 
 ## Initial curation
 
-Seven featured projects: Venator, Spaceship, R2-D2 and Zelda in Lighting & Compositing; AOVGuard, FarmFlow and Asset Publisher & Loader in Technical Art & Pipeline. Both paths remain visible. More Work preserves access to Broken Horizons, RenderMan, CPU Raytracer, Norwegian Lakeside, Snowbound Environment, Going Merry and Cinematography. Each project has one canonical page. Zelda is a personal stylized fan-art study using external base geometry/textures; its case study identifies pose/contact, look development, lighting and compositing work without claiming original modelling.
+Seven featured projects: Venator, Spaceship, R2-D2 and Zelda in Lighting & Compositing; AOVGuard, FarmFlow and Asset Publisher & Loader in Technical Art & Pipeline. Both paths remain visible. More Work preserves access to Broken Horizons, RenderMan, CPU Raytracer, Norwegian Lakeside, Snowbound Environment, Going Merry and Cinematography. Each project has one canonical page. Zelda is a personal animated fan study using external models, a rig and game textures. Its credits distinguish Joshua’s animation, shading, lighting, rendering and compositing from the source assets.
 
 ## Constraints
 

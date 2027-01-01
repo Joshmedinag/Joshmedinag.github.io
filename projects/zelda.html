@@ -3,159 +3,265 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#101315">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A six-second character lighting study of Zelda and the Master Sword. Watch the final shot, inspect the lighting passes and read about the animation, shading and compositing.">
+  <title>Zelda and the Master Sword · Joshua Medina</title>
   <meta name="author" content="Joshua Medina">
-  <meta name="description" content="Zelda: Joshua Medina's stylized lighting, look development and compositing study in Maya, Arnold and Nuke, with a final shot, video breakdown and diagnostic frames.">
-  <title>Zelda: Lighting &amp; Look Development | Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/zelda.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Zelda: Lighting &amp; Look Development | Joshua Medina">
-  <meta property="og:description" content="A personal stylized character study: shaped shadows, purposeful lighting and a controlled Nuke finish.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zelda and the Master Sword · Joshua Medina">
+  <meta property="og:description" content="I animated, lit and composited this six-second shot. See how the light changes across the blade, the hands and the face on frame 72.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/zelda.html">
-  <meta property="og:image" content="https://joshmedinag.github.io/images/zelda/final-shot.png">
-  <meta property="og:image:alt" content="Zelda holding the decayed Master Sword against a bright cyan sky, lit and composited by Joshua Medina">
+  <meta property="og:image" content="https://joshmedinag.github.io/assets/zelda/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Zelda lowers her gaze to the Master Sword resting across her palms against the turquoise sky.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261019-aovguard-i18n" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="preload" href="../images/zelda/final-shot.webp?v=09" as="image">
+  <link rel="stylesheet" href="../css/zelda.css">
+  <script src="../js/zelda.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina home">JM<span class="brand-dot" aria-hidden="true"></span></a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
-    <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
-      <a href="../index.html#showreel">Showreel</a>
-      <a href="../index.html#about">About</a>
-      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+  <a class="skip" href="#shot">Skip to the final shot</a>
+  <header class="mast" id="top">
+    <a class="identity" href="../index.html#home" aria-label="Joshua Medina, portfolio home">
+      <span class="monogram" aria-hidden="true">JM<i></i></span>Joshua Medina
+    </a>
+    <a class="all-work" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+    <nav aria-label="Project sections">
+      <a href="#shot">Shot</a>
+      <a href="#breakdown">Breakdown</a>
+      <a href="#process">Process</a>
+      <a href="#credits">Credits</a>
     </nav>
+    <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina’s Lighting TD CV in a new tab">CV ↗</a>
   </header>
-
-  <main class="project-main" id="main">
-    <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-      <div class="project-title-row">
-        <div class="project-heading"><h1>Zelda<span class="title-dot">.</span></h1><p class="project-discipline">Lighting &amp; look development</p></div>
-        <div class="project-intro-copy">
-          <p class="project-lede">A serene character portrait built through shaped shadows, warm light and a controlled Nuke finish.</p>
-          <p class="project-contribution"><span>My contribution</span> Pose &amp; contact adjustments · lighting · look development · compositing</p>
+  <main id="main">
+    <section id="shot" class="opening" aria-labelledby="title">
+      <div class="heading">
+        <h1 id="title">Zelda <em>and the</em> Master Sword</h1>
+        <p class="facts">6 s <span>1920 × 1080</span> 24 fps</p>
+      </div>
+      <div class="media" data-player="hero">
+        <div class="canvas">
+          <video id="hero" controls playsinline preload="none" width="1920" height="1080" poster="../images/zelda/final-shot.webp?v=09" src="../assets/zelda/shot.mp4" aria-label="Final shot, six seconds, silent" aria-describedby="description">
+            <a href="../assets/zelda/shot.mp4">Watch the final shot</a>
+          </video>
         </div>
       </div>
+      <p class="sr" id="description">Zelda holds the damaged Master Sword across both palms. She blinks, lowers her gaze and lets the sword settle, then gently lifts it against the bright sky.</p>
+    </section>
+
+    <div class="reading intro">
+      <section>
+        <h2>The shot</h2>
+        <p>I wanted the moment just after Zelda blinks to carry the weight of the scene. Her eyes drop, the sword dips in her hands and her expression tightens a beat later. I kept the camera still so those small changes would register.</p>
+      </section>
+      <section>
+        <h2>My contribution</h2>
+        <p>I animated Zelda and the sword in Maya, built the toon shaders in Arnold, lit the shot and composited it against the sky. I worked from existing models, a character rig and game textures for this personal study of <cite>The Legend of Zelda: Tears of the Kingdom</cite>.</p>
+      </section>
     </div>
 
-    <figure class="project-hero wrap project-lead-media">
-      <a class="image-detail-link" href="../images/zelda/final-shot.png" target="_blank" rel="noopener noreferrer" aria-label="Open the original final Zelda shot at full size">
-        <img src="../images/zelda/final-shot-1200.webp" srcset="../images/zelda/final-shot-640.webp 640w, ../images/zelda/final-shot-1200.webp 1200w, ../images/zelda/final-shot.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(100vw - 64px), 1440px" alt="Zelda holding the decayed Master Sword, with golden hair and warm skin against a soft cyan sky" width="1920" height="1080" fetchpriority="high" decoding="async">
-      </a>
-      <figcaption>Final composite, 1920 × 1080. Personal fan-art lighting and look-development study using externally sourced base geometry and textures.</figcaption>
-    </figure>
-
-    <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#breakdown-title">Breakdown</a><a href="#decisions-title">Key decisions</a><a href="#stages-title">Lighting stages</a><a href="#workflow-title">Workflow</a><a href="#credits-title">Scope &amp; credits</a>
-    </nav>
-
-    <section class="featured-film case-film wrap" aria-labelledby="breakdown-title">
-      <div class="case-film-copy">
-        <h2 id="breakdown-title">Lighting breakdown</h2>
-        <p>A reconstruction of the approved lighting setup, showing the contribution of individual lights, reflections and atmosphere. The stages explain the final shot rather than a chronological production history.</p>
+    <section id="breakdown" class="workspace" aria-labelledby="bk-title">
+      <div class="heading">
+        <h2 id="bk-title"><span id="breakdown-title"></span>Lighting breakdown</h2>
+        <a class="download" href="../assets/zelda/reel.mp4" download="Zelda_Showreel.mp4">Download showreel · 15 s</a>
       </div>
-      <figure class="project-video">
-        <video controls playsinline preload="metadata" poster="../images/zelda/clay-render-960.webp" width="1920" height="1080" aria-label="Zelda lighting and compositing breakdown">
-          <source src="../assets/video/zelda-breakdown.mp4" type="video/mp4">
-          Your browser does not support HTML video. <a href="../assets/video/zelda-breakdown.mp4">Open the breakdown MP4</a>.
-        </video>
-        <figcaption>11.4 seconds · clay, light contributions, blade reflection, volumetric atmosphere and final composite.</figcaption>
-        <a class="inline-link" href="../assets/video/zelda-breakdown.mp4" target="_blank" rel="noopener noreferrer">Open video directly <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      <div class="media" data-player="breakdown">
+        <div class="canvas">
+          <video id="cut" controls playsinline preload="none" width="1920" height="1080" poster="../images/zelda/final-shot.webp?v=09" src="../assets/video/zelda-breakdown.mp4?v=09" aria-label="Lighting breakdown, 22 seconds, silent" aria-describedby="cut-note">
+            <a href="../assets/video/zelda-breakdown.mp4?v=09">Watch the lighting breakdown</a>
+          </video>
+          <img id="still" hidden width="1920" height="1080" alt="">
+        </div>
+      </div>
+      <div id="now" class="now">
+        <p><span id="now-state">On screen</span> <strong id="now-pass">Final shot</strong></p>
+        <p>Maya · Arnold · Nuke · Python</p>
+        <a class="wrap-jump" href="#light-wrap">Compare light wrap<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+      </div>
+      <noscript><p>Both videos are silent. For the individual passes, see the case study. <a href="../assets/documents/Zelda_Lighting_Lookdev_Case_Study_EN.pdf?v=09">Open the illustrated PDF</a>.</p></noscript>
+      <section class="explorer" aria-labelledby="passes-title" id="passes">
+        <div class="explorer-head">
+          <h3 id="passes-title"><span id="stages-title"></span>Inspect the passes</h3>
+          <div class="steps">
+            <button id="prev" type="button" aria-label="Previous pass" title="Previous pass"></button>
+            <span id="count"></span>
+            <button id="next" type="button" aria-label="Next pass" title="Next pass"></button>
+          </div>
+        </div>
+        <div id="strip" role="group" aria-label="Select a still. Use the arrow keys to step through the passes."></div>
+        <div class="explanation">
+          <div>
+            <div class="pass-name">
+              <h4 id="pass-title"></h4>
+              <span id="pass-time"></span>
+            </div>
+            <p id="pass-copy"></p>
+            <p id="pass-note"></p>
+          </div>
+          <div class="actions">
+            <button id="play-pass" type="button"></button>
+            <button id="expand" type="button">Full screen</button>
+            <a class="download" id="save-pass" download>1920 × 1080 PNG</a>
+          </div>
+        </div>
+      </section>
+      <p id="cut-note">I held frame 72 while I built up the lighting, then picked up the animation on frame 73. Each lighting stage adds to the previous render. The timecodes mark the transitions in the 22-second cut at 24 fps.</p>
+    </section>
+
+    <div class="reading process" id="process">
+      <section>
+        <h2 id="decisions-title">Lighting</h2>
+        <div>
+          <p>I kept losing the braid against the bright sky. A thin warm rim helped, but the dark shapes under the braid made the bigger difference. I carried just a trace of that edge light onto the shoulders.</p>
+          <p>I set the exposure for the face. I aimed a warm directional light down across the chin, then used a cool sky dome to open up the shadows. A warmer area light softened the transition into the neck. I kept the undersides of the forearms darker to give the gesture some weight.</p>
+        </div>
+      </section>
+
+      <section class="material">
+        <h2>Look development</h2>
+        <div>
+          <p>I almost replaced the sword texture. The test that changed my mind was seeing the reflection on its own. I could get the separation I wanted by using the brightness of the existing texture to drive specular weight and roughness in Arnold’s aiToon shader. Roughness runs from 0.175 on the clean steel to 0.78 on the damaged end. I kept the green wrap mostly matte.</p>
+          <p>I sampled the shading normals on the upper facets in Maya and reflected the camera direction across them to find a starting angle for the strip lights. I adjusted four area lights until the bright strip near the guard and the dark plane underneath read clearly at the size of the full shot.</p>
+        </div>
+      </section>
+      <figure class="blade">
+        <img src="../assets/zelda/details/blade.webp" alt="Close view of the dark, damaged blade meeting a bright strip of clean metal, a gold collar and the blue-violet guard." width="1200" height="370" loading="lazy">
+        <figcaption>The blade and guard <span>Frame 72 · Arnold detail render</span></figcaption>
       </figure>
-    </section>
 
-    <div class="project-details wrap">
-      <div class="project-meta">
-        <div><span class="meta-label">Production scope</span><p>Pose and hand contact, NPR materials, lighting, rendered atmosphere and final compositing.</p></div>
-        <div><span class="meta-label">Workflow</span><p>Maya · Arnold CPU → ACEScg EXRs → Nuke Non-Commercial</p></div>
+      <div class="wrap-study" id="light-wrap" tabindex="-1" aria-labelledby="wrap-title" role="region">
+        <section>
+          <h2 id="wrap-title">Light wrap</h2>
+          <div>
+            <p>I noticed the cutout most where the forearm meets the sky. I let some cyan reach into that shadow and kept it much closer to the silhouette around the ear and shoulder. Both views share the same sky, eyes and grade.</p>
+          </div>
+        </section>
+        <div class="wrap-head">
+          <span>Frame 72 <span class="wrap-source">· Nuke</span></span>
+          <div class="wrap-switch" role="group" aria-label="Light wrap view">
+            <button type="button" id="wrap-off" data-split="100" aria-pressed="false">Off</button>
+            <button type="button" id="wrap-split" data-split="50" aria-pressed="true">Split</button>
+            <button type="button" id="wrap-on" data-split="0" aria-pressed="false">On</button>
+          </div>
+          <button type="button" id="wrap-zoom" aria-label="Zoom edges to 200%" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/></svg>200%
+          </button>
+        </div>
+        <fieldset class="wrap-focus">
+          <legend class="sr">Detail to compare</legend>
+          <label><input name="area" id="focus-forearm" type="radio" value="forearm" class="sr" checked>Forearm</label>
+          <label><input name="area" id="focus-shoulder" type="radio" value="shoulder" class="sr">Shoulder</label>
+          <label><input name="area" id="focus-ear" type="radio" value="ear" class="sr">Ear</label>
+        </fieldset>
+        <div class="wrap-grid">
+          <figure class="forearm">
+            <div class="wrap-window">
+              <div class="wrap-layer"><img src="../assets/zelda/details/wrap-forearm-on.png" alt="The shadowed side of the forearm below the sword with light wrap on." width="320" height="216" loading="lazy"></div>
+              <div class="wrap-layer wrap-before"><img src="../assets/zelda/details/wrap-forearm-off.png" alt="The shadowed side of the forearm below the sword with light wrap off." width="320" height="216" loading="lazy"></div>
+              <span aria-hidden="true" class="seam"><span><svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></span>
+              <input class="wipe" type="range" min="0" max="100" step="1" value="50" aria-label="Compare light wrap on the forearm" aria-describedby="wrap-help">
+            </div>
+            <figcaption>Forearm</figcaption>
+          </figure>
+          <figure class="shoulder">
+            <div class="wrap-window">
+              <div class="wrap-layer"><img src="../assets/zelda/details/wrap-shoulder-on.png" alt="The shoulder and drop of the earring with light wrap on." width="320" height="216" loading="lazy"></div>
+              <div class="wrap-layer wrap-before"><img src="../assets/zelda/details/wrap-shoulder-off.png" alt="The shoulder and drop of the earring with light wrap off." width="320" height="216" loading="lazy"></div>
+              <span aria-hidden="true" class="seam"><span><svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></span>
+              <input class="wipe" type="range" min="0" max="100" step="1" value="50" aria-label="Compare light wrap on the shoulder" aria-describedby="wrap-help">
+            </div>
+            <figcaption>Shoulder</figcaption>
+          </figure>
+          <figure class="ear">
+            <div class="wrap-window">
+              <div class="wrap-layer"><img src="../assets/zelda/details/wrap-ear-on.png" alt="The tip of the ear and the hair behind it with light wrap on." width="320" height="216" loading="lazy"></div>
+              <div class="wrap-layer wrap-before"><img src="../assets/zelda/details/wrap-ear-off.png" alt="The tip of the ear and the hair behind it with light wrap off." width="320" height="216" loading="lazy"></div>
+              <span aria-hidden="true" class="seam"><span><svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span></span>
+              <input class="wipe" type="range" min="0" max="100" step="1" value="50" aria-label="Compare light wrap on the ear" aria-describedby="wrap-help">
+            </div>
+            <figcaption>Ear</figcaption>
+          </figure>
+        </div>
+        <p class="wrap-note" id="wrap-help">Drag or use the arrow keys to compare. Left shows the original edge, right shows the light wrap. Select 200% for a closer look.</p>
       </div>
-      <p class="project-context">Fixed-camera study · 4K foreground and AOV render · 1080p composite</p>
+
+      <section class="blink">
+        <h2>Compositing the blink</h2>
+        <div>
+          <p>A mask that brightened the whites of the eyes also caught the skin when the eyelids closed. I checked the blink one frame at a time and tied the correction to the lid movement. The catchlights disappear at frame 54 and come back as the irises clear the lashes.</p>
+        </div>
+      </section>
+      <div class="eyes">
+        <figure>
+          <img src="../assets/zelda/details/eyes-52.webp" alt="Zelda’s eyes as her upper lids start to descend." width="416" height="222" loading="lazy">
+          <figcaption>Frame 52</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/zelda/details/eyes-54.webp" alt="Closed lids with no visible iris highlights." width="416" height="222" loading="lazy">
+          <figcaption>Frame 54</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/zelda/details/eyes-58.webp" alt="The lashes lift and the natural eye highlights return." width="416" height="222" loading="lazy">
+          <figcaption>Frame 58</figcaption>
+        </figure>
+      </div>
+
+      <section class="tools" aria-labelledby="workflow">
+        <div>
+          <h2 id="workflow"><span id="workflow-title"></span>Workflow</h2>
+          <a class="download" href="../assets/documents/Zelda_Lighting_Lookdev_Case_Study_EN.pdf?v=09" download="Zelda_Lighting_Study.pdf">Case study · PDF</a>
+        </div>
+        <dl>
+          <dt>Blender &amp; Maya</dt>
+          <dd>I brought the sword from Blender into Maya as an FBX and set up the hand contact. I animated 144 frames at 24 fps. The tip reaches its lowest point on frame 93, well after the blink.</dd>
+          <dt>Arnold</dt>
+          <dd>For the graphic shapes on the face and hair, I linked shader coordinates to the rig so the accents would follow the head. I cached repeated calculations within each shading sample and compared the resulting EXR with the uncached frame.</dd>
+          <dt>Nuke &amp; OpenColorIO</dt>
+          <dd>I rebuilt frame 72 in Nuke Non-commercial. I stored the change from each compositing step in a separate layer so I could adjust the grade, the eyes and the light wrap in linear ACEScg. I checked the bright edge of the blade through the ACES 1.0 SDR-video view for sRGB.</dd>
+          <dt>Python, C++ &amp; FFmpeg</dt>
+          <dd>I adapted the Nuke grade to the moving shot with scripts that follow the eyes and blade and rebuild light wrap from each frame’s alpha. I used FFmpeg to edit the two breakdowns and check the frames on either side of the pause.</dd>
+        </dl>
+      </section>
+
+      <section id="credits">
+        <h2 id="credits-title">Credits</h2>
+        <div>
+          <p>Personal fan study, unaffiliated with Nintendo. Zelda, the Master Sword and the original game designs belong to Nintendo.</p>
+          <dl>
+            <dt>My role</dt>
+            <dd>Animation, lighting, look development, rendering and compositing. I also worked on the scripts that carried the lighting and grade through the shot.</dd>
+            <dt>Character</dt>
+            <dd><a href="https://www.cgtrader.com/3d-models/character/fantasy-character/legend-of-zelda-tears-of-the-kingdom-zelda-zonai-dress">Zelda Zonai Dress, listed by Breakaway</a> on CGTrader. The supplied asset included the game rig and TGA textures.</dd>
+            <dt>Sword</dt>
+            <dd><a href="https://sketchfab.com/3d-models/decayed-master-sword-60e9877e3fe843bf84ccf4ec0f6f4f79">Decayed Master Sword</a> by <a href="https://sketchfab.com/naviogutierrezdavid">ThatMelGuy</a> on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I imported the model and its PNG textures into Maya, rebuilt the shaders and lit the reflections.</dd>
+            <dt>Reference &amp; sky</dt>
+            <dd>I studied the <a href="https://www.youtube.com/watch?v=Zf04u_1No1Y&amp;t=2591s">game cinematic at 43:11</a> in ToDo JR’s recording. I lit the scene with a solid color on the sky dome. I kept the visible sky from the reference still, used generative fill where the figure and sword had been and added an Arnold volume.</dd>
+            <dt>Technical assistance</dt>
+            <dd>I used OpenAI Codex to help with rig and shader scripting, animation refinements, render automation, the animated composite, quality checks, editing and this presentation.</dd>
+          </dl>
+        </div>
+      </section>
+      <p class="related">I also used the sword to test <a href="asset-publisher.html#workflow-title">asset versioning between Maya and Katana</a>.</p>
     </div>
-
-    <section class="project-evidence wrap" aria-labelledby="decisions-title">
-      <h2 id="decisions-title">Three decisions behind the image.</h2>
-      <div class="process-grid">
-        <article class="process-step"><h3>Shape the shadows</h3><p>Local NPR controls keep the face bright while giving the neck and collarbones readable shadows. Grouped gold and olive tones hold the hair together at the final viewing size.</p></article>
-        <article class="process-step"><h3>Give each light a purpose</h3><p>A warm key, cool ambient fill, cream fill and golden contour establish the character's form. Dedicated specular cards shape the sword's reflections independently of the skin and atmosphere.</p></article>
-        <article class="process-step"><h3>Integrate without losing detail</h3><p>The ACEScg composite separates character, sky and volume. Selective grading, edge LightWrap and separate diffusion for hair and metal connect the image while protecting the pupils and blade detail.</p></article>
-      </div>
-    </section>
-
-    <section class="project-evidence wrap" aria-labelledby="stages-title">
-      <h2 id="stages-title">Read the light, one stage at a time.</h2>
-      <p class="reference-intro">Frames taken directly from the supplied breakdown. Select an image to inspect it at full size; the video above contains the complete progression.</p>
-      <div class="project-gallery" role="group" aria-label="Zelda diagnostic lighting stages">
-        <figure>
-          <a class="image-detail-link" href="../images/zelda/clay-render-1920.webp" target="_blank" rel="noopener noreferrer"><img src="../images/zelda/clay-render-960.webp" srcset="../images/zelda/clay-render-960.webp 960w, ../images/zelda/clay-render-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), 48vw" alt="Neutral clay diagnostic of Zelda holding the sword, with temporary neutral eyeballs" width="1920" height="984" loading="lazy" decoding="async"></a>
-          <figcaption><h3>Clay render</h3><p>Check pose, hand contact and silhouette before judging the materials. The temporary clay eyes are diagnostic.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/zelda/warm-key-light-1920.webp" target="_blank" rel="noopener noreferrer"><img src="../images/zelda/warm-key-light-960.webp" srcset="../images/zelda/warm-key-light-960.webp 960w, ../images/zelda/warm-key-light-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), 48vw" alt="Warm key-light stage showing the directional shadow pattern on Zelda's face" width="1920" height="984" loading="lazy" decoding="async"></a>
-          <figcaption><h3>Warm key light</h3><p>Directional warmth establishes the facial shadow pattern and the main sense of form.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/zelda/soft-cream-fill-1920.webp" target="_blank" rel="noopener noreferrer"><img src="../images/zelda/soft-cream-fill-960.webp" srcset="../images/zelda/soft-cream-fill-960.webp 960w, ../images/zelda/soft-cream-fill-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), 48vw" alt="Soft cream-fill lighting stage opening the shadows on Zelda's face and upper body" width="1920" height="984" loading="lazy" decoding="async"></a>
-          <figcaption><h3>Soft cream fill</h3><p>Open the face and upper-body shadows while preserving the designed tonal shapes.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/zelda/main-blade-reflection-1920.webp" target="_blank" rel="noopener noreferrer"><img src="../images/zelda/main-blade-reflection-960.webp" srcset="../images/zelda/main-blade-reflection-960.webp 960w, ../images/zelda/main-blade-reflection-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), 48vw" alt="Later lighting stage with a bright reflection running along the Master Sword blade" width="1920" height="984" loading="lazy" decoding="async"></a>
-          <figcaption><h3>Main blade reflection</h3><p>A dedicated reflection card clarifies the blade. Its orientation and material roughness were adjusted before increasing light strength.</p></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-story wrap" aria-labelledby="workflow-title">
-      <div><h2 id="workflow-title">A controlled, fixed-shot workflow.</h2></div>
-      <div class="story-copy">
-        <p>I locked the camera, gaze and hand contact before refining the shading. Material response and targeted light contributions were then developed around that framing, keeping warm skin separate from the cyan sky, violet hilt and green costume.</p>
-        <p>Arnold CPU rendered the foreground and AOVs at 3840 × 2160. Linear ACEScg EXRs carried the image into Nuke Non-Commercial, with the ACES 1.0 SDR-video view applied once for sRGB presentation. Rendered volume supplied most of the atmosphere.</p>
-        <details class="technical-notes">
-          <summary>Lighting setup and material controls</summary>
-          <p>The scene contains 16 lights: 11 active and five disabled. Ten active lights contribute to surfaces; one affects volume only. The main blade card is specular-only, keeping reflection control separate from diffuse illumination.</p>
-          <p>NPR materials include designed tonal shapes as well as their response to scene lights. Local controls shape the neck and collarbone shadows. The sword retains its source textures and UVs, with separate treatment for clean metal, dark corruption, violet hilt planes and the matte green wrap.</p>
-        </details>
-        <details class="technical-notes">
-          <summary>Compositing, output and limitations</summary>
-          <p>Foreground, sky and volume remain separate. The sky plate was extracted and reconstructed from the reference for this framing. Selective material grades protect dark pupils; LightWrap stays on the edges. Hair and blade use separate diffusion branches, with the medium diffusion treatment selected.</p>
-          <p>The Maya master was retained as linear EXR and 16-bit PNG. Staged Nuke Non-Commercial projects exchange EXRs; the final composite and breakdown are 1920 × 1080. Software documented for the study: Maya 2026.3.3, Arnold 7.4.4.2 and Nuke 17.1v1 Non-Commercial.</p>
-          <p>Face, neck and reflection masks depend on this pose and framing. Animated shots or different angles would require stability checks. Source geometry and texture resolution also limit the available detail.</p>
-        </details>
-        <div class="project-actions"><a class="button button-secondary" href="../assets/documents/Zelda_Lighting_Lookdev_Case_Study_EN.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">Read full case study <span aria-hidden="true">↗</span><span class="sr-only"> (English PDF, opens in a new tab)</span></a></div>
-      </div>
-    </section>
-
-    <section class="project-credits wrap" aria-labelledby="credits-title">
-      <h2 id="credits-title">Scope &amp; credits</h2>
-      <p>Personal fan-art study with no official affiliation. Zelda and The Legend of Zelda belong to Nintendo. The base geometry and textures were sourced externally; this project does not claim original character modelling or texture authorship.</p>
-      <p>My work covers pose and contact adjustments, look direction, materials, lighting, atmosphere and compositing. The specific base-asset author and distributor are not identified in the supplied case-study documentation.</p>
-    </section>
-
-    <a class="next-project wrap" href="vi.html"><div><small>NEXT PROJECT</small><h2>Vi on Guard</h2></div><span aria-hidden="true">↗</span></a>
-
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
-      <div class="project-contact-actions"><p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p><div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div></div>
-    </section>
+    <div class="continue">
+      <a href="../index.html#work">All work</a>
+      <a href="vi.html" class="next-project">Next project · Vi on Guard <span aria-hidden="true">→</span></a>
+    </div>
   </main>
-
-  <footer class="site-footer wrap">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina home">JM<span class="brand-dot" aria-hidden="true"></span></a>
-    <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+  <footer class="site-footer" id="contact">
+    <div class="credit"><a href="../index.html#home">Joshua Medina</a><span>Lighting TD / Compositor</span><span>Technical Artist / Pipeline TD</span></div>
+    <div class="end-links">
+    <a href="#top">Back to top</a>
+    <a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener" aria-label="View Joshua Medina’s CV (PDF, new tab)">Lighting TD CV ↗</a>
+    <a href="mailto:Joshalexmedina@hotmail.com">Email me</a>
+    <a class="download" href="../assets/zelda/shot.mp4" download="Zelda_Final_Shot.mp4">Final shot · MP4</a>
+    </div>
   </footer>
-  <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>
 </html>

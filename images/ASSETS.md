@@ -2,25 +2,26 @@
 
 El material de Spaceship, R2-D2, FarmFlow, AOVGuard, The Golden Triforce, Norwegian Lakeside, Going Merry, RenderMan y Broken Horizons procede de los archivos proporcionados por Joshua. FarmFlow combina material real de Maya y Arnold con un diagrama técnico construido en HTML y CSS. AOVGuard utiliza logotipos vectoriales de Maya y Python y un símbolo de AOVs creado para este portfolio. Los originales no se modifican. Las imágenes extraídas de los documentos conservan su resolución disponible, sin ampliación artificial. Los números de página indicados para los PDF cuentan desde la primera página, incluida la portada.
 
-## Zelda: Lighting & Look Development
+## Zelda and the Master Sword
 
-Fuentes entregadas por Joshua el 23 de octubre de 2026: `C:\Users\josha\Downloads\Zelda_Final_Shot.png`, `C:\Users\josha\Videos\ZELDA_BREAKDOWN.mp4` y `C:\Users\josha\Downloads\Zelda_Lighting_Lookdev_Case_Study_EN.pdf`. La página es `projects/zelda.html`, en inglés. La portada procede del PNG final suministrado, no de una captura del navegador ni de una imagen generada.
+La página `projects/zelda.html` utiliza la entrega pública `Zelda_Lighting_v09/07_WEBSITE` del 31 de diciembre de 2026. El plano tiene 144 fotogramas a 24 fps y se presenta a 1920 × 1080. En el breakdown la animación se detiene en el fotograma 72 y continúa en el 73.
 
-| Recurso | Procedencia y preparación |
+| Recurso | Uso |
 | --- | --- |
-| `zelda/final-shot.png` | Copia idéntica del original, 1920 × 1080, sin recorte ni ajuste de color |
-| `zelda/final-shot.webp` | WebP sin pérdida de 1920 × 1080; píxeles decodificados idénticos al PNG |
-| `zelda/final-shot-{640,1200}.webp` | Variantes proporcionales de 640 × 360 y 1200 × 675, calidad 92 |
-| `zelda/clay-render-{960,1920}.webp` | Fotograma 37, 00:01,48, etapa rotulada Clay Render |
-| `zelda/warm-key-light-{960,1920}.webp` | Fotograma 62, 00:02,48, etapa Warm Key Light |
-| `zelda/soft-cream-fill-{960,1920}.webp` | Fotograma 87, 00:03,48, etapa Soft Cream Fill |
-| `zelda/main-blade-reflection-{960,1920}.webp` | Fotograma 187, 00:07,48, etapa Main Blade Reflection |
-| `../assets/video/zelda-breakdown.mp4` | 11,4 s, 1920 × 1080, 25 fps, H.264 Main / yuv420p y AAC. Remultiplexado con faststart; los payloads de los 285 paquetes de video y 535 de audio coinciden con el original |
-| `../assets/documents/Zelda_Lighting_Lookdev_Case_Study_EN.pdf` | Copia idéntica del PDF inglés de diez páginas |
+| `../assets/zelda/shot.mp4` | Plano completo de 6 s |
+| `../assets/zelda/reel.mp4` | Reel de 15 s |
+| `../assets/video/zelda-breakdown.mp4` | Breakdown de 22 s sincronizado con el visor de pases |
+| `../assets/documents/Zelda_Lighting_Lookdev_Case_Study_EN.pdf` | Estudio en inglés de la v09 |
+| `../assets/zelda/stills/` y `thumbs/` | Doce estados del mismo fotograma con sus miniaturas. El primero y el último comparten la composición final. |
+| `../assets/zelda/details/` | Acercamiento de la espada, parpadeo y comparaciones de Light Wrap con el mismo cielo y corrección de color |
+| `zelda/final-shot.png` | Copia de `00_Final_Shot.png` para conservar el enlace directo |
+| `zelda/final-shot*.webp` y `zelda/warm-key-light*.webp` | Portada y comparación de `00_Final_Shot` y `03_Key_Light` con tamaños de 640, 1200 y 1920 px |
+| `../assets/zelda/share.jpg` | Tarjeta de enlace del fotograma 72 a 1200 × 675 |
+| `zelda/{clay-render,soft-cream-fill,main-blade-reflection}-*.webp` | Enlaces anteriores actualizados con los estados 01, 04 y 06 a 960 y 1920 px. Se conserva también el tamaño de 960 px de la luz principal. |
 
-Los fotogramas de galería conservan la zona superior de 1920 × 984: solo se retiraron los 96 píxeles inferiores con rótulos de etapa/software. No se reconstruyeron píxeles ni se cambió la iluminación, el color o el contraste. Las copias de 1920 píxeles son WebP sin pérdida; las de 960 × 492 usan calidad 92. El video mantiene la progresión completa y sus rótulos. La reconstrucción de iluminación explica el estado aprobado v40; no se presenta como historial cronológico ni como AOVs aislados.
+El MP4 de 22 s y el PDF mantienen sus direcciones anteriores. El visor ofrece los PNG y los tres vídeos originales de la v09. Las copias WebP se han convertido a calidad 94 sin recorte. Los pases de luz se construyen de forma acumulativa. El comparador de Light Wrap utiliza los pares aislados de Nuke.
 
-El PDF identifica el alcance: pose/contacto, materiales NPR, iluminación, atmósfera y composición. La geometría y las texturas de base son externas y no se atribuyen a Joshua. La documentación no identifica al autor/distribuidor específico de esos assets. Es fan art personal sin afiliación oficial; Zelda y The Legend of Zelda pertenecen a Nintendo. La evidencia de extracción y hashes queda en `.verification/20261023-zelda/media/`.
+Joshua animó, iluminó, desarrolló los materiales, renderizó y compuso el plano. Los créditos de la página enlazan al personaje publicado por Breakaway, la espada de ThatMelGuy (CC BY 4.0), la referencia y el origen del cielo. Es un estudio personal sin afiliación con Nintendo.
 
 ## Spaceship — Lighting TD Case Study
 
