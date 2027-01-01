@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" width="660" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Station lighting rig, frame 634</title>
+  <desc id="desc">Top view in camera space. Distant sunlight arrives from behind the station on the right. The broad centre fill and the narrow edge light are on the camera side.</desc>
+  <defs>
+    <marker id="warm" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#edc395" d="M0 0L6 3L0 6Z"/></marker>
+    <marker id="cool" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#a0c9e9" d="M0 0L6 3L0 6Z"/></marker>
+  </defs>
+  <rect width="660" height="400" fill="#11110f"/>
+  <g stroke="#363530" stroke-width="1" fill="none">
+    <circle cx="330" cy="178" r="121" stroke-dasharray="3 6"/>
+    <path d="M305 178h50M330 153v50M185 178H209M451 178h24M330 42v15M330 299v12"/>
+    <path stroke-dasharray="5 5" d="M330 224V320"/>
+  </g>
+  <!-- Camera X and Z projected onto the page. The source distances are diagrammatic. -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <g stroke="#edc395">
+      <circle cx="424" cy="45" r="11"/>
+      <path d="M424 25v4m0 32v4m-20-20h4m32 0h4m-34-14 3 3m22 22 3 3m-28 0 3-3m22-22 3-3"/>
+      <path d="M407 69l-49 69" marker-end="url(#warm)"/>
+      <path d="M430 63l-50 70M405 47l-51 72" opacity=".45"/>
+    </g>
+    <g stroke="#a0c9e9">
+      <path d="M242 315l63-97M480 303l-105-87" marker-end="url(#cool)"/>
+      <g transform="translate(225 341) rotate(33)"><rect x="-47" y="-5" width="94" height="10" rx="1"/><path d="M-47-6h94" stroke-width="3"/></g>
+      <g transform="translate(500 320) rotate(-50)"><rect x="-26" y="-5" width="52" height="10" rx="1"/><path d="M-26-6h52" stroke-width="3"/></g>
+    </g>
+    <g stroke="#dcd6cb" fill="#24231f">
+      <path d="M320 329h20l5-9h-30z"/><rect x="314" y="329" width="32" height="19" rx="3"/>
+      <g transform="translate(330 178) rotate(-6)">
+        <path d="M-83-13h30l9 6h83l8-4h18l9 5v12l-9 5H47l-8-4h-83l-9 6h-30z"/>
+        <path d="M-47-8h18v16h-18zM-23-13h30v26h-30zM75 0h13"/>
+        <rect x="-24" y="-33" width="9" height="66" rx="2"/><rect x="25" y="-25" width="7" height="50" rx="2"/>
+      </g>
+    </g>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#f3eee5">
+    <text x="28" y="40" fill="#bcb5ab" font-size="15" letter-spacing="1.6">TOP VIEW</text>
+    <text x="463" y="43" fill="#edc395">Sun</text><text x="463" y="67" fill="#bcb5ab" font-size="16">Distant · 1°</text>
+    <text x="28" y="299" fill="#a0c9e9">Centre fill</text><text x="28" y="322" fill="#bcb5ab" font-size="16">Rect · 87 × 74</text>
+    <text x="538" y="299" fill="#a0c9e9">Rim</text><text x="538" y="322" fill="#bcb5ab" font-size="16">Rect · 36 × 62</text>
+    <text x="330" y="378" text-anchor="middle" font-size="17">Camera</text>
+  </g>
+</svg>

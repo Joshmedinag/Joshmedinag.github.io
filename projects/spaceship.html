@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Spaceship by Joshua Medina — a 15-second lunar flyby. Watch the final shot and explore the lighting, solar reflections and Nuke composite at frame 634.">
-  <title>Spaceship — Lighting TD Case Study — Joshua Medina</title>
+  <meta name="description" content="Joshua Medina’s lighting study of a lunar flyby. Watch the final shot, inspect the Katana rig and compare RenderMan RIS and XPU reflections in Nuke.">
+  <title>Station / Moon — Spaceship · Joshua Medina, Lighting TD</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/spaceship.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Spaceship — Lighting TD Case Study — Joshua Medina">
+  <meta property="og:title" content="Station / Moon — Spaceship · Joshua Medina, Lighting TD">
   <meta property="og:description" content="A station rolls past a crescent Moon. Final shot and lighting breakdown in Katana, RenderMan XPU and Nuke.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/spaceship.html">
   <meta property="og:image" content="https://joshmedinag.github.io/assets/spaceship-v61/hero-1920.webp">
   <meta property="og:image:alt" content="Circular space station travelling past the Moon in Joshua Medina's final composition">
+  <link rel="preload" href="../assets/spaceship-v61/hero-1920.webp" as="image" fetchpriority="high">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
   <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
   <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <link rel="stylesheet" href="../css/spaceship-v61.css">
+  <link rel="stylesheet" href="../css/spaceship-v61.css?study=2">
   <script src="../js/site-config.js?v=20261017-editorial" defer></script>
   <script src="../js/main.js?v=20261120-editorial" defer></script>
   <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
   <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
-  <script src="../js/spaceship-v61.js" defer></script>
+  <script src="../js/spaceship-v61.js?study=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +34,7 @@
       <a href="../index.html#work" class="active">Work</a>
       <a href="../index.html#showreel">Showreel</a>
       <a href="../index.html#about">About</a>
-      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
+      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's Lighting TD CV PDF in a new tab">Lighting TD CV <span aria-hidden="true">↗</span></a>
       <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -41,56 +42,69 @@
   <main class="project-main" id="main">
     <div class="project-intro wrap">
       <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-      <div class="project-title-row">
-        <div class="project-heading" id="overview-title"><h1>Spaceship<span class="title-dot">.</span></h1><p class="project-discipline">Lighting TD · Look development</p></div>
+      <div class="project-title-row" id="overview-title">
+        <div class="project-heading">
+          <h1>Station / Moon<span class="title-dot">.</span></h1>
+          <p class="project-discipline">Lighting TD · Look development · Compositing</p>
+        </div>
         <div class="project-intro-copy">
-          <p class="project-lede">I timed the station’s roll so a single reflection travels across the lower solar array as it passes the Moon.</p>
-          <p class="project-contribution"><span>My contribution</span> Camera &amp; motion · look development · lighting · compositing</p>
+          <p class="project-lede">I lit the station in Katana and matched the Moon to the same sun. Watch the lower solar array catch the light as it turns away.</p>
+          <p class="project-contribution"><span>Personal project</span> OpenUSD · RenderMan XPU · Nuke</p>
         </div>
       </div>
     </div>
 
-    <figure class="project-video project-lead-media wrap orbit-film" id="final-shot-title">
-      <video controls playsinline preload="none" width="1920" height="858" poster="../assets/spaceship-v61/hero-1920.webp" aria-label="Spaceship final shot, 15 seconds">
-          <source src="../assets/spaceship-v61/final-15s.mp4" type="video/mp4">
-          <a href="../assets/spaceship-v61/final-15s.mp4">Open Spaceship final shot, 15 seconds (MP4)</a>
+    <div class="wrap orbit-lead">
+      <figure class="project-video orbit-film orbit-final" id="final-shot-title">
+        <video controls playsinline preload="none" width="1920" height="858" poster="../assets/spaceship-v61/hero-1920.webp" aria-label="final shot, 15 seconds" src="../assets/spaceship-v61/final-15s.mp4">
+          <a href="../assets/spaceship-v61/final-15s.mp4">Open final shot, 15 seconds (MP4)</a>
         </video>
-      <figcaption>
-        <span><strong>Final shot</strong> · 15 s · 1920 × 858 · 24 fps</span>
-        <span><a href="../assets/spaceship-v61/final-15s.mp4" target="_blank" aria-label="Open final shot MP4 in a new tab" rel="noopener noreferrer">Open MP4 <span aria-hidden="true">↗</span></a> <a href="../assets/spaceship-v61/final-0634.png" target="_blank" rel="noopener noreferrer">Frame 634 PNG <span aria-hidden="true">↗</span></a></span>
-      </figcaption>
-    </figure>
-
+        <figcaption>
+          <span><strong>Final shot</strong> · 15 s · 1920 × 858 · 24 fps</span>
+          <span><a href="../assets/spaceship-v61/final-15s.mp4" target="_blank" rel="noopener noreferrer" aria-label="Open final shot, 15 seconds MP4 in a new tab">Open MP4 <span aria-hidden="true">↗</span></a><a href="../assets/spaceship-v61/final-0634.png" target="_blank" rel="noopener noreferrer">Frame 634 PNG <span aria-hidden="true">↗</span></a></span>
+        </figcaption>
+      </figure>
+    </div>
     <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#breakdown-title">Breakdowns</a><a href="#lookdev-title">Frame 634</a><a href="#shot-design-title">Shot design</a><a href="#delivery-title">Workflow</a><a href="#credits-title">Credits</a>
+      <a href="#breakdown-title">Breakdown</a><a href="#lookdev-title">Frame 634</a><a href="#lighting-title">Light rig</a>
+      <a href="#solar-title">Solar glass</a><a href="#comp-title">RIS / XPU</a><a href="#nuke-title">Nuke</a>
+      <a href="#delivery-title">Workflow</a><a href="#credits-title">Credits</a>
     </nav>
 
-    <div class="case-media-pair wrap">
-      <section class="featured-film" aria-labelledby="breakdown-title">
+    <section class="wrap orbit-section orbit-breakdown" aria-labelledby="breakdown-title">
+      <div class="orbit-head">
         <h2 id="breakdown-title">Lighting breakdown</h2>
-        <figure class="project-video orbit-film">
-          <video controls playsinline preload="none" width="1920" height="858" poster="../assets/spaceship-v61/breakdown-poster.webp" aria-label="Full lighting breakdown, 22 seconds">
-          <source src="../assets/spaceship-v61/breakdown-22s.mp4" type="video/mp4">
-          <a href="../assets/spaceship-v61/breakdown-22s.mp4">Open Full lighting breakdown, 22 seconds (MP4)</a>
+        <div class="cut-options" role="group" aria-label="Breakdown length" hidden>
+          <button type="button" aria-pressed="true" aria-controls="film-web">Full · 22 s</button>
+          <button type="button" aria-pressed="false" aria-controls="film-reel" id="reel-title">Short cut · 15 s</button>
+        </div>
+      </div>
+      <figure class="project-video orbit-film orbit-web" id="film-web">
+        <video controls playsinline preload="none" width="1920" height="858" poster="../assets/spaceship-v61/breakdown-poster.webp" aria-label="full lighting breakdown, 22 seconds" src="../assets/spaceship-v61/breakdown-22s.mp4">
+          <a href="../assets/spaceship-v61/breakdown-22s.mp4">Open full lighting breakdown, 22 seconds (MP4)</a>
         </video>
-          <figcaption><span>10 stages · 22 s</span><a href="../assets/spaceship-v61/breakdown-22s.mp4" target="_blank" aria-label="Open 22-second breakdown MP4 in a new tab" rel="noopener noreferrer">Open MP4 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-      </section>
-      <section class="featured-film" aria-labelledby="reel-title">
-        <h2 id="reel-title">Showreel cut</h2>
-        <figure class="project-video orbit-film">
-          <video controls playsinline preload="none" width="1920" height="858" poster="../assets/spaceship-v61/reel-poster.webp" aria-label="Short lighting breakdown, 15 seconds">
-          <source src="../assets/spaceship-v61/reel-15s.mp4" type="video/mp4">
-          <a href="../assets/spaceship-v61/reel-15s.mp4">Open Short lighting breakdown, 15 seconds (MP4)</a>
+        <figcaption>
+          <span><strong>Full breakdown</strong> · 10 stages + final grade · 22 s</span>
+          <span><a href="../assets/spaceship-v61/breakdown-22s.mp4" target="_blank" rel="noopener noreferrer" aria-label="Open full lighting breakdown, 22 seconds MP4 in a new tab">Open MP4 <span aria-hidden="true">↗</span></a></span>
+        </figcaption>
+      </figure>
+      <figure class="project-video orbit-film orbit-reel" id="film-reel">
+        <video controls playsinline preload="none" width="1920" height="858" poster="../assets/spaceship-v61/reel-poster.webp" aria-label="short lighting breakdown, 15 seconds" src="../assets/spaceship-v61/reel-15s.mp4">
+          <a href="../assets/spaceship-v61/reel-15s.mp4">Open short lighting breakdown, 15 seconds (MP4)</a>
         </video>
-          <figcaption><span>6 stages · 15 s</span><a href="../assets/spaceship-v61/reel-15s.mp4" target="_blank" aria-label="Open 15-second showreel cut MP4 in a new tab" rel="noopener noreferrer">Open MP4 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-      </section>
-    </div>
+        <figcaption>
+          <span><strong>Showreel cut</strong> · 6 stages + final grade · 15 s</span>
+          <span><a href="../assets/spaceship-v61/reel-15s.mp4" target="_blank" rel="noopener noreferrer" aria-label="Open short lighting breakdown, 15 seconds MP4 in a new tab">Open MP4 <span aria-hidden="true">↗</span></a></span>
+        </figcaption>
+      </figure>
+    </section>
 
     <section class="wrap orbit-section" aria-labelledby="lookdev-title">
-      <h2 id="lookdev-title">Frame 634</h2>
-      <p class="orbit-intro">Both edits pause on the same reflection, 6 seconds and 21 frames into the final shot. The timecodes below follow the 22-second breakdown at 24 fps.</p>
+      <div class="orbit-head">
+        <h2 id="lookdev-title">Frame 634</h2>
+        <a class="orbit-link" href="#solar-pass" data-glass>Inspect the solar reflection <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="orbit-intro">I paused both edits at the brightest moment on the glass, 6 seconds and 21 frames into the shot. The timecodes here follow the 22-second edit at 24 fps.</p>
       <div class="orbit-stages">
         <div class="orbit-frames">
           <figure>
@@ -121,7 +135,7 @@
               <p>The bright strip on the cylinder tells me how round it is. I kept one display curve across these lighting steps so I could judge exactly what the reflections added.</p>
             </figcaption>
           </figure>
-          <figure>
+          <figure id="solar-pass">
             <a class="image-detail-link" href="../assets/spaceship-v61/passes/05_glass.png" target="_blank" rel="noopener noreferrer"><img src="../assets/spaceship-v61/passes/05_glass.png" width="1920" height="858" alt="Blue photovoltaic cells under the reflective cover glass" loading="lazy" decoding="async"></a>
             <figcaption>
               <h3>Solar Panel Detail</h3><span>00:09:04</span>
@@ -174,36 +188,150 @@
       </div>
     </section>
 
-    <section class="wrap orbit-section orbit-story" aria-labelledby="shot-design-title">
-      <h2 id="shot-design-title">Shot design</h2>
-      <div>
-        <h3>Keeping both rings in view</h3>
-        <p>From head-on, the two rings overlapped. I turned the station almost into profile and used the docking port as my tracking point. A slight drift in the camera lets the port travel to the right while the Moon slips behind it.</p>
-        <h3 id="lighting-title">Sunlight on the crater rims</h3>
-        <p>My first pass had a rim around the whole Moon. I took it out and used the same upper-right sun direction as on the station. Where daylight ends, a crater wall can still catch the sun while the floor falls into shadow.</p>
-        <h3 id="comp-title">The glint at frame 656</h3>
-        <p>A flash on the steel drew my eye away from the docking port. I compared frames 655–657 in RenderMan RIS and XPU, rebuilt the hull roughness map for XPU and isolated the two rings in Nuke. With their grades held steady, the changing angle drives the highlights.</p>
+    <section class="wrap orbit-section" id="shot-design-title" aria-labelledby="lighting-title">
+      <h2 id="lighting-title">Lighting setup</h2>
+      <div class="orbit-columns rig">
+        <figure>
+          <img src="../assets/spaceship-v61/evidence/light-plot.svg" width="660" height="400" loading="lazy" alt="Overhead lighting plan. The sun is behind the station to the right. Two rectangular lights face the station from the camera side.">
+          <figcaption>Light directions at frame 634 · Plan view, distances schematic</figcaption>
+        </figure>
+        <div class="orbit-copy">
+          <h3>One sun for both elements</h3>
+          <p>I turned the station almost into profile to separate the rings. I placed the sun high on the right, behind the station, and used the same direction to light the lunar terrain in Python. The thin line along the Moon comes from sunlight on the crater rims.</p>
+          <h3>Two cool fills</h3>
+          <p>A narrow source on camera right picked up the edges of the steel. A broader one on the left opened up the housing behind the spokes. I kept the two lights in separate RenderMan groups so I could check their reflections independently.</p>
+          <a class="capture" href="../assets/spaceship-v61/evidence/katana-gaffer.webp" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/spaceship-v61/evidence/katana-gaffer.webp" alt="Katana GafferThree showing Station_Rim, Station_Sun and Station_CenterFill" width="858" height="228" loading="lazy">
+            <span>Katana 9 · GafferThree <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
       </div>
+      <details class="orbit-data">
+        <summary>Light settings and RenderMan passes</summary>
+        <div class="settings">
+          <div><h3>Sun · PxrDistantLight</h3><p>1° angle · intensity 45,000 · exposure +0.24</p><code>smSunD · smSunS</code></div>
+          <div><h3>Rim · PxrRectLight</h3><p>36 × 62 scale · intensity 1 · exposure −0.48</p><code>smBounceD · smBounceS</code></div>
+          <div><h3>Centre fill · PxrRectLight</h3><p>87 × 74 scale · intensity 1 · exposure 0</p><code>smCoreD · smCoreS</code></div>
+        </div>
+        <p>Each pair separates diffuse and specular contributions. The small lights on the hull have their own emission pass, <code>smGlow</code>.</p>
+      </details>
+    </section>
+
+    <section class="wrap orbit-section" aria-labelledby="solar-title">
+      <h2 id="solar-title">Material response in motion</h2>
+      <p class="orbit-intro">The glass covers the most screen space at frame 573. Its average brightness peaks 61 frames later. I kept the diagonal bracing and the blue cells visible through the highlight.</p>
+      <div class="glass-triptych">
+        <figure><a href="../assets/spaceship-v61/final-15s.mp4#t=4.3333" data-frame="573" aria-label="View frame 573 in the final shot">
+          <img src="../assets/spaceship-v61/evidence/solar-573.webp" alt="Nearly face-on blue cells" width="248" height="160" loading="lazy">
+          <span class="triptych-caption"><span>F573</span> Largest visible area</span>
+        </a></figure>
+        <figure><a href="../assets/spaceship-v61/final-15s.mp4#t=6.8750" data-frame="634" aria-label="View frame 634 in the final shot">
+          <img src="../assets/spaceship-v61/evidence/solar-634.webp" alt="Glass catching a silver reflection" width="248" height="160" loading="lazy">
+          <span class="triptych-caption"><span>F634</span> Peak mean brightness</span>
+        </a></figure>
+        <figure><a href="../assets/spaceship-v61/final-15s.mp4#t=14.9583" data-frame="828" aria-label="View frame 828 in the final shot">
+          <img src="../assets/spaceship-v61/evidence/solar-828.webp" alt="Narrow view of the array as it rolls" width="248" height="160" loading="lazy">
+          <span class="triptych-caption"><span>F828</span> Nearly edge-on</span>
+        </a></figure>
+      </div>
+      <figure class="orbit-chart">
+        <div class="plot-heading"><h3>Solar glass across 360 frames</h3>
+          <div class="plot-key"><span>Visible area</span><span>Mean brightness</span></div>
+        </div>
+        <div class="plot">
+          <svg viewBox="0 0 1000 136" preserveAspectRatio="none" role="img" aria-label="The area curve peaks at frame 573. Mean glass brightness peaks at 634 while the visible area decreases.">
+            <path d="M0 8H1000M0 68H1000M0 128H1000" stroke="currentColor" opacity=".18"/>
+            <polyline data-series="area" points="0.00,28.28 2.79,28.12 5.57,27.88 8.36,27.39 11.14,27.18 13.93,27.05 16.71,26.57 19.50,26.25 22.28,25.85 25.07,25.75 27.86,25.45 30.64,25.09 33.43,24.83 36.21,24.66 39.00,24.26 41.78,23.96 44.57,23.67 47.35,23.53 50.14,23.08 52.92,22.93 55.71,22.76 58.50,22.31 61.28,22.07 64.07,21.86 66.85,21.60 69.64,21.40 72.42,21.17 75.21,20.87 77.99,20.53 80.78,20.30 83.57,20.05 86.35,19.81 89.14,19.58 91.92,19.28 94.71,19.08 97.49,18.94 100.28,18.62 103.06,18.41 105.85,18.18 108.64,17.95 111.42,17.77 114.21,17.41 116.99,17.42 119.78,17.02 122.56,16.82 125.35,16.62 128.13,16.37 130.92,16.17 133.70,15.90 136.49,15.81 139.28,15.62 142.06,15.42 144.85,15.15 147.63,14.86 150.42,14.72 153.20,14.42 155.99,14.33 158.77,14.19 161.56,13.93 164.35,13.86 167.13,13.71 169.92,13.40 172.70,13.17 175.49,12.95 178.27,12.85 181.06,12.73 183.84,12.56 186.63,12.33 189.42,12.12 192.20,12.06 194.99,11.77 197.77,11.65 200.56,11.51 203.34,11.28 206.13,11.32 208.91,11.02 211.70,10.89 214.48,10.84 217.27,10.62 220.06,10.38 222.84,10.28 225.63,10.21 228.41,10.04 231.20,9.87 233.98,9.60 236.77,9.63 239.55,9.54 242.34,9.42 245.13,9.20 247.91,9.10 250.70,9.21 253.48,8.91 256.27,8.76 259.05,8.56 261.84,8.49 264.62,8.48 267.41,8.42 270.19,8.29 272.98,8.17 275.77,8.21 278.55,8.31 281.34,8.31 284.12,8.19 286.91,8.09 289.69,8.00 292.48,8.17 295.26,8.29 298.05,8.17 300.84,8.08 303.62,8.26 306.41,8.68 309.19,8.72 311.98,8.54 314.76,8.31 317.55,8.48 320.33,8.88 323.12,8.97 325.91,8.73 328.69,8.43 331.48,8.61 334.26,9.15 337.05,9.27 339.83,9.27 342.62,8.91 345.40,9.01 348.19,9.56 350.97,9.84 353.76,9.64 356.55,9.21 359.33,9.24 362.12,9.92 364.90,10.67 367.69,10.96 370.47,10.86 373.26,10.86 376.04,11.10 378.83,11.40 381.62,11.38 384.40,11.14 387.19,11.17 389.97,11.83 392.76,12.86 395.54,13.37 398.33,13.47 401.11,13.21 403.90,13.15 406.69,13.19 409.47,13.35 412.26,13.67 415.04,14.09 417.83,14.66 420.61,15.13 423.40,15.70 426.18,16.03 428.97,15.87 431.75,15.63 434.54,15.57 437.33,15.94 440.11,16.55 442.90,16.96 445.68,17.48 448.47,17.84 451.25,17.95 454.04,18.13 456.82,18.28 459.61,18.55 462.40,18.87 465.18,19.10 467.97,19.39 470.75,19.88 473.54,20.36 476.32,20.57 479.11,20.77 481.89,21.04 484.68,21.35 487.47,21.80 490.25,22.25 493.04,22.61 495.82,22.80 498.61,23.11 501.39,23.39 504.18,23.73 506.96,24.06 509.75,24.29 512.53,24.63 515.32,25.19 518.11,25.67 520.89,26.02 523.68,26.36 526.46,26.38 529.25,26.58 532.03,26.91 534.82,27.40 537.60,27.80 540.39,28.20 543.18,28.62 545.96,29.09 548.75,29.46 551.53,29.85 554.32,30.10 557.10,30.29 559.89,30.51 562.67,30.91 565.46,31.43 568.25,32.04 571.03,32.36 573.82,32.69 576.60,32.93 579.39,33.34 582.17,33.74 584.96,34.13 587.74,34.59 590.53,34.93 593.31,35.10 596.10,35.45 598.89,35.77 601.67,36.05 604.46,36.34 607.24,36.64 610.03,36.83 612.81,37.18 615.60,37.39 618.38,37.57 621.17,37.81 623.96,37.94 626.74,38.10 629.53,38.51 632.31,38.82 635.10,39.03 637.88,39.33 640.67,39.61 643.45,39.87 646.24,40.07 649.03,40.39 651.81,40.77 654.60,40.98 657.38,41.27 660.17,41.52 662.95,41.74 665.74,41.98 668.52,42.37 671.31,42.70 674.09,43.05 676.88,43.40 679.67,43.65 682.45,43.85 685.24,44.01 688.02,44.26 690.81,44.57 693.59,44.97 696.38,45.40 699.16,45.79 701.95,46.04 704.74,46.20 707.52,46.38 710.31,46.60 713.09,46.93 715.88,47.33 718.66,47.64 721.45,48.03 724.23,48.32 727.02,48.53 729.81,48.75 732.59,48.98 735.38,49.31 738.16,49.59 740.95,49.99 743.73,50.29 746.52,50.58 749.30,50.86 752.09,51.17 754.87,51.47 757.66,51.81 760.45,52.08 763.23,52.31 766.02,52.64 768.80,53.25 771.59,53.55 774.37,53.61 777.16,53.79 779.94,54.38 782.73,54.75 785.52,54.79 788.30,55.14 791.09,55.65 793.87,56.03 796.66,56.10 799.44,56.27 802.23,56.78 805.01,57.21 807.80,57.37 810.58,57.64 813.37,57.96 816.16,58.32 818.94,58.52 821.73,59.00 824.51,59.43 827.30,59.81 830.08,60.16 832.87,60.52 835.65,60.73 838.44,60.99 841.23,61.38 844.01,61.59 846.80,61.95 849.58,62.45 852.37,62.87 855.15,62.94 857.94,63.20 860.72,63.80 863.51,64.13 866.30,64.19 869.08,64.52 871.87,65.20 874.65,65.57 877.44,65.73 880.22,66.03 883.01,66.36 885.79,66.69 888.58,67.07 891.36,67.37 894.15,67.53 896.94,67.82 899.72,68.45 902.51,68.81 905.29,68.61 908.08,68.90 910.86,69.79 913.65,70.12 916.43,69.87 919.22,70.20 922.01,71.32 924.79,71.69 927.58,71.41 930.36,71.88 933.15,72.83 935.93,73.12 938.72,73.11 941.50,73.68 944.29,74.36 947.08,74.71 949.86,75.05 952.65,75.40 955.43,75.79 958.22,76.18 961.00,76.78 963.79,77.23 966.57,77.58 969.36,78.05 972.14,78.58 974.93,78.77 977.72,79.06 980.50,79.67 983.29,80.18 986.07,80.55 988.86,81.07 991.64,81.59 994.43,81.79 997.21,81.95 1000.00,82.59" stroke="#9dcce4" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <polyline data-series="brightness" points="0.00,51.51 2.79,51.24 5.57,51.09 8.36,51.45 11.14,50.30 13.93,50.94 16.71,50.26 19.50,50.00 22.28,50.45 25.07,50.58 27.86,50.83 30.64,49.98 33.43,51.21 36.21,50.04 39.00,50.27 41.78,49.85 44.57,49.68 47.35,49.53 50.14,49.94 52.92,49.37 55.71,48.73 58.50,49.00 61.28,48.73 64.07,48.51 66.85,48.31 69.64,48.36 72.42,48.06 75.21,47.82 77.99,48.74 80.78,47.94 83.57,48.25 86.35,47.52 89.14,47.85 91.92,47.46 94.71,48.00 97.49,46.46 100.28,46.61 103.06,47.30 105.85,46.29 108.64,46.02 111.42,45.35 114.21,46.32 116.99,46.63 119.78,45.93 122.56,45.34 125.35,44.55 128.13,44.37 130.92,44.99 133.70,44.20 136.49,43.84 139.28,43.15 142.06,43.26 144.85,42.78 147.63,42.56 150.42,42.51 153.20,42.01 155.99,42.11 158.77,40.67 161.56,40.92 164.35,42.40 167.13,40.47 169.92,41.04 172.70,40.92 175.49,39.88 178.27,40.34 181.06,40.45 183.84,39.92 186.63,39.73 189.42,40.83 192.20,39.61 194.99,39.65 197.77,39.84 200.56,38.83 203.34,39.26 206.13,37.23 208.91,38.75 211.70,38.64 214.48,38.30 217.27,38.43 220.06,37.27 222.84,37.73 225.63,37.55 228.41,37.30 231.20,37.54 233.98,37.45 236.77,36.18 239.55,36.45 242.34,36.15 245.13,36.83 247.91,35.96 250.70,36.51 253.48,35.69 256.27,35.84 259.05,34.68 261.84,34.86 264.62,34.12 267.41,34.41 270.19,34.00 272.98,33.54 275.77,32.59 278.55,31.73 281.34,30.91 284.12,31.05 286.91,28.66 289.69,27.29 292.48,27.44 295.26,25.83 298.05,25.85 300.84,25.53 303.62,24.19 306.41,24.17 309.19,23.78 311.98,22.88 314.76,22.76 317.55,22.01 320.33,21.46 323.12,22.61 325.91,21.19 328.69,21.61 331.48,19.83 334.26,20.67 337.05,21.35 339.83,19.60 342.62,19.69 345.40,18.43 348.19,19.78 350.97,19.54 353.76,18.73 356.55,18.11 359.33,17.26 362.12,17.86 364.90,17.61 367.69,17.16 370.47,16.82 373.26,15.60 376.04,15.42 378.83,15.99 381.62,15.05 384.40,14.04 387.19,14.07 389.97,13.04 392.76,14.11 395.54,12.96 398.33,12.98 401.11,11.73 403.90,11.51 406.69,12.57 409.47,13.00 412.26,11.20 415.04,11.25 417.83,11.16 420.61,9.23 423.40,10.65 426.18,10.08 428.97,8.18 431.75,10.44 434.54,10.46 437.33,9.46 440.11,8.98 442.90,10.19 445.68,8.41 448.47,8.95 451.25,8.19 454.04,8.64 456.82,9.74 459.61,8.00 462.40,8.90 465.18,10.19 467.97,8.94 470.75,8.42 473.54,9.29 476.32,9.85 479.11,9.63 481.89,10.63 484.68,9.91 487.47,10.65 490.25,10.07 493.04,11.57 495.82,10.79 498.61,12.08 501.39,11.53 504.18,12.61 506.96,12.17 509.75,12.11 512.53,12.57 515.32,12.79 518.11,12.82 520.89,12.36 523.68,13.21 526.46,11.38 529.25,13.54 532.03,13.20 534.82,14.87 537.60,12.71 540.39,13.20 543.18,12.96 545.96,14.23 548.75,15.42 551.53,14.67 554.32,14.93 557.10,14.92 559.89,15.94 562.67,15.02 565.46,15.31 568.25,15.38 571.03,14.59 573.82,15.46 576.60,14.97 579.39,15.30 582.17,13.91 584.96,15.49 587.74,14.04 590.53,14.87 593.31,14.89 596.10,15.19 598.89,14.78 601.67,14.92 604.46,15.07 607.24,13.99 610.03,14.94 612.81,14.83 615.60,14.15 618.38,14.38 621.17,13.74 623.96,15.09 626.74,15.24 629.53,13.84 632.31,14.97 635.10,15.12 637.88,14.40 640.67,14.48 643.45,14.30 646.24,15.68 649.03,14.78 651.81,14.51 654.60,15.84 657.38,13.91 660.17,14.29 662.95,14.30 665.74,15.51 668.52,15.19 671.31,14.97 674.09,15.79 676.88,15.11 679.67,15.91 682.45,14.86 685.24,15.30 688.02,15.83 690.81,16.33 693.59,15.71 696.38,15.64 699.16,15.98 701.95,16.34 704.74,14.70 707.52,17.20 710.31,15.76 713.09,15.56 715.88,16.11 718.66,16.10 721.45,16.03 724.23,16.03 727.02,15.65 729.81,16.30 732.59,16.85 735.38,14.93 738.16,16.69 740.95,16.58 743.73,16.66 746.52,16.14 749.30,16.33 752.09,15.54 754.87,16.78 757.66,16.32 760.45,16.37 763.23,17.23 766.02,16.44 768.80,15.95 771.59,18.55 774.37,16.62 777.16,17.37 779.94,17.08 782.73,17.04 785.52,16.96 788.30,17.24 791.09,16.67 793.87,17.43 796.66,17.37 799.44,18.02 802.23,16.74 805.01,17.24 807.80,17.75 810.58,18.41 813.37,19.15 816.16,17.53 818.94,18.25 821.73,16.89 824.51,18.73 827.30,17.96 830.08,19.26 832.87,17.67 835.65,18.26 838.44,18.29 841.23,19.57 844.01,18.86 846.80,18.11 849.58,18.90 852.37,20.86 855.15,19.30 857.94,17.79 860.72,19.86 863.51,18.14 866.30,19.49 869.08,19.35 871.87,20.84 874.65,18.29 877.44,18.93 880.22,20.18 883.01,19.54 885.79,18.82 888.58,19.73 891.36,19.87 894.15,19.05 896.94,20.10 899.72,20.84 902.51,20.02 905.29,18.90 908.08,20.46 910.86,19.18 913.65,20.46 916.43,19.44 919.22,20.37 922.01,20.03 924.79,19.37 927.58,19.52 930.36,20.27 933.15,19.79 935.93,19.11 938.72,20.28 941.50,21.40 944.29,19.68 947.08,20.32 949.86,20.97 952.65,20.35 955.43,20.82 958.22,21.61 961.00,21.25 963.79,21.91 966.57,21.33 969.36,20.55 972.14,21.03 974.93,21.98 977.72,22.29 980.50,22.10 983.29,22.24 986.07,22.57 988.86,24.20 991.64,22.51 994.43,22.32 997.21,24.81 1000.00,23.07" stroke="#dfb77f" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="chart-cursor" hidden></span>
+          <input type="range" id="glass-time" aria-label="Inspect glass at frame" min="469" max="828" value="634" hidden>
+        </div>
+        <div class="plot-ticks"><span>469</span><span>828</span></div>
+        <output for="glass-time" hidden></output>
+        <figcaption>The crops show the lower array. I measured both arrays with Nuke mattes and scaled each curve to its own peak.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap orbit-section" aria-labelledby="comp-title">
+      <h2 id="comp-title">Matching RIS and XPU</h2>
+      <div class="orbit-columns match">
+        <div class="orbit-copy">
+          <h3>The glint at frame 656</h3>
+          <p>A flash on the steel drew my eye away from the docking port. I compared frames 655–657 in both renderers. The rings came out darker in XPU, so I used RIS as my reference.</p>
+          <p>I rebuilt the hull roughness texture for XPU. In Nuke I isolated the two rings with separate mattes and held their grades steady so the highlights would follow the station’s roll.</p>
+          <dl class="ring-stats" aria-label="Mean luma of both rings at frame 656, from zero to 255">
+            <div><dt>RIS reference</dt><dd>85.77</dd></div>
+            <div><dt>First XPU</dt><dd>83.00</dd></div>
+            <div><dt>Matched XPU</dt><dd>85.65</dd></div>
+          </dl>
+          <p class="orbit-note">Mean luma on both rings, measured on a common matte from 0 to 255. Fine reflections still differ locally.</p>
+        </div>
+        <figure class="comparison" data-compare="rings">
+          <div class="compare-images">
+            <img src="../assets/spaceship-v61/evidence/rings-ris.webp" width="432" height="300" alt="RIS reference" loading="lazy">
+            <img src="../assets/spaceship-v61/evidence/rings-xpu.webp" width="432" height="300" alt="First XPU" loading="lazy">
+            <img src="../assets/spaceship-v61/evidence/rings-match.webp" width="432" height="300" alt="Matched XPU" loading="lazy">
+          </div>
+          <figcaption>Frame 656 · RIS reference, first XPU render and matched XPU</figcaption>
+        </figure>
+      </div>
+      <details class="orbit-data">
+        <summary>Render timing · 3.33× speedup with XPU in the three-frame test</summary>
+        <p>For this test I kept the scene, materials, camera and sampling settings fixed. These are Katana render times on my workstation with an RTX 4080 Laptop GPU available to XPU. They exclude batch startup, compositing and encoding.</p>
+        <table>
+          <caption>Render time in seconds · Frames 655–657</caption>
+          <thead><tr><th scope="col">Engine</th><th scope="col">655</th><th scope="col">656</th><th scope="col">657</th><th scope="col">Total</th></tr></thead>
+          <tbody><tr><th scope="row">RIS</th><td>184.1</td><td>175.4</td><td>356.3</td><td>715.8</td></tr>
+            <tr><th scope="row">XPU</th><td>43.3</td><td>45.5</td><td>126.0</td><td>214.8</td></tr></tbody>
+        </table>
+        <p>Other work on the CPU affected frame 657 in particular. I used this sample to choose a renderer for the shot. Performance will vary across frames and machines.</p>
+      </details>
+    </section>
+
+    <section class="wrap orbit-section" aria-labelledby="nuke-title">
+      <h2 id="nuke-title">Compositing in Nuke</h2>
+      <div class="orbit-columns comp">
+        <div class="orbit-copy">
+          <p>I used Cryptomatte to separate the steel from the solar glass. That let me lift the steel without washing out the blue cells. I then merged the station over the lunar plate and added a small amount of bloom, veiling light and grain.</p>
+          <figure class="comparison" data-compare="grade">
+            <div class="compare-images">
+              <img src="../assets/spaceship-v61/evidence/ci-634.webp" width="882" height="434" alt="RenderMan Ci" loading="lazy">
+              <img src="../assets/spaceship-v61/evidence/grade-634.webp" width="882" height="434" alt="Nuke grade" loading="lazy">
+            </div>
+            <figcaption>Frame 634 · Original station render and Nuke grade</figcaption>
+          </figure>
+        </div>
+        <a class="capture" href="../assets/spaceship-v61/evidence/nuke-finishing.webp" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/spaceship-v61/evidence/nuke-finishing.webp" alt="Nuke finishing graph with station, Moon and veil inputs, optical effects and final output" width="960" height="1280" loading="lazy">
+          <span>Nuke 17.1 NC · Final composite <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <details class="orbit-data">
+        <summary>AOVs, masks and finishing nodes</summary>
+        <p>I kept the diffuse, specular and emission channels separate in linear EXRs. Before the final merge I used a light median filter on isolated specular samples, protected the emission and stored the two ring mattes separately.</p>
+        <p>The graph shows the finishing script, with node positions spaced for readability. <code>Framing_D</code> applies a fixed 75% scale. The camera move and roll come from the rendered frames. <code>Film_shoulder</code> softens the brightest values before the 16-bit sRGB output.</p>
+      </details>
     </section>
 
     <section class="wrap orbit-section orbit-story" aria-labelledby="delivery-title">
-      <div><h2 id="delivery-title">Workflow</h2><a href="../assets/spaceship-v61/project-notes.pdf" target="_blank" rel="noopener noreferrer">Project notes · PDF <span aria-hidden="true">↗</span></a></div>
+      <div><h2 id="delivery-title">Production workflow</h2><a href="../assets/spaceship-v61/project-notes.pdf" target="_blank" rel="noopener noreferrer">Project notes · PDF <span aria-hidden="true">↗</span></a></div>
       <dl>
         <dt>Blender 5 · OpenUSD · Python</dt>
-        <dd>I checked the model and UVs in Blender, then animated the approach, axial roll and camera follow in USD.</dd>
+        <dd>I checked the model and UVs in Blender, then animated the orbital approach, roll and camera in USD. Tracking the docking port left a little drift in the frame.</dd>
         <dt>Katana 9 · RenderMan 27.3 XPU</dt>
-        <dd>I built the shaders and lit the station with a distant sun and two cool fills. I rendered 360 linear EXRs with lighting passes and object Cryptomattes.</dd>
+        <dd>I built the material networks, set up the lighting and rendered 360 frames with the path tracer at 32–144 samples per pixel and a pixel variance of 0.017.</dd>
         <dt>NumPy · OpenCV</dt>
-        <dd>I calculated surface normals and cast shadows from lunar height data and generated a star field in Python.</dd>
-        <dt>Nuke 17.1 NC · FFmpeg</dt>
-        <dd>I graded the glass and steel separately, composited the lunar and star plates and checked the H.264 exports at 24 fps.</dd>
+        <dd>I used lunar height data to calculate surface normals and cast shadows, then combined a star field I generated in Python with a nebula map.</dd>
+        <dt>Nuke · FFmpeg</dt>
+        <dd>I composited the station and background plates and checked the timing and frame order of all three H.264 exports at 24 fps.</dd>
       </dl>
     </section>
 
     <section class="wrap orbit-section orbit-story" aria-labelledby="credits-title">
       <h2 id="credits-title">Credits</h2>
       <div>
-        <p><strong>Joshua Medina</strong> · Camera, animation, look development, lighting and compositing. I used AI assistance for scripting, automated tests and shot review.</p>
+        <p><strong>Joshua Medina</strong> · Camera, animation, look development, lighting, compositing and pipeline tools. I used AI assistance for scripting, automated tests and shot review.</p>
         <p><strong>Station</strong> · <a href="https://www.cgtrader.com/3d-models/space/spaceship/massive-detailed-separated-spaceship">Model and original textures by Tom Rigg</a>.</p>
         <p><strong>Moon and space</strong> · <a href="https://www.cgtrader.com/free-3d-models/space/planet/8k-photo-realistic-moon">8K Realistic Moon by JalolSatimov</a>, <a href="https://science.nasa.gov/svs/cgi-moon-kit/">NASA CGI Moon Kit (LROC and LOLA)</a> and <a href="https://www.spacespheremaps.com/hazy-nebulae-spheremaps/">HDR Hazy Nebulae by TonyS</a>.</p>
         <p><strong>Surface maps</strong> · <a href="https://www.cgbookcase.com/textures/brushed-iron-02">cgbookcase</a>, <a href="https://ambientcg.com/view?id=SolarPanel002">ambientCG</a> and <a href="https://polyhaven.com/a/blue_metal_plate">Rob Tuytel / Poly Haven</a>.</p>
@@ -213,7 +341,7 @@
     <a class="next-project wrap" href="r2d2-lighting.html"><div><small>NEXT PROJECT</small><h2>R2-D2 Desert Look Development</h2></div><span aria-hidden="true">↗</span></a>
 
     <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
+      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting and compositing for film and VFX.</p><p><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer">Lighting TD CV · PDF <span aria-hidden="true">↗</span></a></p></div>
       <div class="project-contact-actions">
         <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
         <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
@@ -224,7 +352,7 @@
   <footer class="site-footer wrap">
     <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
   <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>

@@ -37,7 +37,7 @@
 .orbit-player button:is(:hover, :focus-visible)::before { background: var(--text-primary); }
 .orbit-player button:is(:hover, :focus-visible)::after { border-left-color: var(--bg-canvas); }
 @media (min-width: 761px) {
-  .project-lead-media .orbit-player button::before { width: 64px; height: 64px; }
+  .orbit-final .orbit-player button::before { width: 64px; height: 64px; }
 }
 .orbit-film figcaption, .orbit-film figcaption > span {
   display: flex;
@@ -167,4 +167,204 @@
   .orbit-stages:has(.orbit-picker) { display: block; }
   .orbit-frames figure[hidden] { display: block; }
   .orbit-frames figure { break-inside: avoid; }
+}
+
+/* Station / Moon. Keep the frame and its transport clear of the fixed masthead. */
+.project-main [hidden] { display:none !important; }
+.project-intro .back-link { margin-bottom:4px; }
+.project-intro { padding-top:6px; padding-bottom:clamp(16px,1.8vw,28px); }
+.project-title-row { grid-template-columns: 1fr 1fr; gap:4vw; }
+.project-heading h1 { font-size:clamp(2.3rem,4.15vw,4.4rem); }
+.project-intro-copy { max-width:62ch; }
+.project-contribution { margin-top:8px; }
+.project-intro .project-lede { max-width:56ch; }
+.orbit-film { margin:0; }
+.orbit-lead .orbit-final { margin:0 auto 16px; }
+@media(min-width:900px) {
+  .orbit-final { max-width:clamp(740px,calc((100svh - 310px) * 2.2377),100%); }
+  .orbit-breakdown .orbit-film { max-width:clamp(740px,calc((100svh - 230px) * 2.2377),100%); margin-inline:auto; }
+}
+.orbit-film figcaption { margin-top:3px; min-height:44px; }
+.orbit-film figcaption > span { gap:4px 22px; }
+.orbit-final figcaption strong { margin-right:2px; }
+.orbit-player button { width:100%; height:100%; }
+.orbit-player button:focus-visible { outline-offset:-4px; }
+.orbit-error { padding:10px 0; font-size:1rem; color:var(--text-primary); }
+.orbit-error a, .orbit-error button { color:var(--accent-gold); margin-left:16px; }
+.orbit-error button { font:inherit; padding:10px; border:1px solid var(--line-strong); cursor:pointer; background:initial; }
+.orbit-error a { text-decoration:underline; }
+.case-nav { margin-bottom:0; column-gap:clamp(18px,2.8vw,54px); }
+.orbit-section { padding-block:clamp(36px,4.4vw,76px); }
+.orbit-section p, .orbit-section dd { max-width:65ch; text-wrap:pretty; }
+.orbit-section h2 { text-wrap:balance; }
+.orbit-section h3 { margin:0; color:var(--text-primary); }
+.orbit-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px; }
+.orbit-link, .project-contact a[href$=".pdf"] {
+  color:var(--accent-gold); display:inline-flex; align-items:center; gap:10px;
+  min-height:44px; font-size:.97rem; text-underline-offset:5px;
+}
+.orbit-link:hover,.project-contact a[href$=".pdf"]:hover { text-decoration:underline; }
+.orbit-section figure { margin:0; }
+.orbit-breakdown { border-top:0; padding-top:clamp(28px,3.2vw,56px); }
+.orbit-breakdown .orbit-head { margin-bottom:24px; }
+.orbit-breakdown .orbit-film { margin-inline:auto; }
+.orbit-breakdown .orbit-reel { margin-top:0; }
+.orbit-breakdown .orbit-web:not([hidden]) + .orbit-reel:not([hidden]) { margin-top:32px; }
+.cut-options,.compare-options { display:flex; align-items:center; flex-wrap:wrap; column-gap:22px; }
+.cut-options button,.compare-options button {
+  appearance:none; border:0; border-bottom:2px solid transparent; padding:4px 0;
+  min-height:44px; font:400 .95rem/1.35 var(--font-body); background:none; cursor:pointer;
+  color:var(--text-secondary);
+}
+.cut-options button:hover,.compare-options button:hover { color:var(--text-primary); }
+.cut-options button[aria-pressed="true"], .compare-options button[aria-pressed="true"] { color:var(--accent-gold); border-color:currentColor; }
+.orbit-film .pass-clock { color:var(--text-primary); font-size:1rem; line-height:1.55; }
+.orbit-film figcaption > .pass-clock { display:block; }
+.orbit-stages { grid-template-columns:minmax(0,1fr); }
+.orbit-frames img { aspect-ratio:1920/858; }
+.orbit-frames figure figcaption { max-width:none; }
+.orbit-picker button { padding-inline:14px; }
+.orbit-picker button:nth-child(8) { margin-top:12px; border-top:1px solid var(--line-strong); }
+.orbit-picker button:nth-child(10) { margin-top:12px; border-top:1px solid var(--line-strong); }
+.orbit-frames figure [href]:focus-visible { outline:2px solid var(--line-focus); }
+.orbit-section img { display:block; max-width:100%; height:auto; }
+.orbit-columns { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:clamp(30px,5.5vw,90px); margin-top:30px; }
+.orbit-columns > * { min-width:0; }
+.orbit-copy h3+p { margin-top:8px; }
+.orbit-copy p+h3 { margin-top:24px; }
+.orbit-copy p+p { margin-top:16px; }
+.orbit-columns figcaption,.orbit-chart figcaption,.capture > span,.orbit-section p.orbit-note {
+  display:block; margin-top:12px; color:var(--text-secondary);
+  font:400 .9rem/1.55 var(--font-body); text-wrap:pretty;
+}
+.orbit-columns img,.glass-triptych img { width:100%; }
+.capture { display:block; text-decoration:none; }
+.capture > span { color:var(--accent-gold); }
+.capture:hover > span { text-decoration:underline; text-underline-offset:5px; }
+.capture > span span { margin-left:6px; }
+.rig .capture { margin-top:24px; }
+.rig .capture img,.comp .capture img { border:1px solid var(--line-subtle); }
+.orbit-data { margin-top:32px; border-block:1px solid var(--line-subtle); }
+.orbit-data summary {
+  display:flex; justify-content:space-between; align-items:center; gap:20px;
+  color:var(--text-primary); min-height:60px; padding-block:12px; cursor:pointer;
+  font-size:1rem; line-height:1.5; list-style:none;
+}
+.orbit-data summary::-webkit-details-marker { display:none; }
+.orbit-data summary::after { content:'+'; color:var(--accent-gold); font-size:1.4rem; line-height:1; }
+.orbit-data[open] summary::after { content:'−'; }
+.orbit-data summary:is(:hover,:focus-visible) { color:var(--accent-gold); }
+.orbit-data[open] { padding-bottom:22px; }
+.orbit-data p { margin-top:10px; max-width:78ch; font-size:.95rem; }
+.orbit-data code,.ring-stats dd,.plot-ticks,.orbit-chart output { font:400 .95rem/1.5 var(--font-telemetry); color:var(--text-primary); }
+.orbit-data code { color:var(--accent-gold); }
+.settings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-block:16px 24px; }
+.settings h3 { font-size:1.05rem; }
+.settings p { margin-block:6px; }
+.glass-triptych { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.8vw,32px); margin-block:30px; }
+.glass-triptych a { display:block; }
+.glass-triptych a:hover .triptych-caption { color:var(--text-primary); }
+.triptych-caption { display:flex; flex-wrap:wrap; gap:3px 14px; align-items:baseline; padding-top:12px; color:var(--text-secondary); font-size:.95rem; line-height:1.4; }
+.triptych-caption span { color:var(--accent-gold); font:500 1rem/1.4 var(--font-telemetry); }
+.orbit-chart { border-top:1px solid var(--line-subtle); padding-top:24px; }
+.plot-heading,.plot-key,.plot-ticks { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:12px 22px; }
+.plot-key { color:var(--text-secondary); font-size:.9rem; }
+.plot-key span { display:flex; gap:8px; align-items:center; }
+.plot-key span::before { content:''; width:22px; height:2px; background:#9dcce4; }
+.plot-key span+span::before { background:var(--accent-gold); }
+.plot { position:relative; margin:22px 0 4px; color:var(--text-muted); }
+.plot svg { display:block; width:100%; height:clamp(124px,12vw,205px); overflow:visible; }
+.plot-ticks { color:var(--text-muted); font-size:.85rem; }
+.orbit-chart output { text-align:center; display:block; margin-top:-21px; }
+.chart-cursor { position:absolute; top:0; bottom:0; width:1px; background:var(--text-primary); }
+.chart-cursor::before { content:''; position:absolute; left:0; top:0; transform:translateX(-50%); width:9px; height:5px; background:var(--text-primary); }
+.orbit-chart figcaption { text-align:center; }
+.match { grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); }
+.ring-stats { display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px 18px; margin:28px 0 10px; border-top:1px solid var(--line-subtle); padding-top:20px; }
+.ring-stats dt { font-size:.92rem; color:var(--text-secondary); }
+.ring-stats dd { margin:4px 0; font:400 clamp(1.35rem,2.4vw,2.25rem)/1.25 var(--font-telemetry); color:var(--text-primary); }
+.ring-stats div:last-child dd { color:var(--accent-gold); }
+.compare-images { display:grid; gap:12px; background:#06080a; }
+.compare-images.is-interactive { position:relative; display:grid; gap:0; isolation:isolate; }
+.is-interactive img { grid-area:1/1; }
+.is-interactive .wipe-front { clip-path:inset(0 calc(100% - var(--split)) 0 0); z-index:1; }
+.split-line { position:absolute; top:0; bottom:0; left:var(--split); width:1px; z-index:2; background:rgba(255,255,255,.85); }
+.split-line::after {
+  content:'↔'; display:grid; place-content:center;
+  width:34px; height:34px; position:absolute; top:50%; left:0;
+  transform:translate(-50%,-50%); color:var(--text-primary);
+  background:#151411e6; border:1px solid var(--line-strong); border-radius:50%;
+}
+.is-interactive input,.plot input {
+  position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; z-index:3;
+  cursor:ew-resize; opacity:0; touch-action:pan-y;
+}
+.is-interactive:has(:focus-visible),.plot:has(:focus-visible) { outline:2px solid var(--line-focus); outline-offset:3px; }
+.compare-options { gap:0 clamp(14px,1.6vw,26px); border-bottom:1px solid var(--line-subtle); margin-top:8px; }
+.comparison figcaption { min-height:2.9em; }
+.orbit-data table { width:min(100%,680px); margin-top:20px; border-collapse:collapse; font:1rem/1.55 var(--font-telemetry); font-variant-numeric:tabular-nums; }
+.orbit-data caption { font:500 1rem/1.4 var(--font-body); text-align:left; margin-bottom:12px; }
+.orbit-data th,.orbit-data td { padding:9px 3px; text-align:right; border-bottom:1px solid var(--line-subtle); }
+.orbit-data th:first-child { text-align:left; }
+.comp { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); }
+.comp .comparison { margin-top:24px; }
+.comp .capture { max-width:480px; justify-self:center; }
+.orbit-story h2 { max-width:12ch; }
+.orbit-story > div > a { font-size:1rem; }
+.project-contact > div > p:has(a) { margin-top:6px; }
+@media(max-width:1100px){
+  .orbit-stages:has(.orbit-picker) { column-gap:24px; }
+  .orbit-columns { gap:26px; }
+  .project-title-row { gap:3vw; }
+  .compare-options button { font-size:.89rem; }
+}
+@media(max-width:900px){
+  .orbit-columns,.match,.comp { grid-template-columns:1fr; }
+  .rig > figure,.comp .capture { width:100%; max-width:580px; justify-self:center; }
+  .case-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:0 12px; }
+  .case-nav a { justify-content:center; }
+  .orbit-story { grid-template-columns:minmax(175px,1fr) minmax(0,2fr); }
+}
+@media(max-width:760px){
+  .project-title-row,.orbit-story { grid-template-columns:1fr; }
+  .project-intro { padding:10px 0 20px; }
+  .project-heading h1 { font-size:clamp(2.25rem,8vw,3rem); }
+  .orbit-film figcaption { margin-top:8px; }
+  .orbit-head { flex-direction:column; align-items:flex-start; gap:5px; }
+  .orbit-breakdown .orbit-head { margin-bottom:16px; }
+  .orbit-columns { margin-top:20px; }
+  .cut-options button,.compare-options button { padding-inline:0; }
+  .orbit-section .orbit-intro { margin-top:8px; }
+  .orbit-section .orbit-note,.orbit-section figcaption { font-size:.9rem; }
+  .orbit-story h2 { max-width:none; }
+  .settings { grid-template-columns:1fr; }
+  .triptych-caption { display:block; font-size:.87rem; }
+  .triptych-caption span { display:block; font-size:.94rem; margin-bottom:5px; }
+  .plot-key { margin-top:3px; }
+  .orbit-chart output { margin-top:8px; font-size:.86rem; }
+  .orbit-chart figcaption,.orbit-chart output { text-align:left; }
+  .ring-stats { gap:6px; }
+  .ring-stats dt { font-size:.84rem; }
+  .ring-stats dd { font-size:1.37rem; }
+  .orbit-data table { font-size:.9rem; }
+}
+@media(max-width:500px){
+  .case-nav { grid-template-columns:repeat(4,auto); justify-content:space-between; gap:0 8px; padding-block:4px; }
+  .case-nav a { justify-content:flex-start; }
+  .compare-options { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  .comp .compare-options { display:flex; gap:0 18px; }
+  .orbit-data td,.orbit-data th { padding-inline:1px; }
+}
+@media(max-width:370px){
+  .case-nav { grid-template-columns:repeat(2,1fr); gap:0 20px; }
+  .orbit-film figcaption > span { gap:4px 16px; }
+  .comp .compare-options { gap:12px; }
+  .ring-stats dt { font-size:.78rem; }
+  .ring-stats dd { font-size:1.18rem; }
+  .orbit-data table { font-size:.8rem; }
+  .plot-key { gap:8px; font-size:.81rem; }
+}
+@media print {
+  .orbit-data,.orbit-section { break-inside:avoid; }
+  .cut-options,.orbit-chart input,.chart-cursor,.compare-options { display:none; }
 }
