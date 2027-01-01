@@ -4,7 +4,7 @@ El material de Spaceship, R2-D2, FarmFlow, AOVGuard, The Golden Triforce, Norweg
 
 ## Entrega web del diseño editorial
 
-- El reel principal de Lighting TD es el archivo local de 63 segundos. El montaje anterior continúa enlazado en Vimeo. Cinematography conserva su propio vídeo de Vimeo y los catorce fotogramas extraídos del original.
+- El showreel de diciembre de 2026 procede de Showreel_December_2026.mp4. La copia H.264 de 1920 × 1080 conserva los 6368 fotogramas a 30000/1001 fps y la pista AAC original. El póster muestra a Vi en 01:03.45. El montaje también está en Vimeo 1259070680. Cinematography conserva su propio vídeo y sus catorce fotogramas.
 - Las imágenes de las galerías enlazan a los originales. Las variantes WebP de `thumbs/` y los pósteres progresivos reducen el peso antes de abrir un estudio. Broken Horizons y Going Merry tienen vídeo alternativo a 720p para pantallas pequeñas.
 - La portada usa el compuesto v23 de Venator y las imágenes vigentes de Station / Moon, R2-D2, Vi y Zelda. Los pases 01, 03 y 04 de Zelda corresponden al fotograma 72 de la v09 y se sirven desde los WebP de esa entrega.
 

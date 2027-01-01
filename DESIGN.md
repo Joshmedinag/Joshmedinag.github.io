@@ -24,7 +24,7 @@ Neutral surfaces do not alter the render. No CSS brightness/saturation/contrast,
 
 - Shots / Unreal / Technical art / Showreel / About / CV / Contact. Unreal links directly to Broken Horizons. Contact stays on the current page. Static links work without JavaScript.
 - Venator opens the five-shot gallery. Its caption links the entire panel to the case. On wide screens the final Zelda frame sits alongside its clay pass to keep the hands and blade in view.
-- Play showreel starts the 63-second Lighting TD film in a native player. Four timecodes seek directly to the shots. The arrow beside each opens its project. The player has a local poster, theater view, retry and a direct link to the MP4. The earlier Vimeo reel remains available as an archive link.
+- Play showreel starts the December 2026 film in the native player. Twelve timecodes jump to the shots. Arrows open related projects. The player shows the current shot credit and offers theater view, retry, Vimeo and a direct MP4 link.
 - Five lighting and compositing projects lead into four technical projects. More work uses a native disclosure for the other six studies.
 - Featured visual studies use a varied grid and one line of contribution. Technical studies pair a real screenshot with the problem solved and relevant tools. Case study imagery keeps its proportions; cover panels may use deliberate framing while the original remains accessible.
 - Case studies put a short contribution and the finished image before toolkit, production context and section navigation. Cinematography preserves its reel-first entrance. Technical case studies lead with real visual evidence, a plain production problem and visible authorship; detailed implementation and workflows use native disclosures.

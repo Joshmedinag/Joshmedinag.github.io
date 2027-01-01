@@ -52,10 +52,10 @@ const prepare = async context => {
       assert.match(await page.locator('#about').innerText(), /pipeline TD/i);
       assert.match(await page.locator('#education').innerText(), /Completed/);
       assert.match(await page.locator('.hero-availability').innerText(), /United Kingdom .*Available for on-site or remote work/);
-      assert.match(await page.locator('[data-start-reel]').innerText(), /1:03/);
+      assert.match(await page.locator('[data-start-reel]').innerText(), /3:32/);
       assert.match(await page.locator('a.hero-cv').getAttribute('href'), /Lighting_TD_CV\.pdf$/);
       assert.equal(await page.locator('a[download][href$="Lighting_TD_CV.pdf"]').count(), 1);
-      assert(await page.locator('a[href$="Lighting_Artist_CV_2026.pdf"]').count() > 0);
+      assert(await page.locator('a[href*="Lighting_Artist_CV_2026.pdf"]').count() > 0);
       assert.equal(await page.locator('.hero a[href="projects/lighting.html"]').count(), 1);
       assert.equal(await page.locator('.hero a[href="#pipeline-lab"]').count(), 1);
     });
@@ -355,24 +355,24 @@ const prepare = async context => {
       const button = page.locator('.menu-toggle'); await button.focus(); await page.keyboard.press('Enter'); assert.equal(await button.getAttribute('aria-expanded'), 'true');
       await page.keyboard.press('Escape'); assert.equal(await button.getAttribute('aria-expanded'), 'false'); assert.equal(await button.evaluate(e => e === document.activeElement), true);
     });
-    await check('Unavailable lighting reel offers retry, the case study and a direct MP4 link', async () => {
+    await check('Unavailable lighting reel offers retry, Vimeo and a direct MP4 link', async () => {
       await page.setViewportSize({width: 390, height: 844});
       await page.goto(base.href + '#showreel');
       await page.locator('[data-reel-play]').click();
       await page.locator('.reel-alert').waitFor({ state:'visible' });
-      assert.equal(await page.locator('.reel-alert a').getAttribute('href'),'projects/spaceship.html');
+      assert.equal(await page.locator('.reel-alert a').getAttribute('href'),'https://vimeo.com/1259070680');
       assert(await page.locator('.reel-alert button').isVisible());
-      assert.match(await page.locator('a[data-reel-link]').getAttribute('href'), /lighting-td-reel\.mp4$/);
+      assert.match(await page.locator('a[data-reel-link]').getAttribute('href'), /lighting-td-reel\.mp4\?v=dec26$/);
       await screenshot(page,'lighting-reel-fallback-390.png');
     });
     await check('Lighting reel opens locally, chapter links seek and use the current project edit', async () => {
       const ctx = await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
       await prepare(ctx);
       try {
-        await ctx.route(new URL('assets/video/lighting-td-reel.mp4', base).href, route => route.continue());
+        await ctx.route(new URL('assets/video/lighting-td-reel.mp4?v=dec26', base).href, route => route.continue());
         const p=await ctx.newPage();
         let requests = 0;
-        p.on('request', req => { if (req.url().endsWith('/lighting-td-reel.mp4')) requests++; });
+        p.on('request', req => { if (new URL(req.url()).pathname.endsWith('/lighting-td-reel.mp4')) requests++; });
         await p.goto(base.href);
         const hero = p.locator('[data-start-reel]');
         const box = await hero.boundingBox();
@@ -381,18 +381,31 @@ const prepare = async context => {
         assert.match(await p.locator('a.hero-cv').getAttribute('href'),/Lighting_TD_CV\.pdf/);
         assert.equal(await p.locator('#reel-stage iframe').count(),0);
         assert.deepEqual(await p.locator('.chapter-study').evaluateAll(links => links.map(a => a.getAttribute('href'))),
-          ['projects/spaceship.html', 'projects/venator.html', 'projects/r2d2-lighting.html', 'projects/vi.html']);
+          ['projects/spaceship.html', 'projects/venator.html', 'projects/vi.html', 'projects/zelda.html',
+           'projects/r2d2-lighting.html', 'projects/snow-environment.html', 'projects/norwegian-lakeside.html']);
+        const times = [0, 18.452, 58.292, 77.378, 93.06, 108.042, 120.02, 128.796, 137.905, 156.49, 178.312, 198.95];
+        assert.deepEqual(await p.locator('.chapter-seek').evaluateAll(links => links.map(a => Number(a.dataset.seconds))),times);
+        for (const selector of ['.reel-links a:first-child','[data-profile="vimeo"]']) {
+          assert.equal(await p.locator(selector).getAttribute('href'),'https://vimeo.com/1259070680');
+        }
         await hero.click();
         await p.waitForURL('**#showreel');
         await p.waitForFunction(()=>document.querySelector('#reel-stage video').currentTime>0);
-        assert.equal(await p.locator('#reel-stage video').evaluate(v=>v.duration),63);
-        for(const t of [18,42,54,0]){
+        const video = p.locator('#reel-stage video');
+        assert(Math.abs(await video.evaluate(v => v.duration) - 212.479) < 0.01);
+        assert.equal(await video.evaluate(v => v.muted), false);
+        await p.waitForFunction(() => document.querySelector('#reel-stage track').readyState === 2);
+        assert.deepEqual(await video.evaluate(v => Array.from(v.textTracks[0].cues, cue => cue.startTime)),times);
+        for(const t of [...times.slice(1),0]){
           await p.locator('[data-seconds="'+t+'"]').click();
           await p.waitForFunction(t=>{
             const v=document.querySelector('#reel-stage video');
             return !v.seeking && v.currentTime>=t && v.currentTime<t+4 &&
               document.querySelector('.chapter-seek[aria-current]')?.dataset.seconds===String(t);
           },t);
+          const current = p.locator('.chapter-seek[aria-current]');
+          assert.equal(await p.locator('.reel-credit strong').innerText(),await current.locator('.chapter-name').innerText());
+          assert.equal(await p.locator('.reel-credit span').innerText(),await current.getAttribute('data-credit'));
         }
         await p.keyboard.press('Space');
         await p.waitForFunction(()=>document.querySelector('#reel-stage video').paused);
@@ -477,7 +490,7 @@ const prepare = async context => {
       assert(await p.locator('a[href^="mailto:"]:visible').count()); assert.equal(await p.locator('[data-theater-toggle]').isVisible(), false);
       assert.equal(await p.locator('[data-copy-email]').isVisible(), false); assert(await p.locator('a[data-reel-link]:visible').count());
       assert(await p.locator('#reel-stage video[controls]').isVisible());
-      assert.equal(await p.locator('.chapter-seek[href*="#t="]').count(), 4);
+      assert.equal(await p.locator('.chapter-seek[href*="#t="]').count(), 12);
       await screenshot(p, 'after-nojs-390.png'); await nojs.close();
     });
     await context.close();

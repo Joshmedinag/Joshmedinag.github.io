@@ -26,7 +26,7 @@ Lighting & Compositing includes Venator, Spaceship, R2-D2, Vi and Zelda. Technic
 - Original renders and files preserved; no CSS filters, colour tints or invented evidence.
 - Essential navigation, contact, media fallback and project links available without JS.
 - The Cinematography Vimeo reel starts from a real local poster and loads after interaction; direct external link always available.
-- Keep the Lighting TD CV aligned with the native 63-second reel and provide actions to open or download it. Each case has a local contact section with LinkedIn.
+- Keep the Lighting TD CV aligned with the December 2026 reel and provide actions to open or download it. Each case has a local contact section with LinkedIn.
 - Review changes locally before publication. Commits, pushes and deployment require express permission; Joshua authorised publishing Zelda, the portfolio presentation improvements and the bilingual AOVGuard update on 23 October 2026 and reiterated publication on 26 October 2026. Asset Publisher & Loader also has express publication approval.
 
 ## Acceptance

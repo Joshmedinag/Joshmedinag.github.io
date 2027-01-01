@@ -107,6 +107,7 @@
   const alert = reelSection.querySelector('.reel-alert');
   const toggle = reelSection.querySelector('[data-theater-toggle]');
   const chapters = Array.from(reelSection.querySelectorAll('.chapter-seek'));
+  const credit = reelSection.querySelector('.reel-credit');
   toggle.hidden = poster.hidden = false;
   video.controls = false;
   function theater(active) {
@@ -123,6 +124,7 @@
   function failed() {
     video.controls = false;
     poster.hidden = true;
+    credit.hidden = true;
     alert.hidden = false;
     theater(false);
     reelSection.classList.remove('is-playing');
@@ -137,11 +139,18 @@
     });
   }
   function updateChapter() {
-    const current = chapters.filter(c=>Number(c.dataset.seconds) <= video.currentTime).pop();
+    const current = video.ended || video.error ? null :
+      chapters.findLast(c => Number(c.dataset.seconds) <= video.currentTime);
+    if (current?.hasAttribute('aria-current') && !credit.hidden) return;
     chapters.forEach(c=>{
       if (c === current) c.setAttribute('aria-current','time');
       else c.removeAttribute('aria-current');
     });
+    credit.hidden = !current;
+    if (current) {
+      credit.querySelector('strong').textContent = current.querySelector('.chapter-name').textContent;
+      credit.querySelector('span').textContent = current.dataset.credit;
+    }
   }
   document.querySelector('[data-start-reel]')?.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
@@ -170,7 +179,7 @@
   video.addEventListener('pause',()=>reelSection.classList.remove('is-playing'));
   video.addEventListener('ended',()=>{
     theater(false);
-    chapters.forEach(c=>c.removeAttribute('aria-current'));
+    updateChapter();
   });
   video.addEventListener('timeupdate',updateChapter);
   chapters.forEach(c=>c.addEventListener('click',e=>{
