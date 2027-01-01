@@ -1,0 +1,18 @@
+R2-D2 IN THE CANYON
+Joshua Medina · Personal, noncommercial portfolio study
+
+MY CONTRIBUTION
+I integrated the supplied character and terrain, developed the surface materials and procedural weathering, lit and rendered the shot, and completed the composite. I used Python for scene preparation, pass assembly and image checks, with assistance from OpenAI Codex on scripting, review and breakdown assembly.
+
+SOURCE MATERIAL
+R2-D2 character model · Supplied FBX asset. Character design and modelling are external to my contribution.
+Terrain · Supplied desert environment assets. My work covers their integration, shading and lighting.
+Surface resources · Poly Haven (Cliff Side, Gravelly Sand and Sandy Gravel 02 in the project library), plus supplied metal and wear textures.
+https://polyhaven.com/
+
+The supplied files do not establish individual authorship for every third-party asset. Original rights and licence terms apply. R2-D2 and Star Wars are properties of Lucasfilm Ltd. This is an independent personal study.
+
+PRODUCTION
+Foundry Katana 9.0v3 · Pixar RenderMan 27.3 · Open Shading Language
+Foundry Nuke 17.1v1 Non-commercial · Python · OpenEXR · FFmpeg
+Original finish · v060 · 96 frames at 24 fps · 1920 × 816 · Rec. 709 video · Silent

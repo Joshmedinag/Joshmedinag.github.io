@@ -1,204 +1,157 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
-  <meta name="author" content="Joshua Medina">
-  <meta name="description" content="R2-D2 Desert Look Development and Lighting by Joshua Medina — a Lighting TD case study using Maya, Katana, RenderMan, OSL, Nuke and Python.">
-  <title>R2-D2 Desert Look Development &amp; Lighting — Joshua Medina</title>
-  <link rel="canonical" href="https://joshmedinag.github.io/projects/r2d2-lighting.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="R2-D2 Desert Look Development &amp; Lighting — Joshua Medina">
-  <meta property="og:description" content="A complete Lighting TD case study: Katana scene assembly, procedural weathering, RenderMan AOVs, Nuke finishing and Python automation.">
-  <meta property="og:url" content="https://joshmedinag.github.io/projects/r2d2-lighting.html">
-  <meta property="og:image" content="https://joshmedinag.github.io/images/r2d2-main.jpg?v=20260914-colour">
-  <meta property="og:image:alt" content="R2-D2 integrated into a sunlit desert canyon by Joshua Medina">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=20261017-editorial">
-  <link rel="stylesheet" href="../css/site-system.css?v=20261120-editorial">
-  <link rel="stylesheet" href="../css/project-experience.css?v=20261120-case">
-  <script src="../js/site-config.js?v=20261017-editorial" defer></script>
-  <script src="../js/main.js?v=20261120-editorial" defer></script>
-  <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2-D2 in the Canyon · Joshua Medina</title>
+<meta name="description" content="A four-second lighting study by Joshua Medina. Follow the dome turn through eight registered views, from a clay render to the final Nuke composite.">
+<meta name="theme-color" content="#121211">
+<meta name="author" content="Joshua Medina">
+<link rel="canonical" href="https://joshmedinag.github.io/projects/r2d2-lighting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="R2-D2 in the Canyon · Joshua Medina">
+<meta property="og:description" content="Lighting a turning aluminium dome in a still canyon. Watch the shot, compare eight lighting stages and study the weathering up close.">
+<meta property="og:url" content="https://joshmedinag.github.io/projects/r2d2-lighting.html">
+<meta property="og:image" content="https://joshmedinag.github.io/assets/r2d2/r2d2-canyon.jpg">
+<meta property="og:image:alt" content="Light picking out the aluminium dome and red indicator against the canyon wall">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/roboto/Roboto-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/r2d2/media/poster.webp" as="image">
+
+<link rel="stylesheet" href="../css/r2d2.css">
+<script defer src="../js/r2d2.js"></script>
+<noscript><style>.choose,.comparison,.presets{display:none}</style></noscript>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
-    <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-      <a href="../index.html#work" class="active">Work</a>
-      <a href="../index.html#showreel">Showreel</a>
-      <a href="../index.html#about">About</a>
-      <a class="nav-cv" href="../assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Joshua Medina's CV PDF in a new tab">CV <span aria-hidden="true">↗</span></a>
-      <a class="nav-contact" href="../index.html#contact">Contact <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main class="project-main" id="main">
-    <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
-      <div class="project-title-row">
-        <div class="project-heading"><h1>R2-D2 Desert Look Development &amp; Lighting<span class="title-dot">.</span></h1><p class="project-discipline">Lighting TD · Look development</p></div>
-        <div class="project-intro-copy">
-          <p class="project-lede">A desert shot built through Katana look development, RenderMan lighting and a controlled Nuke finish.</p>
-          <p class="project-contribution"><span>My contribution</span> Look development · lighting · compositing · pipeline automation</p>
-        </div>
-      </div>
+<body id="top">
+<a class="skip" href="#shot">Skip to shot</a>
+<header>
+  <a class="brand" href="../index.html#home" aria-label="Joshua Medina, home"><span class="monogram" aria-hidden="true">JM<i></i></span><span>Joshua Medina</span></a>
+  <a class="back" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+  <nav aria-label="Project sections"><a href="#passes">Breakdown</a><a href="#compare">Compare</a><a href="#materials">Materials</a><a href="#notes">Shot notes</a><a href="#credits">Credits</a></nav>
+</header>
+<main id="main">
+<div class="title"><h1>R2-D2 <em>in the Canyon</em></h1><p>Look development, lighting &amp; compositing<br><span>Katana &nbsp;·&nbsp; RenderMan &nbsp;·&nbsp; Nuke</span></p></div>
+<div id="shot">
+<div class="screen">
+<video id="film" width="1920" height="816" tabindex="0" preload="metadata" playsinline controls muted poster="../assets/r2d2/media/poster.webp" src="../assets/r2d2/media/final.mp4" aria-label="Final shot. R2-D2 turns his dome in a still canyon."><a href="../assets/r2d2/media/final.mp4">Open the final shot</a></video>
+<button class="start" id="play" hidden><svg viewBox="0 0 18 18" width="17" aria-hidden="true"><path d="M3 1L17 9L3 17Z" fill="currentColor"/></svg><span>Play shot</span></button>
+</div>
+<div class="strip">
+<div class="cuts" aria-label="Choose a video" role="group">
+<a data-cut="final" href="../assets/r2d2/media/final.mp4" aria-current="true">Final shot <small>04s</small></a>
+<a data-cut="quick" aria-label="Quick breakdown, 12 seconds" href="../assets/r2d2/media/quick.mp4">Quick<span> breakdown</span> <small>12s</small></a>
+<a data-cut="extended" aria-label="Extended breakdown, 18 seconds" href="../assets/r2d2/media/extended.mp4">Extended<span> breakdown</span> <small>18s</small></a>
+</div>
+<a href="../assets/r2d2/media/final.mp4" download id="download" aria-label="Download final shot MP4"><svg width="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg> <span>Download MP4</span></a>
+</div>
+<p id="status" role="status" hidden></p>
+</div>
+<div class="intro"><p>As R2-D2 turns, the dome catches the cool sky and the warm canyon floor. I kept the dust still so the eye follows the red indicator.</p><p class="spec">1920 × 816 &nbsp; / &nbsp; 24 fps<br>96 frames &nbsp; / &nbsp; Silent<br>Film edition &nbsp; / &nbsp; v062</p></div>
+<section id="passes">
+<span id="breakdown-title"></span>
+<div class="section-head"><h2>Lighting <em>breakdown</em></h2><p>Eight views of frame 042. Choose a pass to see what changed or jump to it in the breakdown.</p></div>
+<div class="study">
+<div class="list" role="group" aria-label="Passes in order">
+<a href="../assets/r2d2/media/01.png" data-pass="0" aria-current="true"><small>01</small><img loading="lazy" src="../assets/r2d2/media/01-sm.webp" width="88" height="37" alt="">Clay Render</a>
+<a href="../assets/r2d2/media/02.png" data-pass="1" ><small>02</small><img loading="lazy" src="../assets/r2d2/media/02-sm.webp" width="88" height="37" alt="">Key Light</a>
+<a href="../assets/r2d2/media/03.png" data-pass="2" ><small>03</small><img loading="lazy" src="../assets/r2d2/media/03-sm.webp" width="88" height="37" alt="">Key + Sky</a>
+<a href="../assets/r2d2/media/04.png" data-pass="3" ><small>04</small><img loading="lazy" src="../assets/r2d2/media/04-sm.webp" width="88" height="37" alt="">Warm Fill</a>
+<a href="../assets/r2d2/media/05.png" data-pass="4" ><small>05</small><img loading="lazy" src="../assets/r2d2/media/05-sm.webp" width="88" height="37" alt="">Rim Light</a>
+<a href="../assets/r2d2/media/06.png" data-pass="5" ><small>06</small><img loading="lazy" src="../assets/r2d2/media/06-sm.webp" width="88" height="37" alt="">Specular Response</a>
+<a href="../assets/r2d2/media/07.png" data-pass="6" ><small>07</small><img loading="lazy" src="../assets/r2d2/media/07-sm.webp" width="88" height="37" alt="">Production Beauty</a>
+<a href="../assets/r2d2/media/08.png" data-pass="7" ><small>08</small><img loading="lazy" src="../assets/r2d2/media/08-sm.webp" width="88" height="37" alt="">Final Comp</a>
+</div>
+<div class="view">
+<a id="image" href="../assets/r2d2/media/01.png" target="_blank" rel="noopener" aria-label="Open the selected full-resolution PNG in a new tab"><img id="plate" loading="lazy" src="../assets/r2d2/media/01.webp" width="1920" height="816" alt="Clay render of R2-D2 and the canyon"></a>
+<div class="caption" aria-live="polite"><h3 id="pass-title">Clay Render</h3><p id="description">I checked the contact under the three feet and the gap between the shoulders and the body before judging the paint.</p></div>
+<div class="tools"><button id="find" hidden>Find in video <span aria-hidden="true">↑</span></button><a href="../assets/r2d2/media/01.png" download id="save">Download PNG <span aria-hidden="true">↓</span></a></div>
+</div>
+</div>
+</section>
+<section id="compare">
+<span id="lighting-title"></span>
+<div class="section-head"><h2>Compare <em>the passes</em></h2><p>Drag across the image or use the arrow keys. Switch to a detail to inspect the original pixels.</p></div>
+<div class="choose">
+<label>Left <select id="left" aria-label="Left image"></select></label>
+<label>Right <select id="right" aria-label="Right image"></select></label>
+<label class="zoom">View <select id="zoom"><option value="fit">Full frame</option><option value="dome">100% detail · Dome</option><option value="body">100% detail · Body</option><option value="feet">100% detail · Feet</option></select></label>
+</div>
+<div class="comparison" id="comparison">
+<div class="layer"><img loading="lazy" width="1920" height="816" id="a" alt="Production Beauty" src="../assets/r2d2/media/07.webp"></div>
+<div class="layer upper"><img loading="lazy" width="1920" height="816" id="b" alt="Final Comp" src="../assets/r2d2/media/08.webp"></div>
+<div class="rule" aria-hidden="true"><span>‹&nbsp; ›</span></div>
+<input type="range" min="0" max="100" step="1" value="50" id="slider" aria-label="Percentage of left image visible">
+</div>
+<div class="presets"><button data-pair="2,3">Sand bounce</button><button data-pair="3,4">Rim light</button><button data-pair="6,7" aria-pressed="true">Nuke finish</button><button id="swap">Swap sides ⇄</button></div>
+<noscript><a href="../assets/r2d2/media/07.png">Production Beauty</a> · <a href="../assets/r2d2/media/08.png">Final Comp</a></noscript>
+</section>
+<section id="materials" aria-labelledby="lookdev-title">
+  <div class="section-head">
+    <h2 id="lookdev-title">Weathering <em>studies</em></h2>
+    <p>After the film, I revisited three frames. I broke up the dust to reveal more white enamel and adjusted the sky reflection on the brushed aluminium.</p>
+  </div>
+  <div class="study-controls">
+    <div class="frames" role="group" aria-label="Material study frame">
+      <span>Frame</span>
+      <a href="../assets/r2d2/media/v064_001.webp" data-frame="001">001</a>
+      <a href="../assets/r2d2/media/v064_042.webp" data-frame="042" aria-current="true">042</a>
+      <a href="../assets/r2d2/media/v064_080.webp" data-frame="080">080</a>
     </div>
-
-    <figure class="project-hero wrap r2d2-shot project-lead-media">
-      <a class="image-detail-link" href="../images/r2d2-main.jpg?v=20260914-colour" target="_blank" rel="noopener noreferrer" aria-label="Open the final colour-corrected R2-D2 desert shot at full size in a new tab"><img src="../images/r2d2-main.jpg?v=20260914-colour" alt="Final colour-corrected R2-D2 desert shot with weathered materials, grounded contact and warm canyon lighting" width="1800" height="765" fetchpriority="high"></a>
-      <figcaption>Final colour-corrected state from the breakdown, based on the denoised RenderMan beauty. The white, blue and aluminium design remains readable within the warm canyon palette.</figcaption>
+    <label for="region" hidden>Detail <select id="region">
+      <option value="character">Character</option>
+      <option value="aluminium">Aluminium dome</option>
+      <option value="enamel">Body panels</option>
+      <option value="sand">Feet and cables</option>
+      <option value="wide">Full frame</option>
+    </select></label>
+  </div>
+  <div id="studies" data-region="character">
+    <figure>
+      <a href="../assets/r2d2/media/v062_042.webp" target="_blank" rel="noopener" class="crop" data-edition="v062"><img loading="lazy" src="../assets/r2d2/media/v062_042.webp" alt="Film finish at frame 042, full image" width="1920" height="816"></a>
+      <figcaption>Film finish <small>v062</small></figcaption>
     </figure>
-
-    <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#breakdown-title">Breakdown</a><a href="#lookdev-title">Materials</a><a href="#lighting-title">Lighting</a><a href="#comp-title">Compositing</a><a href="#credits-title">Credits</a>
-    </nav>
-
-    <section class="featured-film case-film wrap" aria-labelledby="breakdown-title">
-      <div class="case-film-copy">
-        <h2 id="breakdown-title">Desert lighting breakdown</h2>
-        <p>The breakdown reveals how the environment, lighting states, material response and finishing stages build the final desert shot.</p>
-      </div>
-      <figure class="project-video r2d2-breakdown">
-        <video controls playsinline preload="metadata" poster="../images/r2d2-main.jpg?v=20260914-colour" width="1920" height="1080" aria-label="R2-D2 desert lighting and look development breakdown">
-          <source src="../assets/video/r2d2-breakdown.mp4" type="video/mp4">
-          Your browser does not support HTML video. <a href="../assets/video/r2d2-breakdown.mp4">Open the breakdown MP4</a>.
-        </video>
-        <figcaption>Lighting, look development and compositing progression · 8.9 seconds · 1920 × 1080.</figcaption>
-        <a class="inline-link" href="../assets/video/r2d2-breakdown.mp4">Open video directly <span aria-hidden="true">↗</span></a>
-      </figure>
-    </section>
-
-    <div class="project-details wrap">
-      <div class="project-meta">
-        <div><span class="meta-label">My contribution</span><p>Scene assembly · look development · procedural weathering · lighting · rendering · compositing · pipeline automation</p></div>
-        <div><span class="meta-label">Toolkit</span><p>Maya · Katana · RenderMan · OSL · Nuke · Python · Alembic · EXR</p></div>
-      </div>
-      <p class="project-context">Personal, noncommercial Lighting TD study · 1920 × 816 · 2.35:1 · 60 mm camera</p>
-      <div class="project-actions"><a class="button button-secondary" href="../assets/documents/R2D2_Lighting_TD_Case_Study.pdf" target="_blank" rel="noopener noreferrer">View full case study PDF <span aria-hidden="true">↗</span></a></div>
-    </div>
-
-    <section class="project-story wrap" aria-labelledby="overview-title">
-      <div><p class="eyebrow">The brief</p></div>
-      <div class="story-copy">
-        <h2 id="overview-title">Make the character belong to the environment.</h2>
-        <p>The existing asset initially read as too clean and separate from the canyon. I kept the camera and broad composition stable while rebuilding material response, adding localized desert weathering and shaping a motivated sun-and-sky lighting setup.</p>
-        <p>I solved the image in the physical render first. Nuke was used for measured integration, depth, practical-light bloom and film response rather than redesigning the lighting. I did not model the R2-D2 asset.</p>
-      </div>
-    </section>
-
-    <section class="project-evidence wrap" aria-labelledby="pipeline-title">
-      <h2 id="pipeline-title">A traceable path from asset to final frame.</h2>
-      <p class="reference-intro">Each stage was versioned and validated so creative iterations remained reproducible and failures could be traced without altering approved source data.</p>
-      <figure class="r2d2-wide-figure">
-        <a class="image-detail-link" href="../images/r2d2/pipeline.png" target="_blank" rel="noopener noreferrer" aria-label="Open the R2-D2 shot pipeline diagram at full size in a new tab"><img src="../images/r2d2/pipeline.png" alt="Pipeline from Maya and Alembic ingestion through Katana, OSL look development, lighting, RenderMan and Nuke" width="1800" height="540" loading="lazy"></a>
-        <figcaption>Maya asset and Alembic → Katana scene graph → OSL look development → lighting → RenderMan AOVs → Nuke linear comp.</figcaption>
-      </figure>
-    </section>
-
-    <section class="project-evidence wrap" aria-labelledby="lookdev-title">
-      <h2 id="lookdev-title">Material response before surface decoration.</h2>
-      <p class="reference-intro">I mapped 72 facesets and 112 mesh placements into coherent material families, then developed worn aluminium, painted surfaces, mechanical metals, lenses and environment materials. Custom OSL controls keep dust and grime tied to form, height and recesses.</p>
-      <div class="project-gallery evidence-gallery r2d2-gallery">
-        <figure>
-          <a class="image-detail-link" href="../images/r2d2/dome_before_after.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the dome material comparison at full size in a new tab"><img src="../images/r2d2/dome_before_after.jpg" alt="Matched comparison of the original dome material and the revised worn aluminium response" width="890" height="348" loading="lazy"></a>
-          <figcaption><p class="reference-label">MATERIAL RESPONSE</p><h3>Worn aluminium dome</h3><p>Broad reflections, fine roughness breakup and controlled highlights preserve the blue panels and metallic identity.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/r2d2/weathering_clean_vs_dirty.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the weathering comparison at full size in a new tab"><img src="../images/r2d2/weathering_clean_vs_dirty.jpg" alt="Matched clean and weathered R2-D2 material states in the canyon lighting" width="1324" height="881" loading="lazy"></a>
-          <figcaption><p class="reference-label">PROCEDURAL WEATHERING</p><h3>Clean versus desert exposure</h3><p>Layered masks add seam dirt, lower-body accumulation and localized staining while retaining clean areas and colour identity.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/r2d2/upper_material_review.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the upper-body material review at full size in a new tab"><img src="../images/r2d2/upper_material_review.jpg" alt="High-resolution crop used to review R2-D2 dome reflections, panel roughness, dirt and rim light" width="585" height="576" loading="lazy"></a>
-          <figcaption><p class="reference-label">NATIVE CROP</p><h3>Upper-body review</h3><p>A dedicated high-resolution crop for judging reflections, panel roughness, localized dirt, red emission and rim placement.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/r2d2/feet_contact_detail.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the feet contact detail at full size in a new tab"><img src="../images/r2d2/feet_contact_detail.jpg" alt="Close detail of R2-D2 feet grounded against the desert surface" width="365" height="145" loading="lazy"></a>
-          <figcaption><p class="reference-label">CONTACT</p><h3>Grounded silhouette</h3><p>The immediate area beneath the feet is protected from terrain displacement to keep contact stable.</p></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-story wrap" aria-labelledby="lighting-title">
-      <div><p class="eyebrow">Lighting</p></div>
-      <div class="story-copy">
-        <h2 id="lighting-title">Motivated desert light with controlled separation.</h2>
-        <p>A broad desert sun with a 4.6-degree source creates readable, softened shadow edges. Cool and neutral sky information remains visible in the shadow-side paint, while the ground and canyon return warm bounce into the character.</p>
-        <p>The physical rim contribution was strengthened by 35 percent for the final pass and kept in its own light-group AOV. The small red indicator remains an emissive practical with restrained local interaction.</p>
-      </div>
-    </section>
-
-    <section class="project-evidence wrap" aria-labelledby="render-title">
-      <h2 id="render-title">The image stays inspectable.</h2>
-      <div class="evidence-grid">
-        <div><dt>Facesets audited</dt><dd>72</dd></div>
-        <div><dt>Mesh placements</dt><dd>112</dd></div>
-        <div><dt>Render samples</dt><dd>12–128</dd></div>
-      </div>
-      <figure class="r2d2-wide-figure">
-        <a class="image-detail-link" href="../images/r2d2/aov_mask_board.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the RenderMan diagnostics board at full size in a new tab"><img src="../images/r2d2/aov_mask_board.jpg" alt="RenderMan diagnostic board containing diffuse, specular, physical rim and authored weathering masks" width="1650" height="930" loading="lazy"></a>
-        <figcaption>The EXR package separates illumination, material response, weathering and subject isolation through AOVs, light groups and Cryptomatte.</figcaption>
-      </figure>
-      <details class="technical-notes">
-        <summary>Render and EXR specifications</summary>
-        <dl class="render-specs">
-          <div><dt>RenderMan</dt><dd>1920 × 816 · pixel variance 0.012 · 12 to 128 samples</dd></div>
-          <div><dt>Denoising</dt><dd>gen2_sym with variance, albedo, normal, normal variance and sample-count guides</dd></div>
-          <div><dt>AOV package</dt><dd>Beauty, diffuse, specular, emission, shadow, depth, normal, position, light groups and environment regions</dd></div>
-          <div><dt>Mattes</dt><dd>Object and material Cryptomatte plus dedicated procedural weathering masks</dd></div>
-        </dl>
-      </details>
-    </section>
-
-    <section class="project-evidence wrap" aria-labelledby="comp-title">
-      <h2 id="comp-title">A measured finish that supports the render.</h2>
-      <p class="reference-intro">The versioned Nuke graph handles subject and environment balance, material response, depth, localized practical bloom, film response and output review. Cryptomatte keeps those decisions isolated and reversible.</p>
-      <div class="project-gallery evidence-gallery r2d2-gallery single-feature">
-        <figure>
-          <a class="image-detail-link" href="../images/r2d2/render_vs_comp.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the RenderMan and Nuke comparison at full size in a new tab"><img src="../images/r2d2/render_vs_comp.jpg" alt="Matched comparison of the denoised RenderMan beauty and final Nuke integration" width="780" height="540" loading="lazy"></a>
-          <figcaption><p class="reference-label">MATCHED VIEW</p><h3>RenderMan beauty versus Nuke finish</h3><p>The comp introduces restrained depth, localized bloom and film response while preserving the material and lighting decisions of the physical render.</p></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="project-scope wrap" aria-labelledby="automation-title">
-      <h2 id="automation-title">Automation &amp; validation</h2>
-      <ul>
-        <li>Python inspected Alembic hierarchy, facesets, UVs, material placements and texture inputs before scene changes.</li>
-        <li>Build, render and validation remained separate operations with versioned Katana scenes, backups and frozen shader directories.</li>
-        <li>Automation handled Katana parameter updates, OSL compilation, RenderMan invocation, AOV packaging and staged Nuke graph generation.</li>
-        <li>Final checks preserved source hashes, EXR alpha, AOV pixel data, Cryptomatte IDs, HDR values and a single sRGB display transform.</li>
-      </ul>
-    </section>
-
-    <section class="project-credits wrap" aria-labelledby="credits-title">
-      <h2 id="credits-title">Credits &amp; disclosure</h2>
-      <p>This is a personal, noncommercial portfolio study. The R2-D2 model was an existing asset; my contribution begins with scene ingestion and covers the environment integration, look development, procedural weathering, lighting, rendering, compositing and pipeline automation described above.</p>
-      <p>R2-D2 and Star Wars are properties of Lucasfilm Ltd. Third-party texture resources remain subject to their original licenses.</p>
-    </section>
-
-    <a class="next-project wrap" href="zelda.html"><div><small>NEXT PROJECT</small><h2>Zelda</h2></div><span aria-hidden="true">↗</span></a>
-
-    <section class="project-contact wrap" aria-labelledby="project-contact-title">
-      <div><h2 id="project-contact-title">Get in touch</h2><p>Lighting, compositing, technical art and pipeline opportunities.</p></div>
-      <div class="project-contact-actions">
-        <p class="contact-address" data-email-address>Joshalexmedina@hotmail.com</p>
-        <div class="contact-actions"><a class="button button-primary" href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" data-copy-email hidden data-email="Joshalexmedina@hotmail.com">Copy email</button></div>
-      </div>
-    </section>
-  </main>
-
+    <figure>
+      <a href="../assets/r2d2/media/v064_042.webp" target="_blank" rel="noopener" class="crop" data-edition="v064"><img loading="lazy" src="../assets/r2d2/media/v064_042.webp" alt="Revised materials at frame 042, full image" width="1920" height="816"></a>
+      <figcaption>Material study <small>v064</small></figcaption>
+    </figure>
+  </div>
+  <p id="observation" role="status">Compare the streaks below the vents and the band of light just above the blue panels.</p>
+</section>
+<section id="notes">
+<span id="comp-title"></span>
+<div class="section-head"><h2>Shot <em>notes</em></h2><p>My decisions in look development, lighting and compositing.</p></div>
+<div class="notes">
+<div class="detail" aria-label="Open details at full size">
+<a href="../assets/r2d2/media/detail-dome.png" target="_blank" rel="noopener"><img src="../assets/r2d2/media/detail-dome.png" alt="The red lens and the changing roughness on the dome" width="504" height="222" loading="lazy"></a>
+<a href="../assets/r2d2/media/detail-panels.png" target="_blank" rel="noopener"><img src="../assets/r2d2/media/detail-panels.png" alt="Dirt collected in the seams of the white paint" width="504" height="268" loading="lazy"></a>
+<a href="../assets/r2d2/media/detail-feet.png" target="_blank" rel="noopener"><img src="../assets/r2d2/media/detail-feet.png" alt="The feet and their contact shadows on the sand" width="504" height="238" loading="lazy"></a>
+</div>
+<div>
+<h3>Keeping the paint white</h3><p>I used OSL to concentrate grime along panel seams and around the lower mechanisms. Leaving broad areas of paint exposed helped preserve the white and blue pattern at the size it occupies in the shot.</p>
+<h3>The red indicator</h3><p>In Nuke I used the emission and indicator matte to keep a soft fringe close to the lens. I could then soften the brightest metal reflections without washing out the red centre.</p><h3>A warm return from the sand</h3><p>I used a low, warm fill to suggest light coming back off the canyon floor. I checked the feet first, then watched the shoulders as I brought in the rim. The light had to pick out the curve of the metal without tracing the whole silhouette.</p>
+<h3>Holding the background steady</h3><p>I kept the canyon and suspended dust on a fixed plate. I checked the moving edges of the dome and projector against it, especially where the turn uncovers the rock behind them.</p>
+<details><summary>Render and compositing checks</summary><p>I gave the warm fill its own RenderMan light group in a copy of the Katana scene. I added the four light groups in scene-linear space and checked the sums against the EXRs before applying a common display transform. I isolated specular reflections for a separate check. In Nuke I brought down the saturation of the canyon and ground slightly, then adjusted highlight diffusion and the vignette. I checked the red channel at the centre of the indicator and compared the background against the first frame.</p></details>
+</div>
+</div>
+</section>
+<section id="credits">
+<h2 id="credits-title">Credits <em>&amp; files</em></h2>
+<div class="credits">
+<div><h3>Joshua Medina</h3><p>Scene integration, look development, lighting, rendering, compositing and Python automation. I used OpenAI Codex to assist with scripting, review and breakdown assembly.</p></div>
+<div><h3>Source assets</h3><p>Supplied R2-D2 model and desert terrain. Surface maps from Poly Haven and additional supplied textures. Personal fan study using Nuke Non-commercial. R2-D2 and Star Wars belong to Lucasfilm Ltd.</p></div>
+<div><a href="../assets/r2d2/docs/Joshua_Medina_R2D2_Breakdown.pdf" target="_blank" rel="noopener">Illustrated breakdown · PDF ↗</a><a href="../assets/r2d2/docs/project-en.md" download>Project notes · EN ↓</a><a href="../assets/r2d2/docs/project-es.md" download>Notas del proyecto · ES ↓</a><a href="../assets/r2d2/docs/pass-guide.csv" download>Pass timecodes · CSV ↓</a><a href="../assets/r2d2/project.json" download>Film data · JSON ↓</a><a href="../assets/r2d2/docs/credits.txt">Full credits ↗</a></div>
+</div>
+</section>
+<nav class="next" aria-label="More work">
+  <a href="../index.html#showreel">Watch showreel <span aria-hidden="true">↗</span></a>
+  <a href="zelda.html">Next project · Zelda <span aria-hidden="true">→</span></a>
+</nav>
+</main>
   <footer class="site-footer wrap">
     <a class="wordmark" href="../index.html#home" aria-label="Joshua Medina — home">JM<span class="brand-dot" aria-hidden="true"></span></a>
     <div class="footer-identity"><p>© <span data-year>2026</span> Joshua Medina</p><p class="footer-role">Lighting TD / Compositor<br>Technical Artist / Pipeline TD</p></div>
-    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_Artist_CV_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-actions"><a href="../index.html#work">All work</a><a href="../assets/documents/Joshua_Medina_Lighting_TD_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV PDF in a new tab">View CV <span aria-hidden="true">↗</span></a><a href="mailto:Joshalexmedina@hotmail.com" data-email-link>Email me <span aria-hidden="true">↗</span></a></div>
   </footer>
-  <div class="copy-toast" role="status" data-copy-toast hidden></div>
 </body>
 </html>
