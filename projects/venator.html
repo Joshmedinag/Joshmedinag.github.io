@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090b">
   <meta name="author" content="Joshua Medina">
-  <meta name="description" content="Venator Above Coruscant: Joshua Medina's single-frame lighting, look development, rendering and Nuke compositing study, with a video breakdown and render passes.">
+  <meta name="description" content="I lit and animated a Venator above Coruscant. My six-second shot and two breakdowns show the work in Katana, RenderMan XPU and Nuke.">
   <title>Venator Above Coruscant — Joshua Medina</title>
   <link rel="canonical" href="https://joshmedinag.github.io/projects/venator.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Venator Above Coruscant — Joshua Medina">
-  <meta property="og:description" content="A single-frame CG lighting and compositing study with a stage-by-stage breakdown.">
+  <meta property="og:description" content="A six-second flight over Coruscant, with two lighting and compositing breakdowns and my notes on 23 passes.">
   <meta property="og:url" content="https://joshmedinag.github.io/projects/venator.html">
-  <meta property="og:image" content="https://joshmedinag.github.io/images/venator/cover-from-breakdown.webp">
+  <meta property="og:image" content="https://joshmedinag.github.io/assets/venator-v23/venator-cover.webp">
   <meta property="og:image:alt" content="A Venator above the lights of Coruscant at sunset">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,8 @@
   <script src="../js/site-config.js?v=20261017-editorial" defer></script>
   <script src="../js/main.js?v=20261120-editorial" defer></script>
   <script src="../js/site-experience.js?v=20261017-editorial" defer></script>
-  <script src="../js/video-experience.js?v=20261023-portfolio" defer></script>
+  <link rel="stylesheet" href="../css/venator-v23.css">
+  <script src="../js/venator-v23.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,157 +42,215 @@
 
   <main class="project-main" id="main">
     <div class="project-intro wrap">
-      <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <div class="v23-links">
+        <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> All work</a>
+        <a class="v23-pdf" href="../assets/venator-v23/venator-project-notes.pdf" target="_blank" rel="noopener noreferrer">Project notes <span>PDF ↗</span></a>
+      </div>
       <div class="project-title-row">
-        <div class="project-heading"><h1>Venator Above Coruscant<span class="title-dot">.</span></h1><p class="project-discipline">Lighting TD · Look development</p></div>
+        <div class="project-heading">
+          <h1>Venator Above Coruscant<span class="title-dot">.</span></h1>
+          <p class="project-discipline">Personal project · 2026 · 1920 × 810 · 24 fps</p>
+        </div>
         <div class="project-intro-copy">
-          <p class="project-lede">A warm sunset, a readable starship silhouette and a city planet that gives the frame its scale.</p>
-          <p class="project-contribution"><span>My contribution</span> Lighting · look development · rendering · compositing</p>
+          <p class="project-lede">I built this six-second shot around a single frame. I wanted the ship to feel heavy even as the camera moved in close enough to see the lights between the hull panels.</p>
+          <p class="project-contribution"><span>My contribution</span> Camera and animation · Look development · Lighting · Compositing</p>
         </div>
       </div>
     </div>
 
-    <figure class="project-hero wrap venator-shot project-lead-media">
-      <a class="image-detail-link" href="../images/venator/cover-from-breakdown.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the final Venator shot at full size in a new tab"><img src="../images/thumbs/cover-from-breakdown-1200.webp" srcset="../images/thumbs/cover-from-breakdown-640.webp 640w, ../images/thumbs/cover-from-breakdown-1200.webp 1200w, ../images/venator/cover-from-breakdown.webp 1920w" sizes="(max-width:760px) calc(100vw - 32px), (max-width:1548px) calc(100vw - 64px), 1440px" alt="A Venator ship lit by a warm sunset above Coruscant's glowing city" width="1920" height="810" fetchpriority="high"></a>
-      <figcaption>Final shot · frame taken directly from the last stage of the breakdown video.</figcaption>
-    </figure>
-
-    <nav class="case-nav wrap" aria-label="On this project">
-      <a href="#breakdown-title">Breakdown</a><a href="#model-title">Look development</a><a href="#lighting-title">Lighting</a><a href="#planet-title">Coruscant</a><a href="#compositing-title">Compositing</a><a href="#credits-title">Scope</a>
-    </nav>
-
-    <section class="featured-film case-film wrap" aria-labelledby="breakdown-title">
-      <div class="case-film-copy">
-        <h2 id="breakdown-title">Lighting and compositing breakdown</h2>
-        <p>Follow the frame from model and material checks to shot lighting, fill, planet integration and the final composite.</p>
+    <section id="screen" class="wrap" aria-label="Venator films">
+      <div class="v23-toolbar">
+        <nav aria-label="Choose a video">
+          <a class="choice" data-film="0" aria-current="true" href="../assets/venator-v23/venator-final-6s.mp4"><span>Final <span class="cut-label">shot</span></span> <time datetime="PT6S">0:06</time></a>
+          <a class="choice" data-film="1" aria-current="false" href="../assets/venator-v23/venator-short-30s.mp4"><span>Short <span class="cut-label">breakdown</span></span> <time datetime="PT30S">0:30</time></a>
+          <a class="choice" data-film="2" aria-current="false" href="../assets/venator-v23/venator-full-47s.mp4"><span>Full <span class="cut-label">breakdown</span></span> <time datetime="PT47S">0:47</time></a>
+        </nav>
+        <div class="v23-player" hidden>
+          <button type="button" id="toggle">Play</button>
+          <output id="elapsed" aria-live="off">0:00</output>
+          <button type="button" id="big">Fullscreen</button>
+        </div>
       </div>
-      <figure class="project-video">
-        <video controls playsinline preload="metadata" poster="../images/venator/clay-lit-960.webp" width="1920" height="1080" aria-label="Venator Above Coruscant stage-by-stage breakdown video">
-          <source src="../assets/video/venator-breakdown.mp4?v=20261004-v2" type="video/mp4">
-          Your browser does not support HTML video. <a href="../assets/video/venator-breakdown.mp4?v=20261004-v2">Open the breakdown MP4</a>.
-        </video>
-        <figcaption>Expanded breakdown · 1 minute 2 seconds · one finished frame developed through staged diagnostic and compositing views.</figcaption>
-        <a class="inline-link" href="../assets/video/venator-breakdown.mp4?v=20261004-v2" target="_blank" rel="noopener noreferrer">Open video directly <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-      </figure>
+      <video muted playsinline controls preload="metadata" poster="../assets/venator-v23/venator-opening.webp" width="1920" height="810" tabindex="0" aria-label="Final shot" src="../assets/venator-v23/venator-final-6s.mp4">
+        <a href="../assets/venator-v23/venator-final-6s.mp4">Open the final shot</a>
+      </video>
+      <div class="v23-scrub" hidden><input type="range" min="0" max="6" value="0" step="0.001" aria-label="Playback position"></div>
+      <p id="active" hidden aria-live="polite"></p>
+      <div class="v23-meta">
+        <span id="cut-info">Final shot · 144 frames</span>
+        <a id="direct-film" href="../assets/venator-v23/venator-final-6s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a>
+      </div>
     </section>
 
-    <div class="project-details wrap">
-      <div class="project-meta">
-        <div><span class="meta-label">Study</span><p>Single-frame CG study · frame 1113 · 1920 × 810</p></div>
-        <div><span class="meta-label">Workflow</span><p>Katana · RenderMan → Nuke</p></div>
-      </div>
-    </div>
+    <details class="v23-passes wrap" id="breakdown-title">
+      <summary>Explore all 23 passes <span>Frame 1113</span></summary>
+      <p>Choose a pass to pause the breakdown on that view. I give each pass twice as much screen time in the full cut.</p>
+      <ol>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=8.91667" data-pass="1" data-full="8.91667" data-short="9.0" aria-label="Pause on Neutral Clay in the breakdown">Neutral Clay</a><p>Blender layout · Katana · RenderMan</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=10.41667" data-pass="2" data-full="10.41667" data-short="9.75" aria-label="Pause on Camera-Space Normals in the breakdown">Camera-Space Normals</a><p>Katana · RenderMan</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=11.91667" data-pass="3" data-full="11.91667" data-short="10.5" aria-label="Pause on Base Color with Occlusion in the breakdown">Base Color with Occlusion</a><p>Katana · RenderMan</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=13.41667" data-pass="4" data-full="13.41667" data-short="11.25" aria-label="Pause on Specular Roughness in the breakdown">Specular Roughness</a><p>Katana · RenderMan</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=14.91667" data-pass="5" data-full="14.91667" data-short="12.0" aria-label="Pause on Specular Face Color in the breakdown">Specular Face Color</a><p>Katana · RenderMan</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=16.41667" data-pass="6" data-full="16.41667" data-short="12.75" aria-label="Pause on Lit Clay in the breakdown">Lit Clay</a><p>Katana · RenderMan</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=17.91667" data-pass="7" data-full="17.91667" data-short="13.5" aria-label="Pause on Sunlight in the breakdown">Sunlight</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=19.41667" data-pass="8" data-full="19.41667" data-short="14.25" aria-label="Pause on Hull Fill in the breakdown">Hull Fill</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=20.91667" data-pass="9" data-full="20.91667" data-short="15.0" aria-label="Pause on Side Bounce in the breakdown">Side Bounce</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=22.41667" data-pass="10" data-full="22.41667" data-short="15.75" aria-label="Pause on Bay Bounce in the breakdown">Bay Bounce</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=23.91667" data-pass="11" data-full="23.91667" data-short="16.5" aria-label="Pause on Ship Diffuse in the breakdown">Ship Diffuse</a><p>RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=25.41667" data-pass="12" data-full="25.41667" data-short="17.25" aria-label="Pause on Ship Reflections in the breakdown">Ship Reflections</a><p>RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=26.91667" data-pass="13" data-full="26.91667" data-short="18.0" aria-label="Pause on Solar Reflection in the breakdown">Solar Reflection</a><p>RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=28.41667" data-pass="14" data-full="28.41667" data-short="18.75" aria-label="Pause on Ship Emission in the breakdown">Ship Emission</a><p>RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=29.91667" data-pass="15" data-full="29.91667" data-short="19.5" aria-label="Pause on Ship Beauty in the breakdown">Ship Beauty</a><p>RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=31.41667" data-pass="16" data-full="31.41667" data-short="20.25" aria-label="Pause on Planet Surface in the breakdown">Planet Surface</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=32.91667" data-pass="17" data-full="32.91667" data-short="21.0" aria-label="Pause on City Lights in the breakdown">City Lights</a><p>Katana · OSL · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=34.41667" data-pass="18" data-full="34.41667" data-short="21.75" aria-label="Pause on Surface and City Lights in the breakdown">Surface and City Lights</a><p>RenderMan XPU · Nuke</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=35.91667" data-pass="19" data-full="35.91667" data-short="22.5" aria-label="Pause on Clouds in the breakdown">Clouds</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=37.41667" data-pass="20" data-full="37.41667" data-short="23.25" aria-label="Pause on Atmospheric Haze in the breakdown">Atmospheric Haze</a><p>Katana · RenderMan XPU</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=38.91667" data-pass="21" data-full="38.91667" data-short="24.0" aria-label="Pause on Denoised Beauty in the breakdown">Denoised Beauty</a><p>RenderMan XPU · RenderMan Denoiser</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=40.41667" data-pass="22" data-full="40.41667" data-short="24.75" aria-label="Pause on Lighting Balance in the breakdown">Lighting Balance</a><p>Nuke · OpenColorIO</p></li>
+        <li><a href="../assets/venator-v23/venator-full-47s.mp4#t=41.91667" data-pass="23" data-full="41.91667" data-short="25.5" aria-label="Pause on Final Composite in the breakdown">Final Composite</a><p>Nuke · OpenColorIO</p></li>
+      </ol>
+      <a class="v23-download" href="../assets/venator-v23/pass-guide.csv" download>Download the pass list and timecodes (CSV) ↓</a>
+    </details>
+    <nav class="case-nav wrap" aria-label="On this project">
+      <a href="#overview-title">Camera</a><a href="#model-title">Look development</a><a href="#lighting-title">Lighting</a><a href="#planet-title">Coruscant</a><a href="#compositing-title">Compositing</a><a href="#finish-title">Workflow</a><a href="#credits-title">Credits</a>
+    </nav>
 
     <section class="project-story wrap" aria-labelledby="overview-title">
-      <div><p class="eyebrow">The frame</p></div>
+      <div><p class="eyebrow">Camera and animation</p></div>
       <div class="story-copy">
-        <h2 id="overview-title">Control the contrast without losing the ship.</h2>
-        <p>A lighting, look development and compositing study of a Venator above Coruscant. The goal was a warm sunset that preserves the ship's red paint and ivory panel detail, with deep but readable shadows and a planetary city that supports the scale of the frame.</p>
-        <p>My work covers the frame's lighting, material response, RenderMan passes and final Nuke integration. The staged images below make each decision visible, from neutral diagnostics to the finished color treatment.</p>
+        <h2 id="overview-title">The moment the ship seemed to brake.</h2>
+        <p>I had a still I liked before I had a camera move. In my first pass, the Venator seemed to slow down just as it reached that composition. I checked the camera curves first. The push was steady all the way through. It was the easing on the ship that made it feel like the pilot had hit the brakes.</p>
+        <p>I shortened its travel and gave it a constant speed. I kept the 45 mm lens and started the camera a little farther back. Two seconds in, it passes through the original frame, 1113. That’s where I pause both breakdowns.</p>
+        <p>I let the whole shot play once. On the second pass, I stop at frame 1113 and wipe through 23 views from left to right. When the labels clear, the camera carries on from that same frame.</p>
       </div>
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="model-title">
-      <h2 id="model-title">Model and materials<span class="title-dot">.</span></h2>
-      <p class="reference-intro">The clay views reveal the silhouette, bridges, recesses and modeled detail. Evaluated material inputs then show how base color and roughness shape the ship's response. The neutral clay is a diagnostic view; the lit clay uses the shot's lighting rig.</p>
-      <div class="project-gallery venator-gallery" aria-label="Model and materials stages">
+      <p class="eyebrow">Look development</p>
+      <h2 id="model-title">The red stripes on the aft wing<span class="title-dot">.</span></h2>
+      <div class="v23-text">
+        <p>For a while I thought I’d lost a texture on the Venator. The red stripes on the aft wing had almost disappeared. When I opened the base color pass, there they were. The sunlight was catching the wing at just the right angle to wash them out.</p>
+        <p>That little patch of red became my reference. Every time I changed the light or the roughness of the paint, I’d check the wing first.</p>
+      </div>
+      <div class="project-gallery venator-gallery" aria-label="Look development">
         <figure>
-          <a class="image-detail-link" href="../images/venator/clay-neutral-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Neutral clay at full size in a new tab"><img src="../images/venator/clay-neutral-960.webp" srcset="../images/venator/clay-neutral-960.webp 960w, ../images/venator/clay-neutral-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Gray Venator model on black, showing bridges and panel structure." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Neutral clay</h3><p>Neutral clay: silhouette and modeled detail.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/clay-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Neutral Clay"><img src="../assets/venator-v23/clay-960.webp" srcset="../assets/venator-v23/clay-960.webp 960w, ../assets/venator-v23/clay-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="A gray clay render of the Venator with the twin bridges in silhouette." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Neutral Clay</h3><p>I checked the gap between the bridges in gray before working on their lighting.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/base-color-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Base color at full size in a new tab"><img src="../images/venator/base-color-960.webp" srcset="../images/venator/base-color-960.webp 960w, ../images/venator/base-color-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Ship base color with ivory panels and red paint." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Base color</h3><p>Evaluated shader base color, without lighting.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/base-color-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Base Color with Occlusion"><img src="../assets/venator-v23/base-color-960.webp" srcset="../assets/venator-v23/base-color-960.webp 960w, ../assets/venator-v23/base-color-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="The red wing markings and ivory hull paint without direct light." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Base Color with Occlusion</h3><p>This is the red paint on the wing that almost disappeared under a reflection in an early test. The material already includes some occlusion.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/roughness-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Specular roughness at full size in a new tab"><img src="../images/venator/roughness-960.webp" srcset="../images/venator/roughness-960.webp 960w, ../images/venator/roughness-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Grayscale roughness values across the Venator." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Specular roughness</h3><p>Evaluated specular roughness across the geometry.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/roughness-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Specular Roughness"><img src="../assets/venator-v23/roughness-960.webp" srcset="../assets/venator-v23/roughness-960.webp 960w, ../assets/venator-v23/roughness-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Roughness values across the painted metal deck and twin bridges." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Specular Roughness</h3><p>I looked for differences between panels. Lighter areas spread reflections out, while darker areas keep them tighter.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/clay-lit-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Clay under shot lighting at full size in a new tab"><img src="../images/venator/clay-lit-960.webp" srcset="../images/venator/clay-lit-960.webp 960w, ../images/venator/clay-lit-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Gray Venator with a lit deck and shadowed right hull." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Clay under shot lighting</h3><p>Gray material under the shot's lighting and shadows.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/clay-lit-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Lit Clay"><img src="../assets/venator-v23/clay-lit-960.webp" srcset="../assets/venator-v23/clay-lit-960.webp 960w, ../assets/venator-v23/clay-lit-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Long shadows across a neutral gray hull under the shot lighting." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Lit Clay</h3><p>With the hull in gray, I could judge how far the shadow reached under the bridges without the red stripes drawing my eye.</p></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="lighting-title">
-      <h2 id="lighting-title">Lighting and shadows<span class="title-dot">.</span></h2>
-      <p class="reference-intro">A warm sun from the upper left establishes the shape. Fill light supports shadowed planes, while local bounces separate the deck recess and right hull. Light filters reduce illumination around the aft engine without flattening the entire ship. Diffuse and specular passes show the material response.</p>
-      <div class="project-gallery venator-gallery" aria-label="Lighting and shadows stages">
+      <p class="eyebrow">Lighting</p>
+      <h2 id="lighting-title">Two shadows I kept checking<span class="title-dot">.</span></h2>
+      <div class="v23-text">
+        <p>I used the engines to find the angle of the sun. In one test, the housing behind them caught almost as much light as the deck. In Katana I used two light filters to pull back the sun and fill there. I liked the sliver of warm light that was left on the machinery.</p>
+        <p>The bay beside the insignia needed the opposite treatment. It had gone so dark that it looked like a black rectangle cut into the deck. I added a small bounce just inside it. Once I could make out a piece of machinery at the back, I stopped.</p>
+      </div>
+      <div class="project-gallery venator-gallery" aria-label="Lighting">
         <figure>
-          <a class="image-detail-link" href="../images/venator/sun-key-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Sun key at full size in a new tab"><img src="../images/venator/sun-key-960.webp" srcset="../images/venator/sun-key-960.webp 960w, ../images/venator/sun-key-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Warm sunlight on the upper deck, isolated against black." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Sun key</h3><p>Isolated contribution from the main sun.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/sun-key-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Sunlight"><img src="../assets/venator-v23/sun-key-960.webp" srcset="../assets/venator-v23/sun-key-960.webp 960w, ../assets/venator-v23/sun-key-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Upper-left sunlight grazing the wing, deck and machinery by the engines." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Sunlight</h3><p>I wanted sunlight to skim the deck from the upper left. I judged the angle by the shadows under the bridges and the section of stern tucked beneath the wing.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/directional-fill-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Directional fill at full size in a new tab"><img src="../images/venator/directional-fill-960.webp" srcset="../images/venator/directional-fill-960.webp 960w, ../images/venator/directional-fill-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Subtle fill-light contribution on shadowed ship surfaces." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Directional fill</h3><p>Directional fill at the shot's actual exposure.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/ship-fill-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Hull Fill"><img src="../assets/venator-v23/ship-fill-960.webp" srcset="../assets/venator-v23/ship-fill-960.webp 960w, ../assets/venator-v23/ship-fill-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="The subtle contribution of the fill to the shadowed hull panels." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Hull Fill</h3><p>I brought the fill up until I could follow the panel lines along the hull. I still wanted black in the gaps between parts.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/deck-bounce-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Deck bounce at full size in a new tab"><img src="../images/venator/deck-bounce-960.webp" srcset="../images/venator/deck-bounce-960.webp 960w, ../images/venator/deck-bounce-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Small isolated light contribution within the deck recess." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Deck bounce</h3><p>Local bounce within the deck recess.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/right-bounce-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Side Bounce"><img src="../assets/venator-v23/right-bounce-960.webp" srcset="../assets/venator-v23/right-bounce-960.webp 960w, ../assets/venator-v23/right-bounce-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="A faint patch of light on the right side of the hull by the insignia." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Side Bounce</h3><p>The large panel on the right was falling into shadow. This bounce is barely visible on its own, but it helped give the area around the insignia some shape.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/right-bounce-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Right-hull bounce at full size in a new tab"><img src="../images/venator/right-bounce-960.webp" srcset="../images/venator/right-bounce-960.webp 960w, ../images/venator/right-bounce-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Subtle secondary light on the right side of the hull." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Right-hull bounce</h3><p>Subtle bounce separating the right hull.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/venator/ship-diffuse-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Diffuse contribution at full size in a new tab"><img src="../images/venator/ship-diffuse-960.webp" srcset="../images/venator/ship-diffuse-960.webp 960w, ../images/venator/ship-diffuse-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Isolated diffuse contribution of the Venator on black." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Diffuse contribution</h3><p>Ship diffuse response.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="image-detail-link" href="../images/venator/ship-specular-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Specular contribution at full size in a new tab"><img src="../images/venator/ship-specular-960.webp" srcset="../images/venator/ship-specular-960.webp 960w, ../images/venator/ship-specular-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Ship reflections isolated from the diffuse component." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Specular contribution</h3><p>Specular material response and reflections.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/bay-bounce-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Bay Bounce"><img src="../assets/venator-v23/bay-bounce-960.webp" srcset="../assets/venator-v23/bay-bounce-960.webp 960w, ../assets/venator-v23/bay-bounce-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Light reaching the machinery at the back of the recessed bay." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Bay Bounce</h3><p>The recess by the insignia read as a black rectangle. I wanted at least one of the pieces inside it to catch a little light.</p></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="planet-title">
-      <h2 id="planet-title">Planet and atmosphere<span class="title-dot">.</span></h2>
-      <p class="reference-intro">Coruscant was rendered as a ship-free plate to inspect the city scale and light direction. City emission remains separate from the planet surface. A scene-anchored atmospheric shell creates the peach-to-plum transition and reduces contrast toward the sun.</p>
-      <div class="project-gallery venator-gallery" aria-label="Planet and atmosphere stages">
+      <p class="eyebrow">Coruscant</p>
+      <h2 id="planet-title">The city at thumbnail size<span class="title-dot">.</span></h2>
+      <div class="v23-text">
+        <p>When I shrank the frame down, the first thing I saw was a bullseye in the lower right corner. I’d spent all that time on the ship, and my eye went straight to a circle.</p>
+        <p>I went back to the map of Coruscant. I brought out the smaller connections, traced a few more roads in the shader and dimmed stretches of the rings. I saved the brightest lights for the junctions. When I compared the two versions, the average brightness in that corner had dropped by 11.5%. I could see more of the street layout with the lights turned down.</p>
+        <p>On the left, I let the peach-colored haze swallow some of those roads. I like how they gradually come back into view against the dark plum on the other side of the frame.</p>
+      </div>
+      <div class="project-gallery venator-gallery" aria-label="Coruscant">
         <figure>
-          <a class="image-detail-link" href="../images/venator/planet-plate-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Coruscant plate at full size in a new tab"><img src="../images/venator/planet-plate-960.webp" srcset="../images/venator/planet-plate-960.webp 960w, ../images/venator/planet-plate-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Coruscant without the ship, showing city lights and warm haze." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Coruscant plate</h3><p>Complete Coruscant plate rendered without the ship.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/planet-scattering-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Planet Surface"><img src="../assets/venator-v23/planet-scattering-960.webp" srcset="../assets/venator-v23/planet-scattering-960.webp 960w, ../assets/venator-v23/planet-scattering-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Coruscant’s city rings and surface before the lights are added." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Planet Surface</h3><p>I used the darker parts of the planet to leave room between the roads. You can still make out the rings on the surface in this view.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/city-emission-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open City emission at full size in a new tab"><img src="../images/venator/city-emission-960.webp" srcset="../images/venator/city-emission-960.webp 960w, ../images/venator/city-emission-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Coruscant's city light rings and networks isolated on black." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>City emission</h3><p>City emission isolated from the planet.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/cities-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge City Lights"><img src="../assets/venator-v23/cities-960.webp" srcset="../assets/venator-v23/cities-960.webp 960w, ../assets/venator-v23/cities-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Amber road junctions and rings in the city emission pass." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>City Lights</h3><p>The lower right ring was the first thing I noticed. I dimmed some of the arcs and concentrated light where streets meet.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/atmosphere-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Atmospheric shell at full size in a new tab"><img src="../images/venator/atmosphere-960.webp" srcset="../images/venator/atmosphere-960.webp 960w, ../images/venator/atmosphere-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Salmon and plum atmospheric haze isolated on black." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Atmospheric shell</h3><p>Isolated atmospheric-shell contribution.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/clouds-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Clouds"><img src="../assets/venator-v23/clouds-960.webp" srcset="../assets/venator-v23/clouds-960.webp 960w, ../assets/venator-v23/clouds-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="A faint layer of clouds over the planet." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Clouds</h3><p>I kept the clouds faint. Their shape comes through most clearly near the sun once the haze is in place.</p></figcaption>
+        </figure>
+        <figure>
+          <a class="image-detail-link" href="../assets/venator-v23/atmosphere-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Atmospheric Haze"><img src="../assets/venator-v23/atmosphere-960.webp" srcset="../assets/venator-v23/atmosphere-960.webp 960w, ../assets/venator-v23/atmosphere-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Peach haze on the left falling off toward the darker side of Coruscant." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Atmospheric Haze</h3><p>On the left I wanted the contrast to fall away into peach. On the right I wanted to see more of the city as the color shifted towards dark plum.</p></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="project-evidence wrap" aria-labelledby="compositing-title">
-      <h2 id="compositing-title">Compositing and color<span class="title-dot">.</span></h2>
-      <p class="reference-intro">Nuke combines the ship, planet, cloud and haze contributions in linear space. The clean master uses −0.35 stops and Filmic / Medium High Contrast / sRGB. The final version adds a restrained glow to the brightest city lights. Version 13 shows how the deck recess and aft engine changed.</p>
-      <div class="project-gallery venator-gallery" aria-label="Compositing and color stages">
+      <p class="eyebrow">Compositing</p>
+      <h2 id="compositing-title">A little amber on the far bridge<span class="title-dot">.</span></h2>
+      <div class="v23-text">
+        <p>I wanted the top of the far bridge to catch a warmer glint. Warming up the whole sun turned the ivory panels yellow, so I went back to the solar reflection pass in Nuke. I tracked a soft mask along the bridge and warmed just the raised pieces.</p>
+        <p>I watched the shot at speed to check that the glint stayed on the bridge. I still wanted that narrow band of shadow between the two towers.</p>
+      </div>
+      <div class="project-gallery venator-gallery" aria-label="Compositing">
         <figure>
-          <a class="image-detail-link" href="../images/venator/clean-master-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Clean master at full size in a new tab"><img src="../images/venator/clean-master-960.webp" srcset="../images/venator/clean-master-960.webp 960w, ../images/venator/clean-master-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Clean final render of the Venator above Coruscant." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Clean master</h3><p>Clean master: Filmic, without added optical effects.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/ship-reflection-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Ship Reflections"><img src="../assets/venator-v23/ship-reflection-960.webp" srcset="../assets/venator-v23/ship-reflection-960.webp 960w, ../assets/venator-v23/ship-reflection-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="A broad reflected highlight across the aft wing of the ship." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Ship Reflections</h3><p>I liked the broad patch of light on the aft wing. I kept more variation in the way the rest of the deck caught the light.</p></figcaption>
         </figure>
         <figure>
-          <a class="image-detail-link" href="../images/venator/previous-v13-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Earlier lighting at full size in a new tab"><img src="../images/venator/previous-v13-960.webp" srcset="../images/venator/previous-v13-960.webp 960w, ../images/venator/previous-v13-1920.webp 1920w" sizes="(max-width:760px) calc(100vw - 40px), 48vw" alt="Earlier lighting version of the Venator above Coruscant." width="1920" height="810" loading="lazy"></a>
-          <figcaption><h3>Earlier lighting</h3><p>Version 13, before the local lighting adjustments in v14.</p></figcaption>
+          <a class="image-detail-link" href="../assets/venator-v23/solar-reflection-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Solar Reflection"><img src="../assets/venator-v23/solar-reflection-960.webp" srcset="../assets/venator-v23/solar-reflection-960.webp 960w, ../assets/venator-v23/solar-reflection-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="Sunlight reflected by the bridge and deck panels in isolation." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Solar Reflection</h3><p>This is where the amber accent on the far bridge came from. In Nuke I followed it with a soft mask angled along the structure.</p></figcaption>
+        </figure>
+        <figure>
+          <a class="image-detail-link" href="../assets/venator-v23/clean-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Lighting Balance"><img src="../assets/venator-v23/clean-960.webp" srcset="../assets/venator-v23/clean-960.webp 960w, ../assets/venator-v23/clean-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="The lit ship above the city before the warm accent on the far bridge." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Lighting Balance</h3><p>I turned off the warm accent on the far bridge here. The light balance is the same as in the next frame.</p></figcaption>
+        </figure>
+        <figure>
+          <a class="image-detail-link" href="../assets/venator-v23/final-1920.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge Final Composite"><img src="../assets/venator-v23/final-960.webp" srcset="../assets/venator-v23/final-960.webp 960w, ../assets/venator-v23/final-1920.webp 1920w" sizes="(max-width:760px) 94vw, (min-width:1548px) 708px, 46vw" alt="The sun grazes the Venator’s ivory deck and red panels above the amber streets of Coruscant." width="1920" height="810" loading="lazy" decoding="async"></a>
+          <figcaption><h3>Final Composite</h3><p>Here I brought back the warm reflection on the far bridge. The camera resumes its move as soon as the label clears.</p></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="project-story wrap" aria-labelledby="finish-title">
-      <div><p class="eyebrow">Final finish</p></div>
-      <div class="story-copy">
-        <h2 id="finish-title">Keep the glow selective.</h2>
-        <p>The clean master retains the red and ivory panel detail, while a restrained bloom emphasizes only the brightest city lights. The cover above uses the final shot shown at the end of the video breakdown.</p>
-      </div>
+    <section class="project-evidence wrap" aria-labelledby="finish-title">
+      <p class="eyebrow">Workflow</p>
+      <h2 id="finish-title">How I made the shot<span class="title-dot">.</span></h2>
+      <dl class="v23-tools">
+        <div><dt>Layout and animation</dt><dd>I framed the shot in Blender 5.0 and brought the geometry and camera into Katana 9.0v3 through Alembic. I refined the camera move and the ship’s travel in Katana.</dd></div>
+        <div><dt>Materials and lighting</dt><dd>I worked on the paint and metal response in Katana, set up the sun and bounce lights, and used OSL to shape the road network and city emission.</dd></div>
+        <div><dt>Rendering</dt><dd>I rendered all 144 frames on the GPU in RenderMan 27.3 XPU with adaptive sampling from 64 to 256 samples. I saved the light groups in multilayer EXRs and used RenderMan Denoiser.</dd></div>
+        <div><dt>Compositing and color</dt><dd>I balanced the lighting in Nuke 17.1v1 NC in linear Rec.709. I kept the same OpenColorIO view for my comparisons, using Filmic sRGB, Medium High Contrast and −0.35 EV. I assembled both breakdowns with FFmpeg.</dd></div>
+      </dl>
+      <p class="reference-intro">I used six earlier look development studies for the model and materials. The other 17 views come from the final shot. Some lighting passes overlap, so I use them to inspect the image individually.</p>
+      <a class="v23-download" href="../assets/venator-v23/venator-project-notes.pdf" target="_blank" rel="noopener noreferrer">Read my illustrated project notes (PDF, 7 pages) ↗</a>
     </section>
 
     <section class="project-credits wrap" aria-labelledby="credits-title">
-      <h2 id="credits-title">Contribution and asset scope</h2>
-      <p>Lighting, look development, RenderMan passes and Nuke compositing: Joshua Medina.</p>
-      <p>The Venator and Coruscant scene use supplied assets. My contribution is the image work described here; modelling and original asset creation are not attributed to me.</p>
-      <p class="source-note">This is a single-frame study. The video documents its passes and compositing stages rather than an animated shot.</p>
+      <h2 id="credits-title">My role and the original assets</h2>
+      <p>This is a personal study inspired by Star Wars. I started with an existing Venator model and texture maps for the ship and planet. I handled the framing, camera and ship animation, material development, lighting, rendering and compositing.</p>
     </section>
 
     <a class="next-project wrap" href="spaceship.html"><div><small>EXPLORE ANOTHER SPACE SHOT</small><h2>Spaceship</h2></div><span aria-hidden="true">↗</span></a>
