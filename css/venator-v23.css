@@ -242,21 +242,21 @@
   .pass-nav #to-detail { flex-basis:38%; justify-content:flex-start; }
   .pass-nav #to-list { justify-content:flex-end; margin-left:auto; }
   .pair-tools { flex-wrap:wrap; row-gap:0; }
-  #wing .pair-tools { column-gap:12px; font-size:.82rem; }
-  #wing [data-enlarge] { margin-left:-5px; }
-  #wing .pair-tools [data-zoom] { margin-left:auto; }
+  :is(#wing,#city) .pair-tools { column-gap:12px; font-size:.82rem; }
+  :is(#wing,#city) [data-enlarge] { margin-left:-5px; }
+  :is(#wing,#city) .pair-tools [data-zoom] { margin-left:auto; }
   .film-controls #toggle { min-width:75px; }
 }
 @media(max-width:385px) {
   .v-nav { column-gap:14px; }
   .film-controls { gap:7px; }
-  #wing .pair-tools { column-gap:9px; font-size:.75rem; }
+  :is(#wing,#city) .pair-tools { column-gap:9px; font-size:.75rem; }
   .pass-nav { font-size:.8rem; }
 }
 @media(max-width:345px) {
-  #wing .pair-tools { column-gap:7px; font-size:.72rem; }
-  #wing .pair-tools [data-enlarge] { min-width:22px; }
-  #wing .pair-tools [data-zoom] { margin-left:0; }
+  :is(#wing,#city) .pair-tools { column-gap:7px; font-size:.72rem; }
+  :is(#wing,#city) .pair-tools [data-enlarge] { min-width:22px; }
+  :is(#wing,#city) .pair-tools [data-zoom] { margin-left:0; }
 }
 
 /* Keep the current cue and adjacent pass controls together below the image. */
